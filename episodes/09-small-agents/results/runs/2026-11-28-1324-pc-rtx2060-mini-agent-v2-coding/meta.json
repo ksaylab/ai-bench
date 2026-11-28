@@ -1,0 +1,107 @@
+{
+  "run_id": "2026-11-28-1324-pc-rtx2060-mini-agent-v2-coding",
+  "episode": "09-small-agents",
+  "machine": "pc-rtx2060",
+  "models": [
+    "mini-agent-v2"
+  ],
+  "runs": 3,
+  "use_cases": [
+    "coding"
+  ],
+  "cases": [
+    "is_palindrome",
+    "word_count",
+    "parse_duration",
+    "split_csv_line",
+    "parse_headers",
+    "parse_log_line",
+    "compact_number_br",
+    "allocate_cents",
+    "reached_threshold",
+    "parse_brl",
+    "add_business_days",
+    "semver_compare",
+    "build_order",
+    "natural_sort",
+    "sort_names_br",
+    "wrap_text",
+    "set_ini_value",
+    "deep_merge",
+    "latest_by_key",
+    "ip_allowed"
+  ],
+  "context_words": 3000,
+  "judge": "",
+  "start": "2026-11-28T13:24:54",
+  "smoke": false,
+  "simulated": false,
+  "max_tokens": 32768,
+  "publishable": true,
+  "thresholds_pct": {
+    "coding": 80.0,
+    "rag": 80.0,
+    "agent": 80.0,
+    "chat_pt": 80.0
+  },
+  "sampling": {
+    "mini-agent-v2": {
+      "sent": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.1
+      },
+      "base_seed": 1000,
+      "seeds": [
+        1000,
+        1001,
+        1002
+      ],
+      "source": "mini-agent-v2 generation_config.json (temperature 0.7, top_p 0.8, top_k 20, repetition_penalty 1.1); the card recommends no sampling and measured its own benchmarks with greedy decoding; min_p and presence_penalty not stated, pinned off",
+      "card": "https://huggingface.co/F-A-I-L/mini-agent-v2",
+      "verified": true
+    }
+  },
+  "server_args": "",
+  "battery": {
+    "coding": "9ba2c5db525d"
+  },
+  "checker_version": 3,
+  "requests": {
+    "is_palindrome": "619bbaaae84b792af61e419d8da9cc5a4b8f511feef60a22fcee35d4e6ca2854",
+    "word_count": "9a0a8b8a99049c0a1f82bec61ce11b015a30bb307950cb3f284b68adb81da028",
+    "parse_duration": "df02be898c466e2015408266806799db3c06d2a58cb7832343c5d0f9284abac1",
+    "split_csv_line": "8fc633182e7a116f1ec6a1bb2a138977920ab77c4fc65c09ebb70d3b13aa3921",
+    "parse_headers": "a99aeac584788205ee9948427e769839dfaa916adfcbc17de262f099789be7b9",
+    "parse_log_line": "3b7c854f0baf4c3d47b2cb240c4ec80eef285bfcba501b496063954c10e94f71",
+    "compact_number_br": "3d1d57c1e1ff59ad555496fc65943f11d5c9fcd1d8045f875c99a3e2cc987c1f",
+    "allocate_cents": "42395dec807113de497e47edc9b634687c50acc0844b6ef05cda1ea24767935a",
+    "reached_threshold": "308e66da3fa28791632bc0cb3cfc7b44311079d8d6218e79736217b113628076",
+    "parse_brl": "08bfed815a7b2fabaf70894f2cbdcc09580e368f4abb51d3eefb3c06b309b9a8",
+    "add_business_days": "41c8d89e087169d87ebd7c901bc96d844cd4df34d7522a2b48fc026bd93b2fbb",
+    "semver_compare": "e27164a89c588670e32ae694fe9410e40ecc082ee3ef0389c8129d500d3c6b75",
+    "build_order": "e4c9e189f271dbf5ddc538838832956608b7ce2958ae659a8107fef8025de925",
+    "natural_sort": "481b82379db2ef78b7654e2b7a65c9b1c328f4a54458f17d96d7d7a7692fdaf3",
+    "sort_names_br": "dcdf80bff6cc48090816f68477efd1e825da2bd6ddce8ba5148e85f85f2a934b",
+    "wrap_text": "0e3e784a0fa3b60722f6b06f92481b64ff4dff6765e41addece0d12d9f11ac6b",
+    "set_ini_value": "c8bdfeef2094dfaecc30549b896e0c2a00634d62062c12c18c4292c23101f09f",
+    "deep_merge": "64917b1947bc7a3392b8c9e939ebd209834f63ed2404f8226ddb5781a8331632",
+    "latest_by_key": "bb4078c8aad3b2a14482cdd4403a979695c964236122ce580b58e42f0752522d",
+    "ip_allowed": "0ff671235b22a961231013dfb27255e6c28b55d10c9972b07fd576ddc3983c01"
+  },
+  "stream": true,
+  "gpu_sampling": {
+    "mini-agent-v2": {
+      "status": "ok",
+      "interval_ms": 500,
+      "samples": 198,
+      "peak_vram_mib": 5564,
+      "avg_power_w": 142.6,
+      "peak_power_w": 157.7
+    }
+  },
+  "end": "2026-11-28T13:26:34"
+}

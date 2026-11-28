@@ -30,6 +30,24 @@ card = "https://huggingface.co/F-A-I-L/mini-agent-v2"
 verified = true
 
 [[model]]
+name = "mini-agent-v2-q8"
+gguf = "mini-agent-v2-Q8_0.gguf"
+group = "small"
+machines = ["pc-rtx2060"]
+
+[model.sampling]
+temperature = 0.7
+top_p = 0.8
+top_k = 20
+min_p = 0.0
+presence_penalty = 0.0
+repeat_penalty = 1.1
+seed = 1000
+source = "same as mini-agent-v2 (Q4_K_M): generation_config.json; Q8_0 only checks whether the quantization explains its score"
+card = "https://huggingface.co/F-A-I-L/mini-agent-v2"
+verified = true
+
+[[model]]
 name = "minicpm5-2b"
 gguf = "MiniCPM5-2B-Q8_0.gguf"
 group = "small"

@@ -1,0 +1,8 @@
+machine,model,coding_pct,rag_pct,agent_pct,chat_pt_pct,coding_public_pct,good_for,not_good_for,inconclusive,unstable,not_calibrated,runs,avg_time_s,cost_usd
+pc-rtx2060,gemma4-e4b@think-2048,,84.2,93.3,71.2,,Agents / tool calling,,,RAG (answers with sources) (borderline); Chat & summaries in Portuguese,,3,4.31,
+pc-rtx2060,lfm3-1.7b@think-2048,,87.7,90.0,83.3,,RAG (answers with sources); Agents / tool calling,,,Chat & summaries in Portuguese (borderline),,3,7.17,
+pc-rtx2060,mini-agent-v2,10.0,10.5,15.0,9.1,,,Coding; RAG (answers with sources); Agents / tool calling; Chat & summaries in Portuguese,,,,3,0.67,
+pc-rtx2060,mini-agent-v2-q8,,10.5,16.7,10.6,,,RAG (answers with sources); Agents / tool calling; Chat & summaries in Portuguese,,,,3,0.43,
+pc-rtx2060,minicpm5-2b@think-2048,48.3,89.5,71.7,62.1,,RAG (answers with sources),Coding; Agents / tool calling; Chat & summaries in Portuguese,,,,3,13.6,
+pc-rtx2060,minicpm5-2b@think-off,,50.9,36.7,36.4,,,RAG (answers with sources); Agents / tool calling; Chat & summaries in Portuguese,,,,3,0.48,
+pc-rtx2060,neohorse-4b@think-2048,,78.9,83.3,71.2,,,,,RAG (answers with sources) (borderline); Agents / tool calling (borderline); Chat & summaries in Portuguese,,3,13.0,

@@ -1,0 +1,4 @@
+machine,model,use_case,battery,battery_version,passed,executions,cases,runs,score_pct,min_run_pct,max_run_pct,easy_pct,medium_pct,hard_pct,unstable_cases,errors,threshold_pct,verdict,tier_qualifier,borderline,ceiling_pct,floor_pct,pct_of_ceiling,normalized,calibrated,avg_time_s,avg_tok_s,avg_ttft_s,avg_gen_tok_s,peak_vram_mib,avg_power_w,wh_per_run,cost_usd
+pc-rtx2060,mini-agent-v2-q8,agent,28178aaf6f13,v4,10,60,20,3,16.7,15.0,20.0,100.0,0.0,8.9,1,0,80.0,Not good for,,0,100.0,18.3,16.7,-2.0,1,0.66,111.15,0.083,137.88,2286,145.3,0.5321,
+pc-rtx2060,mini-agent-v2-q8,chat_pt,bcaa947ab167,v4,7,66,22,3,10.6,4.5,18.2,44.4,9.5,2.8,4,0,80.0,Not good for,,0,100.0,19.7,10.6,-11.3,1,0.24,106.05,0.026,135.04,2286,141.7,0.2085,
+pc-rtx2060,mini-agent-v2-q8,rag,df0f60dedfec,v4,6,57,19,3,10.5,5.3,15.8,50.0,14.3,0.0,3,0,80.0,Not good for,,0,100.0,31.6,10.5,-30.8,1,0.4,98.15,0.084,129.01,2286,138.3,0.305,

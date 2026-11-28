@@ -1,0 +1,4 @@
+machine,model,use_case,battery,battery_version,passed,executions,cases,runs,score_pct,min_run_pct,max_run_pct,easy_pct,medium_pct,hard_pct,unstable_cases,errors,threshold_pct,verdict,tier_qualifier,borderline,ceiling_pct,floor_pct,pct_of_ceiling,normalized,calibrated,avg_time_s,avg_tok_s,avg_ttft_s,avg_gen_tok_s,peak_vram_mib,avg_power_w,wh_per_run,cost_usd
+pc-rtx2060,lfm3-1.7b@think-2048,agent,28178aaf6f13,v4,54,60,20,3,90.0,90.0,90.0,100.0,100.0,86.7,5,0,80.0,Good for,,0,100.0,18.3,90.0,87.8,1,3.0,129.42,0.061,134.11,3626,149.0,2.4896,
+pc-rtx2060,lfm3-1.7b@think-2048,chat_pt,bcaa947ab167,v4,55,66,22,3,83.3,72.7,90.9,100.0,66.7,88.9,4,0,80.0,Unstable,,1,100.0,19.7,83.3,79.2,1,9.98,133.7,0.1,135.75,3622,148.9,9.0986,
+pc-rtx2060,lfm3-1.7b@think-2048,rag,df0f60dedfec,v4,50,57,19,3,87.7,84.2,89.5,100.0,90.5,83.3,3,0,80.0,Good for,,0,100.0,31.6,87.7,82.0,1,8.54,130.85,0.136,134.02,3626,149.1,6.7311,

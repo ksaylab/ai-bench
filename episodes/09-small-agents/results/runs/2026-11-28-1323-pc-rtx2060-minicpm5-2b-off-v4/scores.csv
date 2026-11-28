@@ -1,0 +1,4 @@
+machine,model,use_case,battery,battery_version,passed,executions,cases,runs,score_pct,min_run_pct,max_run_pct,easy_pct,medium_pct,hard_pct,unstable_cases,errors,threshold_pct,verdict,tier_qualifier,borderline,ceiling_pct,floor_pct,pct_of_ceiling,normalized,calibrated,avg_time_s,avg_tok_s,avg_ttft_s,avg_gen_tok_s,peak_vram_mib,avg_power_w,wh_per_run,cost_usd
+pc-rtx2060,minicpm5-2b@think-off,agent,28178aaf6f13,v4,22,60,20,3,36.7,35.0,40.0,100.0,66.7,22.2,1,0,80.0,Not good for,,0,100.0,18.3,36.7,22.5,1,0.64,90.09,0.144,120.87,5564,147.0,0.5116,
+pc-rtx2060,minicpm5-2b@think-off,chat_pt,bcaa947ab167,v4,24,66,22,3,36.4,27.3,40.9,88.9,23.8,30.6,8,0,80.0,Not good for,,0,100.0,19.7,36.4,20.8,1,0.27,90.45,0.03,121.18,5564,148.3,0.2494,
+pc-rtx2060,minicpm5-2b@think-off,rag,df0f60dedfec,v4,29,57,19,3,50.9,47.4,57.9,100.0,57.1,36.7,6,0,80.0,Not good for,,0,100.0,31.6,50.9,28.2,1,0.53,86.84,0.12,107.04,5564,144.8,0.4027,

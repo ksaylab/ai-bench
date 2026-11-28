@@ -1,0 +1,2 @@
+machine,model,use_case,battery,battery_version,passed,executions,cases,runs,score_pct,min_run_pct,max_run_pct,easy_pct,medium_pct,hard_pct,unstable_cases,errors,threshold_pct,verdict,tier_qualifier,borderline,ceiling_pct,floor_pct,pct_of_ceiling,normalized,calibrated,avg_time_s,avg_tok_s,avg_ttft_s,avg_gen_tok_s,peak_vram_mib,avg_power_w,wh_per_run,cost_usd
+pc-rtx2060,minicpm5-2b@think-2048,coding,9ba2c5db525d,v2,29,60,20,3,48.3,35.0,60.0,50.0,52.8,38.9,10,0,80.0,Not good for,,0,100.0,11.7,48.3,41.4,1,38.03,101.02,0.117,101.87,5552,150.4,31.9163,
