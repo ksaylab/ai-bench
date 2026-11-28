@@ -61,12 +61,28 @@ Gen tok/s is `avg_gen_tok_s` in the `agent` row of `results/scores.csv`; VRAM is
   models scored 45.0% (`lfm3-1.7b`), 53.3% (`gemma4-e4b`) and 55.0% (`neohorse-4b`) with thinking 2048 in episode
   04, on an older llama.cpp (build 12070) and older presets, so those numbers are not comparable here.
 - Dates and times are the largest failure category in `chat_pt` for all five models.
-- The three comparison models moved by up to 10 points against episode 08 (v1.0.0), and three averages crossed the
-  80% line: `gemma4-e4b` in `rag` (73.7% to 84.2%), `lfm3-1.7b` in `chat_pt` (78.8% to 83.3%) and `neohorse-4b` in
-  `rag` (87.7% to 78.9%). Three verdicts changed: `gemma4-e4b` in `rag` and `neohorse-4b` in `chat_pt` from Not good
-  for to Unstable, `neohorse-4b` in `rag` from Good for to Unstable. In all nine pairs the range between the worst and
-  best run of one episode overlaps the other's, and generation speed changed by at most 2%. These differences are within run-to-run variation over 3
-  runs, so they are not evidence of a change caused by v1.1.0.
+- The three comparison models moved by up to 10.5 points against episode 08 (v1.0.0), with the same presets, and
+  four averages crossed the 80% line: `gemma4-e4b` in `chat_pt` (80.3% to 71.2%) and in `rag` (73.7% to 84.2%),
+  `lfm3-1.7b` in `chat_pt` (78.8% to 83.3%) and `neohorse-4b` in `rag` (87.7% to 78.9%). Three verdicts changed:
+  `gemma4-e4b` in `rag` and `neohorse-4b` in `chat_pt` from Not good for to Unstable, `neohorse-4b` in `rag` from Good
+  for to Unstable. In all nine pairs the range between the worst and best run of one episode overlaps or touches the
+  other's (for `neohorse-4b` in `rag` they meet at 84.2%), six moved down and three up, and generation speed changed
+  by at most 2%. These differences are consistent with run-to-run variation over 3 runs; they are not evidence of a
+  change caused by v1.1.0.
+
+  | Model | Battery | Episode 08 (v1.0.0) | Episode 09 (v1.1.0) |
+  | --- | --- | --- | --- |
+  | `lfm3-1.7b` | `agent` | 88.3% (85.0–95.0) | 90.0% (90.0–90.0) |
+  | `lfm3-1.7b` | `chat_pt` | 78.8% (77.3–81.8) | 83.3% (72.7–90.9) |
+  | `lfm3-1.7b` | `rag` | 91.2% (84.2–100.0) | 87.7% (84.2–89.5) |
+  | `gemma4-e4b` | `agent` | 95.0% (90.0–100.0) | 93.3% (90.0–95.0) |
+  | `gemma4-e4b` | `chat_pt` | 80.3% (77.3–81.8) | 71.2% (59.1–81.8) |
+  | `gemma4-e4b` | `rag` | 73.7% (68.4–78.9) | 84.2% (73.7–94.7) |
+  | `neohorse-4b` | `agent` | 85.0% (70.0–95.0) | 83.3% (75.0–95.0) |
+  | `neohorse-4b` | `chat_pt` | 72.7% (68.2–77.3) | 71.2% (63.6–81.8) |
+  | `neohorse-4b` | `rag` | 87.7% (84.2–89.5) | 78.9% (73.7–84.2) |
+
+  The range is the worst and best of the 3 runs.
 
 How failures were classified: in `agent`, by the checker's reason (no tool call; a tool called when none was needed;
 a wrong first tool; a wrong number of calls; a wrong date; another wrong argument). In `chat_pt`, by case: dates and
