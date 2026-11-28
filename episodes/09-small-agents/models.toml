@@ -1,0 +1,103 @@
+# Models for "Can a 1 GB model run an agent?" (PC with an RTX 2060 Super 8 GB): two small models made for agents,
+# mini-agent-v2 (1.5B, Q4_K_M, 986 MB) and MiniCPM5-2B (2.5B, Q8_0, 2.68 GB), against three small models of episode
+# 08, on the v4 batteries of agent, chat_pt and rag. All five run on llama.cpp v1.1.0; episode 08 ran on v1.0.0, so
+# the three comparison models are run again here instead of reusing their episode 08 scores. `name` is what the
+# server receives in "model" (llama-server preset name in router mode) and `gguf` the file. Group: "small".
+
+# `[model.sampling]`: pinned sampling sent on every call (METHODOLOGY.md 8.4); `seed` is the base seed, repeat
+# n uses seed + n. `source`/`card`/`verified` document where the values come from.
+
+# `thinking = 2048`: the model thinks with a reasoning budget of 2048 tokens, sent per request over the server
+# preset's budget (`run` reads it, like `--thinking 2048`). The results name them model@think-2048. mini-agent-v2 has
+# no `thinking`: its base (Qwen2.5-Coder-1.5B-Instruct) has no reasoning mode.
+
+[[model]]
+name = "mini-agent-v2"
+gguf = "mini-agent-v2-Q4_K_M.gguf"
+group = "small"
+machines = ["pc-rtx2060"]
+
+[model.sampling]
+temperature = 0.7
+top_p = 0.8
+top_k = 20
+min_p = 0.0
+presence_penalty = 0.0
+repeat_penalty = 1.1
+seed = 1000
+source = "mini-agent-v2 generation_config.json (temperature 0.7, top_p 0.8, top_k 20, repetition_penalty 1.1); the card recommends no sampling and measured its own benchmarks with greedy decoding; min_p and presence_penalty not stated, pinned off"
+card = "https://huggingface.co/F-A-I-L/mini-agent-v2"
+verified = true
+
+[[model]]
+name = "minicpm5-2b"
+gguf = "MiniCPM5-2B-Q8_0.gguf"
+group = "small"
+machines = ["pc-rtx2060"]
+thinking = 2048
+
+[model.sampling]
+temperature = 1.0
+top_p = 0.95
+min_p = 0.0
+presence_penalty = 0.0
+seed = 1000
+source = "MiniCPM5-2B card: temperature=1.0, top_p=0.95, min_p=0.0 (same in generation_config.json); top_k and penalties not stated, presence pinned off"
+card = "https://huggingface.co/openbmb/MiniCPM5-2B"
+verified = true
+
+[[model]]
+name = "neohorse-4b"
+gguf = "NeoHorse-1-4B.i1-Q4_K_M.gguf"
+group = "small"
+machines = ["pc-rtx2060"]
+thinking = 2048
+
+[model.sampling]
+temperature = 1.0
+top_p = 0.95
+top_k = 20
+min_p = 0.0
+presence_penalty = 1.5
+repeat_penalty = 1.0
+seed = 1000
+source = "NeoHorse-1-4B card: reported evaluation protocol (thinking on), not an explicit recommendation; the author's GGUF card uses the same values in its llama-server example"
+card = "https://huggingface.co/TokenRhythm/NeoHorse-1-4B"
+verified = true
+
+[[model]]
+name = "gemma4-e4b"
+gguf = "gemma-4-E4B_q4_0-it.gguf"
+group = "small"
+machines = ["pc-rtx2060"]
+thinking = 2048
+
+[model.sampling]
+temperature = 1.0
+top_p = 0.95
+top_k = 64
+min_p = 0.0
+presence_penalty = 0.0
+seed = 1000
+source = "Gemma 4 card: temperature=1.0, top_p=0.95, top_k=64 for all use cases; min_p and penalties not stated, pinned off"
+card = "https://huggingface.co/google/gemma-4-E4B-it-qat-q4_0-gguf"
+verified = true
+
+[[model]]
+name = "lfm3-1.7b"
+gguf = "LFM3-1.7B-Q8_0.gguf"
+group = "small"
+machines = ["pc-rtx2060"]
+thinking = 2048
+
+[model.sampling]
+temperature = 0.1
+top_p = 1.0
+top_k = 50
+min_p = 0.0
+presence_penalty = 0.0
+repeat_penalty = 1.1
+seed = 1000
+source = "LFM3-1.7B card, general set (chat, tool use, agents, coding), reasoning on by default; top_p and min_p not stated, pinned off"
+card = "https://huggingface.co/LiquidAI/LFM3-1.7B"
+verified = true
