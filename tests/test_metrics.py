@@ -53,6 +53,20 @@ class TestGpuSampler(unittest.TestCase):
         summary = s.summary()
         self.assertEqual((summary["peak_vram_mib"], summary["peak_power_w"]), (5000, 150.0))
 
+    def test_summary_ignores_samples_outside_the_executions(self):
+        # the previous model is still in memory (7000 MiB) when the sampler starts; this model's executions see 2000
+        smi = executable(self.tmp, "nvidia-smi", FAKE_SMI.replace("3000, 100.0", "7000, 300.0")
+                         .replace("5000, 150.0", "2000, 120.0"))
+        s = gpu.Sampler(command=[str(smi)], interval_ms=50).start()
+        gpu.time.sleep(0.4)
+        t0 = gpu.time.monotonic()
+        gpu.time.sleep(0.3)
+        w = s.window(t0, gpu.time.monotonic())
+        s.stop()
+        self.assertEqual(w["peak_vram_mib"], 2000)
+        summary = s.summary()
+        self.assertEqual((summary["peak_vram_mib"], summary["peak_power_w"]), (2000, 120.0))
+
     def test_start_waits_for_the_first_sample_so_a_short_first_execution_is_measured(self):
         smi = executable(self.tmp, "nvidia-smi", "#!/bin/sh\nsleep 0.3\nwhile true; do echo '0, 3000, 100.0'; sleep 1; done\n")
         s = gpu.Sampler(command=[str(smi)]).start()

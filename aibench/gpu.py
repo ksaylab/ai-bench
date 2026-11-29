@@ -32,6 +32,7 @@ class Sampler:
         self.command = command or (["ssh", "-o", "BatchMode=yes", server_host, " ".join(query)] if server_host
                                    else query)
         self.samples, self.status, self.proc, self.thread = [], "not started", None, None
+        self.used = set()  # samples inside some execution's window: the summary covers only these
         self.lock = threading.Lock()
 
     def start(self):
@@ -96,6 +97,8 @@ class Sampler:
         inside = self._between(t0, t1)
         if not inside:
             return dict(EMPTY)
+        with self.lock:
+            self.used.update(inside)
         powers = [p for _, _, p in inside if p is not None]
         avg = sum(powers) / len(powers) if powers else None
         return {"peak_vram_mib": int(max(m for _, m, _ in inside)),
@@ -103,8 +106,10 @@ class Sampler:
                 "energy_wh": "" if avg is None else round(avg * max(t1 - t0, 0) / 3600, 6)}
 
     def summary(self):
+        """Peak VRAM and power over the executions' windows. Samples before the first execution (the previous model
+        may still be in memory) or between models do not count; with no window asked for, every sample counts."""
         with self.lock:
-            s = list(self.samples)
+            s = [x for x in self.samples if x in self.used] if self.used else list(self.samples)
         out = {"status": self.status, "interval_ms": self.interval_ms, "samples": len(s)}
         if s:
             powers = [p for _, _, p in s if p is not None]
