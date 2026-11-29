@@ -172,6 +172,11 @@ class TestCheckers(unittest.TestCase):
     def test_thinking_is_ignored(self):
         self.assertEqual(text.final_answer("<think>maybe 5</think>The answer is 7"), "The answer is 7")
 
+    def test_reasoning_written_in_the_answer_counts_as_answer(self):
+        # no opening tag: the user sees the reasoning and the stray tag, so the checker reads them too
+        self.assertEqual(text.final_answer("maybe 5, or 7\n</think>\nThe answer is 7"),
+                         "maybe 5, or 7\n</think>\nThe answer is 7")
+
 
 def weather(city):
     return {"name": "get_weather", "arguments": {"city": city, "unit": "celsius"}}

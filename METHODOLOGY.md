@@ -18,6 +18,9 @@ repository (except the `coding_public` reference battery, 8.5), and scored autom
 
 - Every case has `example_good` and `example_bad`; the tests check that the checker passes the first and fails the
   second. A new case only goes in with both.
+- Checkers read the answer as the user would see it: a complete `<think>...</think>` block is removed, but reasoning
+  the model writes in the answer itself counts as part of the answer, including the text before a closing
+  `</think>` with no opening tag (`aibench/text.py`).
 - The long RAG documents are generated on the fly by a deterministic generator (no `random`), with a size chosen per
   run (`--context-words`, default 3000). A test pins the text's hash.
 - The content of `chat_pt` is in Portuguese on purpose (it tests Portuguese). Everything else in the repository is

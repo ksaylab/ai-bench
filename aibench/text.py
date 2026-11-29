@@ -15,7 +15,10 @@ def strip_accents(s):
 
 
 def final_answer(s):
-    """The answer without the reasoning block (<think>...</think>), as the user would see it."""
+    """The answer without the reasoning block (<think>...</think>), as the user would see it.
+
+    Reasoning the model writes in the answer itself, before a closing tag with no opening one, stays: the user sees it.
+    """
     return THINK.sub("", s or "").strip()
 
 

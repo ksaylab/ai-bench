@@ -65,6 +65,9 @@ is `peak_vram_mib`. Verdicts are in
   04, on an older llama.cpp (build 12070) and older presets: the battery is the same, but the numbers are not
   directly comparable.
 - Dates and times are the largest failure category in `chat_pt` for all five models.
+- One `minicpm5-2b@think-2048` answer in `chat_pt` (`list_without_words`) starts with a closing `</think>` that has
+  no opening tag and nothing before it; the stray tag counts as an extra line, as a user would see it, and the case
+  fails (4 lines, 3 expected). Without that tag the case would pass: 63.6% instead of 62.1%, with the same verdict.
 - The three comparison models moved by up to 10.5 points against episode 08 (v1.0.0), with the same presets, and
   four averages crossed the 80% line: `gemma4-e4b` in `chat_pt` (80.3% to 71.2%) and in `rag` (73.7% to 84.2%),
   `lfm3-1.7b` in `chat_pt` (78.8% to 83.3%) and `neohorse-4b` in `rag` (87.7% to 78.9%). Three verdicts changed:
