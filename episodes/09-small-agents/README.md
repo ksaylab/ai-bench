@@ -29,17 +29,18 @@ again here; their episode 08 scores are not mixed into these results.
 
 ## Results (2026-11-28)
 
-| Model | GGUF | `agent` | `chat_pt` | `rag` | `coding` | Gen tok/s | VRAM |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| `mini-agent-v2` | 0.99 GB | 15.0% | 9.1% | 10.5% | 10.0% | 175 | 1658 MiB |
-| `mini-agent-v2-q8` | 1.65 GB | 16.7% | 10.6% | 10.5% | — | 138 | 2286 MiB |
-| `lfm3-1.7b@think-2048` | | 90.0% | 83.3% | 87.7% | — | 134 | 3626 MiB |
-| `minicpm5-2b@think-2048` | 2.68 GB | 71.7% | 62.1% | 89.5% | 48.3% | 104 | 5554 MiB |
-| `minicpm5-2b@think-off` | 2.68 GB | 36.7% | 36.4% | 50.9% | — | 121 | 5564 MiB |
-| `gemma4-e4b@think-2048` | | 93.3% | 71.2% | 84.2% | — | 116 | 5426 MiB |
-| `neohorse-4b@think-2048` | | 83.3% | 71.2% | 78.9% | — | 75 | 7218 MiB |
+| Model | GGUF | `agent` | `chat_pt` | `rag` | `coding` | Gen tok/s | s per answer | VRAM |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `mini-agent-v2` | 0.99 GB | 15.0% | 9.1% | 10.5% | 10.0% | 175 | 0.57 | 1658 MiB |
+| `mini-agent-v2-q8` | 1.65 GB | 16.7% | 10.6% | 10.5% | — | 138 | 0.66 | 2286 MiB |
+| `lfm3-1.7b@think-2048` | | 90.0% | 83.3% | 87.7% | — | 134 | 3.00 | 3626 MiB |
+| `minicpm5-2b@think-2048` | 2.68 GB | 71.7% | 62.1% | 89.5% | 48.3% | 104 | 4.28 | 5554 MiB |
+| `minicpm5-2b@think-off` | 2.68 GB | 36.7% | 36.4% | 50.9% | — | 121 | 0.64 | 5564 MiB |
+| `gemma4-e4b@think-2048` | | 93.3% | 71.2% | 84.2% | — | 116 | 4.27 | 5426 MiB |
+| `neohorse-4b@think-2048` | | 83.3% | 71.2% | 78.9% | — | 75 | 6.61 | 7218 MiB |
 
-Gen tok/s is `avg_gen_tok_s` in the `agent` row of `results/scores.csv`; VRAM is `peak_vram_mib`. Verdicts are in
+Gen tok/s is `avg_gen_tok_s` and s per answer is `avg_time_s`, both in the `agent` row of `results/scores.csv`; VRAM
+is `peak_vram_mib`. Verdicts are in
 `results/verdicts.md`. No run has errors.
 
 - `mini-agent-v2` scored below the floor anchor (`mistralai/ministral-3b-2512`: 18.3% in `agent`, 19.7% in
@@ -54,12 +55,15 @@ Gen tok/s is `avg_gen_tok_s` in the `agent` row of `results/scores.csv`; VRAM is
   executions are a wrong meeting date and 4 are acting instead of asking; in `chat_pt`, 12 of 25 are dates and times
   and 6 accept a false premise.
 - Without thinking, `minicpm5-2b` lost 35 points in `agent`, 26 in `chat_pt` and 39 in `rag`, while each answer took
-  about a seventh of the time in `agent` (0.64 s against 4.28 s), a ninth in `rag` and a twenty-seventh in `chat_pt`. In `agent`, 17 of its 38 failures are a wrong number
-  of tool calls. None of its 183 answers had reasoning text.
+  about a seventh of the time in `agent` (0.64 s against 4.28 s), a ninth in `rag` and a twenty-seventh in
+  `chat_pt`. In `agent`, 17 of its 38 failures are a wrong number of tool calls. None of its 183 answers had
+  reasoning text.
 - In `coding`, `minicpm5-2b` scored 48.3% (35% to 60% across runs) at 38 s per case; 18 of its 31 failures are a
-  failed assertion. `mini-agent-v2`, a fine-tune of a coder model, scored 10.0%. For context only: the comparison
+  failed assertion. One answer (`parse_brl`, run 2) thought until the 32768-token limit and took 582 s; without it
+  the average is 29 s. `mini-agent-v2`, a fine-tune of a coder model, scored 10.0%. For context only: the comparison
   models scored 45.0% (`lfm3-1.7b`), 53.3% (`gemma4-e4b`) and 55.0% (`neohorse-4b`) with thinking 2048 in episode
-  04, on an older llama.cpp (build 12070) and older presets, so those numbers are not comparable here.
+  04, on an older llama.cpp (build 12070) and older presets: the battery is the same, but the numbers are not
+  directly comparable.
 - Dates and times are the largest failure category in `chat_pt` for all five models.
 - The three comparison models moved by up to 10.5 points against episode 08 (v1.0.0), with the same presets, and
   four averages crossed the 80% line: `gemma4-e4b` in `chat_pt` (80.3% to 71.2%) and in `rag` (73.7% to 84.2%),

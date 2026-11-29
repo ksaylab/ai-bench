@@ -1,7 +1,9 @@
 # Models for "Can a 1 GB model run an agent?" (PC with an RTX 2060 Super 8 GB): two small models made for agents,
 # mini-agent-v2 (1.5B, Q4_K_M, 986 MB) and MiniCPM5-2B (2.5B, Q8_0, 2.68 GB), against three small models of episode
-# 08, on the v4 batteries of agent, chat_pt and rag. All five run on llama.cpp v1.1.0; episode 08 ran on v1.0.0, so
-# the three comparison models are run again here instead of reusing their episode 08 scores. `name` is what the
+# 08, on the v4 batteries of agent, chat_pt and rag. Follow-ups: mini-agent-v2-q8 (the same model in Q8_0, 1.65 GB),
+# MiniCPM5-2B with --thinking off, and the coding battery (v2) on the two new models. All run on llama.cpp v1.1.0;
+# episode 08 ran on v1.0.0, so the three comparison models are run again here instead of reusing their episode 08
+# scores. `name` is what the
 # server receives in "model" (llama-server preset name in router mode) and `gguf` the file. Group: "small".
 
 # `[model.sampling]`: pinned sampling sent on every call (METHODOLOGY.md 8.4); `seed` is the base seed, repeat
