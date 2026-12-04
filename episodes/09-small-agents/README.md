@@ -55,7 +55,7 @@ is `peak_vram_mib`. Verdicts are in
   executions are a wrong meeting date and 4 are acting instead of asking; in `chat_pt`, 12 of 25 are dates and times
   and 6 accept a false premise.
 - Without thinking, `minicpm5-2b` lost 35 points in `agent`, 26 in `chat_pt` and 39 in `rag`, while each answer took
-  about a seventh of the time in `agent` (0.64 s against 4.28 s), a ninth in `rag` and a twenty-seventh in
+  about a seventh of the time in `agent` (0.64 s against 4.28 s), a ninth in `rag` and a twenty-eighth in
   `chat_pt`. In `agent`, 17 of its 38 failures are a wrong number of tool calls. None of its 183 answers had
   reasoning text.
 - In `coding`, `minicpm5-2b` scored 48.3% (35% to 60% across runs) at 38 s per case; 18 of its 31 failures are a
