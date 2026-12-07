@@ -1,0 +1,5 @@
+machine,model,coding_pct,rag_pct,agent_pct,chat_pt_pct,coding_public_pct,good_for,not_good_for,inconclusive,unstable,not_calibrated,runs,avg_time_s,cost_usd
+pc-rtx2060,ornith1.5-9b@think-2048,,93.0,96.7,86.4,,RAG (answers with sources) (mixed tiers); Agents / tool calling (easy only); Chat & summaries in Portuguese,,,,,3,6.0,
+pc-rtx2060,qwen3.6-35b-a3b@think-2048,,94.7,76.7,92.4,,RAG (answers with sources); Chat & summaries in Portuguese (mixed tiers),,,Agents / tool calling (borderline),,3,31.01,
+pc-rtx2060,qwen4-35b-a3b-iq1s@think-2048,,91.2,95.0,83.3,,RAG (answers with sources); Agents / tool calling,,,Chat & summaries in Portuguese (borderline),,3,6.44,
+pc-rtx2060,qwen4-35b-a3b-q2kxl@think-2048,,93.0,90.0,92.4,,RAG (answers with sources); Agents / tool calling; Chat & summaries in Portuguese (mixed tiers),,,,,3,7.39,

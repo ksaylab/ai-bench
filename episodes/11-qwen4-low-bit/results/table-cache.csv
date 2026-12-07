@@ -1,0 +1,4 @@
+model,moment,resident_bytes,size_bytes,resident_pct
+qwen4-35b-a3b-iq1s,before its 3 battery runs,24522752,11520258240,0.21
+qwen4-35b-a3b-iq1s,after its 3 battery runs,1367973888,11520258240,11.87
+qwen4-35b-a3b-q2kxl,after its 3 battery runs,128339968,11520258240,1.11
