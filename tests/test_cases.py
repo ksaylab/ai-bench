@@ -235,7 +235,8 @@ class TestEnglishOnly(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         # the two episode 07 scripts keep the Portuguese prompts they measured (the language of chat_pt)
         allowed = {"cases/chat_pt.jsonl", "tests/test_cases.py", "episodes/07-llama-cpp-v1/scripts/moe_bench.py",
-                   "episodes/07-llama-cpp-v1/scripts/longprompt_test.py"}
+                   "episodes/07-llama-cpp-v1/scripts/longprompt_test.py",
+                   "episodes/11-qwen4-low-bit/scripts/qwen4_ladder.py"}
         found = []
         for p in root.rglob("*"):
             rel = p.relative_to(root).as_posix()

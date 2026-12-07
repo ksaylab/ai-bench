@@ -1,59 +1,59 @@
-phase,quant,gguf_gb,ubatch,moe_cache_mib,moe_cache_cpu_share,mtp,draft_n_max,table,ttft_s,tg_tok_s,tg_runs,pp_tok_s,accept_rate,table_res_pct_before,table_res_pct_after,peak_vram_mib,peak_ram_mib,swap_in_mb,status,reason,llama_cpp
-placement-1,UD-IQ1_S,9.75,2048,,,off,,warm,,,,,,,,106,1423,72.0,error,llama-server saiu (1) antes de ficar pronto,
-placement-1,UD-IQ1_S,9.75,2048,2688,0.95,off,,warm,,,,,,,,7766,2546,0.0,error,RemoteDisconnected: Remote end closed connection without response,b12977-1579b0254
-placement-1,UD-IQ1_S,9.75,2048,4096,0.95,off,,warm,,,,,,,,1604,1394,0.0,error,llama-server saiu (1) antes de ficar pronto,
-placement-1,UD-IQ2_XXS,11.88,2048,,,off,,warm,,,,,,,,106,1444,0.0,error,llama-server saiu (1) antes de ficar pronto,
-placement-1,UD-IQ2_XXS,11.88,2048,2688,0.95,off,,warm,,,,,,,,7774,1843,0.0,error,RemoteDisconnected: Remote end closed connection without response,b12977-1579b0254
-placement-1,UD-IQ2_XXS,11.88,2048,4096,0.95,off,,warm,,,,,,,,1806,1660,0.1,error,llama-server saiu (1) antes de ficar pronto,
-placement-2,UD-IQ1_S,9.75,1024,2048,0.95,off,,warm,0.37,36.74,35.65 44.5 30.08,1055.2,,,0.03,6508,2291,39.1,ok,,b12977-1579b0254
-placement-2,UD-IQ1_S,9.75,1024,2688,0.95,off,,warm,0.31,42.64,44.7 42.85 40.38,1104.2,,,0.79,7148,2410,0.0,ok,,b12977-1579b0254
-placement-2,UD-IQ1_S,9.75,512,2688,0.95,off,,warm,0.3,42.82,44.76 43.16 40.54,879.5,,,0.79,6848,2346,0.0,ok,,b12977-1579b0254
-placement-2,UD-IQ1_S,9.75,1024,,,off,,warm,,,,,,,,5340,1362,0.0,error,llama-server saiu (1) antes de ficar pronto,
-placement-2,UD-IQ2_XXS,11.88,1024,2048,0.95,off,,warm,0.37,53.87,53.11 53.55 54.94,1044.6,,,0.69,6712,2434,0.2,ok,,b12977-1579b0254
-placement-2,UD-IQ2_XXS,11.88,1024,2688,0.95,off,,warm,0.32,55.13,55.3 54.89 55.19,1078.7,,,0.57,7350,2419,0.0,ok,,b12977-1579b0254
-placement-2,UD-IQ2_XXS,11.88,512,2688,0.95,off,,warm,0.32,55.27,55.28 55.07 55.46,826.7,,,0.65,7058,2361,0.0,ok,,b12977-1579b0254
-placement-2,UD-IQ2_XXS,11.88,1024,,,off,,warm,,,,,,,,6566,1358,0.0,error,llama-server saiu (1) antes de ficar pronto,
-placement-2,UD-Q2_K_XL,16.16,1024,2048,0.95,off,,warm,0.55,44.61,45.44 41.6 46.8,756.1,,,0.82,7056,2216,31.6,ok,,b12977-1579b0254
-placement-2,UD-Q2_K_XL,16.16,1024,2688,0.95,off,,warm,0.53,45.19,40.75 47.11 47.71,692.2,,,0.03,7692,2329,38.3,ok,,b12977-1579b0254
-placement-2,UD-Q2_K_XL,16.16,512,2688,0.95,off,,warm,0.5,45.62,41.8 47.58 47.47,588.7,,,0.34,7338,2261,45.8,ok,,b12977-1579b0254
-placement-2,UD-Q2_K_XL,16.16,1024,,,off,,warm,,,,,,,,106,1338,106.4,error,llama-server saiu (1) antes de ficar pronto,
-share,UD-IQ1_S,9.75,1024,2688,0,off,,warm,0.28,62.01,62.43 62.15 61.45,1119.6,,,0.77,7138,2299,45.8,ok,,b12977-1579b0254
-share,UD-IQ1_S,9.75,1024,2688,0.5,off,,warm,0.31,53.46,52.97 53.0 54.42,1096.7,,,1.45,7148,2394,0.0,ok,,b12977-1579b0254
-share,UD-IQ2_XXS,11.88,1024,2688,0,off,,warm,0.38,52.75,50.44 52.35 55.45,1026.0,,,0.8,7342,2317,1.5,ok,,b12977-1579b0254
-share,UD-IQ2_XXS,11.88,1024,2688,0.5,off,,warm,0.33,54.36,54.06 54.77 54.26,1059.8,,,1.48,7350,2436,0.0,ok,,b12977-1579b0254
-ladder,UD-IQ1_S,9.75,1024,2688,0,off,,cold,1.08,60.01,,,,0.0,0.3,7138,2279,45.9,ok,,b12977-1579b0254
-ladder,UD-IQ1_S,9.75,1024,2688,0,off,,warm,0.29,62.02,63.21 61.69 61.15,1104.7,,,0.77,7138,2279,45.9,ok,,b12977-1579b0254
-ladder,UD-IQ1_S,9.75,1024,2688,0,n2,2,cold,,,,,,0.0,,6978,1615,0.0,error,llama-server saiu (1) antes de ficar pronto,
-ladder,UD-IQ1_S,9.75,1024,2688,0,n2,2,warm,,,,,,,,6978,1615,0.0,error,llama-server saiu (1) antes de ficar pronto,
-ladder,UD-IQ1_S,9.75,1024,2688,0,n3,3,cold,,,,,,0.0,,1636,1610,0.5,error,llama-server saiu (1) antes de ficar pronto,
-ladder,UD-IQ1_S,9.75,1024,2688,0,n3,3,warm,,,,,,,,1636,1610,0.5,error,llama-server saiu (1) antes de ficar pronto,
-ladder,UD-IQ2_XXS,11.88,1024,2688,0.95,off,,cold,1.14,53.33,,,,0.0,0.23,7350,2474,44.1,ok,,b12977-1579b0254
-ladder,UD-IQ2_XXS,11.88,1024,2688,0.95,off,,warm,0.32,54.24,53.17 54.65 54.9,1075.6,,,0.88,7350,2474,44.1,ok,,b12977-1579b0254
-ladder,UD-IQ2_XXS,11.88,1024,2688,0.95,n2,2,cold,,,,,,0.0,,7200,1593,0.0,error,llama-server saiu (1) antes de ficar pronto,
-ladder,UD-IQ2_XXS,11.88,1024,2688,0.95,n2,2,warm,,,,,,,,7200,1593,0.0,error,llama-server saiu (1) antes de ficar pronto,
-ladder,UD-IQ2_XXS,11.88,1024,2688,0.95,n3,3,cold,,,,,,0.0,,1838,1615,0.0,error,llama-server saiu (1) antes de ficar pronto,
-ladder,UD-IQ2_XXS,11.88,1024,2688,0.95,n3,3,warm,,,,,,,,1838,1615,0.0,error,llama-server saiu (1) antes de ficar pronto,
-ladder,UD-Q2_K_XL,16.16,1024,2048,0.95,off,,cold,2.87,39.02,,,,0.0,0.1,7054,2304,60.4,ok,,b12977-1579b0254
-ladder,UD-Q2_K_XL,16.16,1024,2048,0.95,off,,warm,0.52,47.84,47.41 48.08 48.02,875.5,,,0.85,7054,2304,60.4,ok,,b12977-1579b0254
-ladder,UD-Q2_K_XL,16.16,1024,2048,0.95,n2,2,cold,,,,,,0.0,,6908,1487,0.0,error,llama-server saiu (1) antes de ficar pronto,
-ladder,UD-Q2_K_XL,16.16,1024,2048,0.95,n2,2,warm,,,,,,,,6908,1487,0.0,error,llama-server saiu (1) antes de ficar pronto,
-ladder,UD-Q2_K_XL,16.16,1024,2048,0.95,n3,3,cold,,,,,,0.0,,6908,1516,0.1,error,llama-server saiu (1) antes de ficar pronto,
-ladder,UD-Q2_K_XL,16.16,1024,2048,0.95,n3,3,warm,,,,,,,,6908,1516,0.1,error,llama-server saiu (1) antes de ficar pronto,
-mtp,UD-IQ1_S,9.75,1024,1664,0,off,,cold,0.79,57.23,,,,0.0,0.3,6112,2361,7.1,ok,,b12977-1579b0254
-mtp,UD-IQ1_S,9.75,1024,1664,0,off,,warm,0.32,57.8,59.18 58.13 56.08,1062.8,,,0.77,6112,2361,7.1,ok,,b12977-1579b0254
-mtp,UD-IQ1_S,9.75,1024,1664,0,n2,2,cold,0.77,50.49,,,0.467,0.0,0.37,7126,2671,0.0,ok,,b12977-1579b0254
-mtp,UD-IQ1_S,9.75,1024,1664,0,n2,2,warm,0.39,50.41,51.52 48.73 50.99,973.0,0.46,,1.25,7126,2671,0.0,ok,,b12977-1579b0254
-mtp,UD-IQ1_S,9.75,1024,1664,0,n3,3,cold,0.78,44.49,,,0.364,0.0,0.42,7126,2719,0.0,ok,,b12977-1579b0254
-mtp,UD-IQ1_S,9.75,1024,1664,0,n3,3,warm,0.39,44.94,45.36 44.5 44.96,966.9,0.365,,1.46,7126,2719,0.0,ok,,b12977-1579b0254
-mtp,UD-IQ2_XXS,11.88,1024,1664,0.95,off,,cold,1.06,51.92,,,,0.0,0.31,6328,2544,0.0,ok,,b12977-1579b0254
-mtp,UD-IQ2_XXS,11.88,1024,1664,0.95,off,,warm,0.41,53.38,53.68 52.8 53.65,1014.1,,,0.75,6328,2544,0.0,ok,,b12977-1579b0254
-mtp,UD-IQ2_XXS,11.88,1024,1664,0.95,n2,2,cold,0.85,45.18,,,0.434,0.0,0.4,7360,2984,0.0,ok,,b12977-1579b0254
-mtp,UD-IQ2_XXS,11.88,1024,1664,0.95,n2,2,warm,0.46,46.33,48.17 43.59 47.25,927.2,0.387,,1.64,7360,2984,0.0,ok,,b12977-1579b0254
-mtp,UD-IQ2_XXS,11.88,1024,1664,0.95,n3,3,cold,0.85,36.38,,,0.243,0.0,0.59,7332,2843,0.0,ok,,b12977-1579b0254
-mtp,UD-IQ2_XXS,11.88,1024,1664,0.95,n3,3,warm,0.45,38.65,40.16 38.37 37.4,928.4,0.273,,2.29,7332,2843,0.0,ok,,b12977-1579b0254
-mtp,UD-Q2_K_XL,16.16,1024,1024,0.95,off,,cold,2.99,35.49,,,,0.0,0.21,6030,2300,28.8,ok,,b12977-1579b0254
-mtp,UD-Q2_K_XL,16.16,1024,1024,0.95,off,,warm,0.67,40.63,40.88 42.71 38.31,724.1,,,0.03,6030,2300,28.8,ok,,b12977-1579b0254
-mtp,UD-Q2_K_XL,16.16,1024,1024,0.95,n2,2,cold,5.18,32.25,,,0.417,0.0,0.41,7040,2686,38.2,ok,,b12977-1579b0254
-mtp,UD-Q2_K_XL,16.16,1024,1024,0.95,n2,2,warm,0.69,34.48,33.38 36.56 33.5,607.9,0.392,,0.03,7040,2686,38.2,ok,,b12977-1579b0254
-mtp,UD-Q2_K_XL,16.16,1024,1024,0.95,n3,3,cold,2.68,26.7,,,0.284,0.0,0.51,7040,2760,12.7,ok,,b12977-1579b0254
-mtp,UD-Q2_K_XL,16.16,1024,1024,0.95,n3,3,warm,0.68,32.35,32.82 31.93 32.29,642.0,0.334,,0.03,7040,2760,12.7,ok,,b12977-1579b0254
+phase,quant,gguf_gb,placement,ubatch,moe_cache_mib,moe_cache_cpu_share,mtp,draft_n_max,table,ttft_s,tg_tok_s,tg_runs,pp_tok_s,accept_rate,table_res_pct_before,table_res_pct_after,peak_vram_mib,peak_ram_mib,swap_in_mb,status,reason,llama_cpp
+placement-1,UD-IQ1_S,9.75,--fit (automatic),2048,,,off,,warm,,,,,,,,106,1423,72.0,error,--fit aborted (tensor_buft_overrides already set by user); loading the whole model on the GPU ran out of memory (8553 MiB buffer),
+placement-1,UD-IQ1_S,9.75,all experts in RAM + MoE cache,2048,2688,0.95,off,,warm,,,,,,,,7766,2546,0.0,error,"CUDA out of memory in a cuBLAS buffer while processing the ~4,000-token prompt, after the 3 × 512-token generations",b12977-1579b0254
+placement-1,UD-IQ1_S,9.75,all experts in RAM + MoE cache,2048,4096,0.95,off,,warm,,,,,,,,1604,1394,0.0,error,out of memory allocating the compute buffers at load (1456 MiB),
+placement-1,UD-IQ2_XXS,11.88,--fit (automatic),2048,,,off,,warm,,,,,,,,106,1444,0.0,error,--fit aborted (tensor_buft_overrides already set by user); loading the whole model on the GPU ran out of memory (10579 MiB buffer),
+placement-1,UD-IQ2_XXS,11.88,all experts in RAM + MoE cache,2048,2688,0.95,off,,warm,,,,,,,,7774,1843,0.0,error,CUDA resource allocation failed on the warm-up request,b12977-1579b0254
+placement-1,UD-IQ2_XXS,11.88,all experts in RAM + MoE cache,2048,4096,0.95,off,,warm,,,,,,,,1806,1660,0.1,error,out of memory allocating the compute buffers at load (1464 MiB),
+placement-2,UD-IQ1_S,9.75,all experts in RAM + MoE cache,1024,2048,0.95,off,,warm,0.37,36.74,35.65 44.5 30.08,1055.2,,,0.03,6508,2291,39.1,ok,,b12977-1579b0254
+placement-2,UD-IQ1_S,9.75,all experts in RAM + MoE cache,1024,2688,0.95,off,,warm,0.31,42.64,44.7 42.85 40.38,1104.2,,,0.79,7148,2410,0.0,ok,,b12977-1579b0254
+placement-2,UD-IQ1_S,9.75,all experts in RAM + MoE cache,512,2688,0.95,off,,warm,0.3,42.82,44.76 43.16 40.54,879.5,,,0.79,6848,2346,0.0,ok,,b12977-1579b0254
+placement-2,UD-IQ1_S,9.75,experts of 20 layers in RAM,1024,,,off,,warm,,,,,,,,5340,1362,0.0,error,out of memory allocating the compute buffers at load (874 MiB),
+placement-2,UD-IQ2_XXS,11.88,all experts in RAM + MoE cache,1024,2048,0.95,off,,warm,0.37,53.87,53.11 53.55 54.94,1044.6,,,0.69,6712,2434,0.2,ok,,b12977-1579b0254
+placement-2,UD-IQ2_XXS,11.88,all experts in RAM + MoE cache,1024,2688,0.95,off,,warm,0.32,55.13,55.3 54.89 55.19,1078.7,,,0.57,7350,2419,0.0,ok,,b12977-1579b0254
+placement-2,UD-IQ2_XXS,11.88,all experts in RAM + MoE cache,512,2688,0.95,off,,warm,0.32,55.27,55.28 55.07 55.46,826.7,,,0.65,7058,2361,0.0,ok,,b12977-1579b0254
+placement-2,UD-IQ2_XXS,11.88,experts of 20 layers in RAM,1024,,,off,,warm,,,,,,,,6566,1358,0.0,error,out of memory allocating the model weights on the GPU (1360 MiB buffer),
+placement-2,UD-Q2_K_XL,16.16,all experts in RAM + MoE cache,1024,2048,0.95,off,,warm,0.55,44.61,45.44 41.6 46.8,756.1,,,0.82,7056,2216,31.6,ok,,b12977-1579b0254
+placement-2,UD-Q2_K_XL,16.16,all experts in RAM + MoE cache,1024,2688,0.95,off,,warm,0.53,45.19,40.75 47.11 47.71,692.2,,,0.03,7692,2329,38.3,ok,,b12977-1579b0254
+placement-2,UD-Q2_K_XL,16.16,all experts in RAM + MoE cache,512,2688,0.95,off,,warm,0.5,45.62,41.8 47.58 47.47,588.7,,,0.34,7338,2261,45.8,ok,,b12977-1579b0254
+placement-2,UD-Q2_K_XL,16.16,experts of 20 layers in RAM,1024,,,off,,warm,,,,,,,,106,1338,106.4,error,out of memory allocating the model weights on the GPU (8441 MiB buffer),
+share,UD-IQ1_S,9.75,all experts in RAM + MoE cache,1024,2688,0,off,,warm,0.28,62.01,62.43 62.15 61.45,1119.6,,,0.77,7138,2299,45.8,ok,,b12977-1579b0254
+share,UD-IQ1_S,9.75,all experts in RAM + MoE cache,1024,2688,0.5,off,,warm,0.31,53.46,52.97 53.0 54.42,1096.7,,,1.45,7148,2394,0.0,ok,,b12977-1579b0254
+share,UD-IQ2_XXS,11.88,all experts in RAM + MoE cache,1024,2688,0,off,,warm,0.38,52.75,50.44 52.35 55.45,1026.0,,,0.8,7342,2317,1.5,ok,,b12977-1579b0254
+share,UD-IQ2_XXS,11.88,all experts in RAM + MoE cache,1024,2688,0.5,off,,warm,0.33,54.36,54.06 54.77 54.26,1059.8,,,1.48,7350,2436,0.0,ok,,b12977-1579b0254
+ladder,UD-IQ1_S,9.75,all experts in RAM + MoE cache,1024,2688,0,off,,cold,1.08,60.01,,,,0.0,0.3,7138,2279,45.9,ok,,b12977-1579b0254
+ladder,UD-IQ1_S,9.75,all experts in RAM + MoE cache,1024,2688,0,off,,warm,0.29,62.02,63.21 61.69 61.15,1104.7,,,0.77,7138,2279,45.9,ok,,b12977-1579b0254
+ladder,UD-IQ1_S,9.75,all experts in RAM + MoE cache,1024,2688,0,n2,2,cold,,,,,,0.0,,6978,1615,0.0,error,out of memory allocating the compute buffers of the MTP draft context at load (571 MiB),
+ladder,UD-IQ1_S,9.75,all experts in RAM + MoE cache,1024,2688,0,n2,2,warm,,,,,,,,6978,1615,0.0,error,out of memory allocating the compute buffers of the MTP draft context at load (571 MiB),
+ladder,UD-IQ1_S,9.75,all experts in RAM + MoE cache,1024,2688,0,n3,3,cold,,,,,,0.0,,1636,1610,0.5,error,out of memory allocating the compute buffers of the MTP draft context at load (571 MiB),
+ladder,UD-IQ1_S,9.75,all experts in RAM + MoE cache,1024,2688,0,n3,3,warm,,,,,,,,1636,1610,0.5,error,out of memory allocating the compute buffers of the MTP draft context at load (571 MiB),
+ladder,UD-IQ2_XXS,11.88,all experts in RAM + MoE cache,1024,2688,0.95,off,,cold,1.14,53.33,,,,0.0,0.23,7350,2474,44.1,ok,,b12977-1579b0254
+ladder,UD-IQ2_XXS,11.88,all experts in RAM + MoE cache,1024,2688,0.95,off,,warm,0.32,54.24,53.17 54.65 54.9,1075.6,,,0.88,7350,2474,44.1,ok,,b12977-1579b0254
+ladder,UD-IQ2_XXS,11.88,all experts in RAM + MoE cache,1024,2688,0.95,n2,2,cold,,,,,,0.0,,7200,1593,0.0,error,out of memory allocating the compute buffers of the MTP draft context at load (571 MiB),
+ladder,UD-IQ2_XXS,11.88,all experts in RAM + MoE cache,1024,2688,0.95,n2,2,warm,,,,,,,,7200,1593,0.0,error,out of memory allocating the compute buffers of the MTP draft context at load (571 MiB),
+ladder,UD-IQ2_XXS,11.88,all experts in RAM + MoE cache,1024,2688,0.95,n3,3,cold,,,,,,0.0,,1838,1615,0.0,error,out of memory allocating the compute buffers of the MTP draft context at load (571 MiB),
+ladder,UD-IQ2_XXS,11.88,all experts in RAM + MoE cache,1024,2688,0.95,n3,3,warm,,,,,,,,1838,1615,0.0,error,out of memory allocating the compute buffers of the MTP draft context at load (571 MiB),
+ladder,UD-Q2_K_XL,16.16,all experts in RAM + MoE cache,1024,2048,0.95,off,,cold,2.87,39.02,,,,0.0,0.1,7054,2304,60.4,ok,,b12977-1579b0254
+ladder,UD-Q2_K_XL,16.16,all experts in RAM + MoE cache,1024,2048,0.95,off,,warm,0.52,47.84,47.41 48.08 48.02,875.5,,,0.85,7054,2304,60.4,ok,,b12977-1579b0254
+ladder,UD-Q2_K_XL,16.16,all experts in RAM + MoE cache,1024,2048,0.95,n2,2,cold,,,,,,0.0,,6908,1487,0.0,error,out of memory allocating the compute buffers of the MTP draft context at load (571 MiB),
+ladder,UD-Q2_K_XL,16.16,all experts in RAM + MoE cache,1024,2048,0.95,n2,2,warm,,,,,,,,6908,1487,0.0,error,out of memory allocating the compute buffers of the MTP draft context at load (571 MiB),
+ladder,UD-Q2_K_XL,16.16,all experts in RAM + MoE cache,1024,2048,0.95,n3,3,cold,,,,,,0.0,,6908,1516,0.1,error,out of memory allocating the compute buffers of the MTP draft context at load (571 MiB),
+ladder,UD-Q2_K_XL,16.16,all experts in RAM + MoE cache,1024,2048,0.95,n3,3,warm,,,,,,,,6908,1516,0.1,error,out of memory allocating the compute buffers of the MTP draft context at load (571 MiB),
+mtp,UD-IQ1_S,9.75,all experts in RAM + MoE cache,1024,1664,0,off,,cold,0.79,57.23,,,,0.0,0.3,6112,2361,7.1,ok,,b12977-1579b0254
+mtp,UD-IQ1_S,9.75,all experts in RAM + MoE cache,1024,1664,0,off,,warm,0.32,57.8,59.18 58.13 56.08,1062.8,,,0.77,6112,2361,7.1,ok,,b12977-1579b0254
+mtp,UD-IQ1_S,9.75,all experts in RAM + MoE cache,1024,1664,0,n2,2,cold,0.77,50.49,,,0.467,0.0,0.37,7126,2671,0.0,ok,,b12977-1579b0254
+mtp,UD-IQ1_S,9.75,all experts in RAM + MoE cache,1024,1664,0,n2,2,warm,0.39,50.41,51.52 48.73 50.99,973.0,0.46,,1.25,7126,2671,0.0,ok,,b12977-1579b0254
+mtp,UD-IQ1_S,9.75,all experts in RAM + MoE cache,1024,1664,0,n3,3,cold,0.78,44.49,,,0.364,0.0,0.42,7126,2719,0.0,ok,,b12977-1579b0254
+mtp,UD-IQ1_S,9.75,all experts in RAM + MoE cache,1024,1664,0,n3,3,warm,0.39,44.94,45.36 44.5 44.96,966.9,0.365,,1.46,7126,2719,0.0,ok,,b12977-1579b0254
+mtp,UD-IQ2_XXS,11.88,all experts in RAM + MoE cache,1024,1664,0.95,off,,cold,1.06,51.92,,,,0.0,0.31,6328,2544,0.0,ok,,b12977-1579b0254
+mtp,UD-IQ2_XXS,11.88,all experts in RAM + MoE cache,1024,1664,0.95,off,,warm,0.41,53.38,53.68 52.8 53.65,1014.1,,,0.75,6328,2544,0.0,ok,,b12977-1579b0254
+mtp,UD-IQ2_XXS,11.88,all experts in RAM + MoE cache,1024,1664,0.95,n2,2,cold,0.85,45.18,,,0.434,0.0,0.4,7360,2984,0.0,ok,,b12977-1579b0254
+mtp,UD-IQ2_XXS,11.88,all experts in RAM + MoE cache,1024,1664,0.95,n2,2,warm,0.46,46.33,48.17 43.59 47.25,927.2,0.387,,1.64,7360,2984,0.0,ok,,b12977-1579b0254
+mtp,UD-IQ2_XXS,11.88,all experts in RAM + MoE cache,1024,1664,0.95,n3,3,cold,0.85,36.38,,,0.243,0.0,0.59,7332,2843,0.0,ok,,b12977-1579b0254
+mtp,UD-IQ2_XXS,11.88,all experts in RAM + MoE cache,1024,1664,0.95,n3,3,warm,0.45,38.65,40.16 38.37 37.4,928.4,0.273,,2.29,7332,2843,0.0,ok,,b12977-1579b0254
+mtp,UD-Q2_K_XL,16.16,all experts in RAM + MoE cache,1024,1024,0.95,off,,cold,2.99,35.49,,,,0.0,0.21,6030,2300,28.8,ok,,b12977-1579b0254
+mtp,UD-Q2_K_XL,16.16,all experts in RAM + MoE cache,1024,1024,0.95,off,,warm,0.67,40.63,40.88 42.71 38.31,724.1,,,0.03,6030,2300,28.8,ok,,b12977-1579b0254
+mtp,UD-Q2_K_XL,16.16,all experts in RAM + MoE cache,1024,1024,0.95,n2,2,cold,5.18,32.25,,,0.417,0.0,0.41,7040,2686,38.2,ok,,b12977-1579b0254
+mtp,UD-Q2_K_XL,16.16,all experts in RAM + MoE cache,1024,1024,0.95,n2,2,warm,0.69,34.48,33.38 36.56 33.5,607.9,0.392,,0.03,7040,2686,38.2,ok,,b12977-1579b0254
+mtp,UD-Q2_K_XL,16.16,all experts in RAM + MoE cache,1024,1024,0.95,n3,3,cold,2.68,26.7,,,0.284,0.0,0.51,7040,2760,12.7,ok,,b12977-1579b0254
+mtp,UD-Q2_K_XL,16.16,all experts in RAM + MoE cache,1024,1024,0.95,n3,3,warm,0.68,32.35,32.82 31.93 32.29,642.0,0.334,,0.03,7040,2760,12.7,ok,,b12977-1579b0254
