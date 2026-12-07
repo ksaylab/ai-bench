@@ -1,0 +1,97 @@
+# Models for "Qwen4 at 1 bit" (PC with an RTX 2060 Super 8 GB and 16 GB of RAM): Qwen4-35B-A3B (35B MoE, 3B active,
+# a built-in MTP layer and a 20B-value n-gram table, "engram") in two unsloth GGUFs of the same revision (400b911):
+# UD-IQ1_S (9.75 GB) and UD-Q2_K_XL (16.16 GB). Each quant's own table file (-00002-of-00002) is not used: both load
+# the same IQ4_NL table (Qwen4-35B-A3B-engram-IQ4_NL.gguf_file, 11.52 GB) with llama-server's --ple, kept off the GPU
+# (-ot per_layer_token_embd=CPU) and read through mmap. The experts live in RAM with the MoE cache, the way
+# qwen3.6-35b-a3b runs. They run against ornith1.5-9b and qwen3.6-35b-a3b on the v4 batteries of agent, chat_pt and
+# rag; those two are the runs of episode 10 (same llama.cpp v1.1.1 build, presets, GGUF and sampling), copied here
+# with `aibench copy-run`. `name` is what the server receives in "model" (llama-server preset name in router mode)
+# and `gguf` the file (for Qwen4, the first file of the split).
+# The batteries run without MTP (speculative decoding with the built-in layer): with the MoE cache of the presets the
+# draft context does not fit on the GPU, and with a 1 GiB smaller cache it fits but generates slower than without it
+# (results/ladder.csv). The comparison models run as in episode 10: ornith1.5-9b with its MTP, qwen3.6-35b-a3b without.
+
+# `[model.sampling]`: pinned sampling sent on every call (METHODOLOGY.md 8.4); `seed` is the base seed, repeat
+# n uses seed + n. `source`/`card`/`verified` document where the values come from.
+
+# `thinking = 2048`: the model thinks with a reasoning budget of 2048 tokens, sent per request over the server
+# preset's budget (`run` reads it, like `--thinking 2048`). The results name them model@think-2048. Qwen4 sets how
+# much it thinks with the chat template's `reasoning_effort`; it is left at the template's default (high).
+
+[[model]]
+name = "qwen4-35b-a3b-iq1s"
+gguf = "Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf"
+group = "limit"
+machines = ["pc-rtx2060"]
+thinking = 2048
+
+[model.sampling]
+temperature = 1.0
+top_p = 0.95
+top_k = 20
+min_p = 0.0
+presence_penalty = 0.0
+repeat_penalty = 1.0
+seed = 1000
+source = "Qwen4-35B-A3B card, thinking mode: temperature=1.0, top_p=0.95, top_k=20, min_p=0.0, presence_penalty=0.0, repetition_penalty=1.0"
+card = "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+verified = true
+
+[[model]]
+name = "qwen4-35b-a3b-q2kxl"
+gguf = "Qwen4-35B-A3B-UD-Q2_K_XL-00001-of-00002.gguf"
+group = "limit"
+machines = ["pc-rtx2060"]
+thinking = 2048
+
+[model.sampling]
+temperature = 1.0
+top_p = 0.95
+top_k = 20
+min_p = 0.0
+presence_penalty = 0.0
+repeat_penalty = 1.0
+seed = 1000
+source = "Qwen4-35B-A3B card, thinking mode: temperature=1.0, top_p=0.95, top_k=20, min_p=0.0, presence_penalty=0.0, repetition_penalty=1.0"
+card = "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+verified = true
+
+[[model]]
+name = "ornith1.5-9b"
+gguf = "Ornith-1.5-9B-Q4_K_M.gguf"
+group = "medium"
+machines = ["pc-rtx2060"]
+thinking = 2048
+
+[model.sampling]
+temperature = 0.6
+top_p = 0.95
+top_k = 20
+min_p = 0.0
+presence_penalty = 0.0
+repeat_penalty = 1.0
+seed = 1000
+source = "Ornith 1.5 card, precise coding (thinking on by default); the card's general-task set (temperature 1.0, presence_penalty 1.5) is not used: one set per model"
+card = "https://huggingface.co/ornith-ai/Ornith-1.5-9B"
+verified = true
+
+
+[[model]]
+name = "qwen3.6-35b-a3b"
+gguf = "Qwen3.6-35B-A3B-UD-Q3_K_XL.gguf"
+group = "limit"
+machines = ["pc-rtx2060"]
+thinking = 2048
+
+[model.sampling]
+temperature = 1.0
+top_p = 0.95
+top_k = 20
+min_p = 0.0
+presence_penalty = 1.5
+repeat_penalty = 1.0
+seed = 1000
+source = "Qwen3.6 card, thinking mode, general tasks: temperature=1.0, top_p=0.95, top_k=20, min_p=0.0, presence_penalty=1.5, repetition_penalty=1.0. Not the card's precise-coding set (temperature 0.6, no presence_penalty): with it the model looped and ran out of tokens on trivial prompts on the PC"
+card = "https://huggingface.co/Qwen/Qwen3.6-35B-A3B"
+verified = true
+
