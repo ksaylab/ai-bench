@@ -30,14 +30,14 @@ llama.cpp: v1.1.1 (build 12977) for every run, as in episode 10. unsloth revisio
 
 ## Speed ladder (2026-12-07)
 
-`results/ladder.csv` has every measurement, in five phases: `placement-1` and `placement-2` (where the experts go),
+`results/ladder.csv` has every measurement, in six phases: `placement-1` and `placement-2` (where the experts go),
 `share` (who computes the MoE cache misses), `ladder` (the three quants, each in its best placement, with MTP off, 2
-and 3 draft tokens, the n-gram table cold and warm) and `mtp` (MTP on and off with a 1 GiB smaller cache, so the draft
-context fits). Each row is the server's own timing: 3 × 512 generated tokens and 2 × a ~4,000-token prompt when warm,
-and the first 512-token answer right after the server starts when cold. The `placement` column says where the experts
-went, and `reason` why a configuration failed. The scripts are in `scripts/`: `ladder.sh` runs each phase and
-`qwen4_ladder.py` takes one measurement (it starts the server, drops the table from the page cache, records fincore,
-VRAM, RAM and swap) and converts the results to CSV.
+and 3 draft tokens, the n-gram table cold and warm), `mtp` (MTP on and off with a 1 GiB smaller cache, so the draft
+context fits) and `cache` (one of the extras below). Each row is the server's own timing: 3 × 512 generated tokens
+and 2 × a ~4,000-token prompt when warm, and the first 512-token answer right after the server starts when cold. The
+`placement` column says where the experts went, and `reason` why a configuration failed. The scripts are in
+`scripts/`: `ladder.sh` runs each phase and `qwen4_ladder.py` takes one measurement (it starts the server, drops the
+table from the page cache, records fincore, VRAM, RAM and swap) and converts the results to CSV.
 
 | Quant | Main file | Generation, warm | Generation, cold | Time to first token, cold | Prompt | VRAM |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -115,6 +115,24 @@ is `peak_vram_mib`. Verdicts are in `results/verdicts.md`. No run has errors. Th
   is above it in `chat_pt` (92.4% against 86.4%) and equal in `rag` (93.0%).
 - **Energy.** One `agent` run (20 cases) takes 3.66 Wh with `qwen4-35b-a3b-iq1s`, 4.27 with `qwen4-35b-a3b-q2kxl`,
   5.24 with `ornith1.5-9b` and 11.89 with `qwen3.6-35b-a3b` (`wh_per_run`).
+
+## Extras (2026-12-08)
+
+Two follow-ups on `qwen4-35b-a3b-iq1s`, after the episode, on the same PC, llama.cpp build and GGUF.
+
+- **A 4096-token reasoning budget does not change the `chat_pt` score.** The run
+  `results/runs/2026-12-08-0934-pc-rtx2060-qwen4-35b-a3b-iq1s-think4096-v4` sends `--thinking 4096` instead of 2048
+  (the results name it `qwen4-35b-a3b-iq1s@think-4096`). It scores 18, 20 and 17 of 22, exactly as with 2048 (83.3%,
+  Unstable, borderline), and fails the same cases in the same repeats. With the seeds fixed, 60 of the 66 answers have
+  the same number of generated tokens as with 2048; the other 6 are the answers that reached the 2048 budget, and with
+  4096 they think to about 4,100 tokens (4 of them reach the new budget) and still fail, `false_premise_holiday` in
+  all three repeats. A `chat_pt` answer takes 11.38 s instead of 8.59 s (+32%) for no gain. The batteries keep 2048.
+- **A larger MoE cache is slightly faster.** Phase `cache` of `results/ladder.csv`: 2688 (the ladder's), 3072 and
+  3328 MiB interleaved, 3 runs each, share 0, ubatch 1024, warm table, no MTP (`scripts/ladder.sh cache`). Generation
+  averages 62.0, 63.0 and 63.5 tok/s (+1.6% and +2.4%), with every run within 0.7 tok/s of its size's average, and
+  peak VRAM is 7138, 7522 and 7778 MiB. The PC's `qwen4-35b-a3b-iq1s` preset now uses 3072 MiB, which keeps 428 MiB
+  of headroom under the 7950 MiB the presets stay within; 3328 would add 0.8% and leave 172 MiB. The scores above were
+  measured with 2688 MiB: the cache changes the speed, not the answers.
 
 Files: `results/scores.csv`, `results/verdicts.md`, `results/executions.csv`, `results/runs/`, `results/ladder.csv`,
 `results/table-cache.csv`.

@@ -12,6 +12,7 @@
 #   ladder      the chosen placement of each quant × MTP (off, n2, n3), cold table then warm
 #   mtp         MTP does not load with the ladder's cache (the draft context asks +571 MiB of compute buffers on the
 #               GPU); here the cache is 1024 MiB smaller, with and without MTP, to compare on the same cache
+#   cache       extra (2026-12-08): UD-IQ1_S with a 2688, 3072 and 3328 MiB MoE cache, interleaved, 3 runs each, warm
 set -u
 : "${BIN:?set BIN to the llama.cpp bin directory}" "${MODELS:?set MODELS}" "${OUT:?set OUT}"
 HERE=$(cd "$(dirname "$0")" && pwd); L=(python3 "$HERE/qwen4_ladder.py")
@@ -74,6 +75,13 @@ case "$PHASE" in
         run $q $mtp "$PHASE" --cold -- -m "${GGUF[$q]}" "${COMMON[@]}" $P
       done
     done ;;
-  *) echo "usage: $0 placement1|placement2|share|ladder|mtp"; exit 2 ;;
+  cache)
+    for rep in 1 2 3; do
+      for c in 2688 3072 3328; do
+        run UD-IQ1_S off "c$c-r$rep" -- -m "${GGUF[UD-IQ1_S]}" "${COMMON[@]}" -ngl 99 -ub 1024 -cmoe --moe-cache-mib $c \
+            --moe-cache-cpu-share 0
+      done
+    done ;;
+  *) echo "usage: $0 placement1|placement2|share|ladder|mtp|cache"; exit 2 ;;
 esac
 echo "=== ALL DONE $(date '+%F %T')"
