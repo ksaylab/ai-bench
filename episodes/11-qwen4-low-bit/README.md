@@ -124,9 +124,11 @@ Two follow-ups on `qwen4-35b-a3b-iq1s`, after the episode, on the same PC, llama
   `results/runs/2026-12-08-0934-pc-rtx2060-qwen4-35b-a3b-iq1s-think4096-v4` sends `--thinking 4096` instead of 2048
   (the results name it `qwen4-35b-a3b-iq1s@think-4096`). It scores 18, 20 and 17 of 22, exactly as with 2048 (83.3%,
   Unstable, borderline), and fails the same cases in the same repeats. With the seeds fixed, 60 of the 66 answers have
-  the same number of generated tokens as with 2048; the other 6 are the answers that reached the 2048 budget, and with
-  4096 they think to about 4,100 tokens (4 of them reach the new budget) and still fail, `false_premise_holiday` in
-  all three repeats. A `chat_pt` answer takes 11.38 s instead of 8.59 s (+32%) for no gain. The batteries keep 2048.
+  the same number of generated tokens as with 2048; the other 6 are the answers that reached the 2048 budget. With 4096,
+  five of them think to 4,066 to 4,243 generated tokens (4 reach the new budget) and one, `incident_summary`, to 2,397.
+  None changes its result: the five that failed still fail, `false_premise_holiday` in all three repeats, and
+  `weekday_of_date` (repeat 2) passes with both budgets. A `chat_pt` answer takes 11.38 s instead of 8.59 s (+32%)
+  for no gain. The batteries keep 2048.
 - **A larger MoE cache is slightly faster.** Phase `cache` of `results/ladder.csv`: 2688 (the ladder's), 3072 and
   3328 MiB interleaved, 3 runs each, share 0, ubatch 1024, warm table, no MTP (`scripts/ladder.sh cache`). Generation
   averages 62.0, 63.0 and 63.5 tok/s (+1.6% and +2.4%), with every run within 0.7 tok/s of its size's average, and
