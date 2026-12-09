@@ -1,0 +1,15 @@
+phase,quant,gguf_gb,placement,ubatch,moe_cache_mib,moe_cache_cpu_share,mtp,draft_n_max,table,ttft_s,tg_tok_s,tg_runs,pp_tok_s,accept_rate,table_res_pct_before,table_res_pct_after,peak_vram_mib,peak_ram_mib,swap_in_mb,status,reason,llama_cpp
+cache,Q4_K_M,9.12,all experts in RAM + MoE cache,1024,2688,0.95,off,,warm,0.48,66.4,66.26 62.46 70.47,1155.7,,,,6122,1749,0.0,ok,,b12977-1579b0254
+cache,Q4_K_M,9.12,all experts in RAM + MoE cache,1024,3072,0.95,off,,warm,0.43,62.03,57.21 68.07 60.81,1184.6,,,,6506,1753,0.0,ok,,b12977-1579b0254
+cache,Q4_K_M,9.12,all experts in RAM + MoE cache,1024,3584,0.95,off,,warm,0.39,68.08,57.74 72.54 73.95,1253.3,,,,7016,1782,0.0,ok,,b12977-1579b0254
+cache,Q4_K_M,9.12,all experts in RAM + MoE cache,1024,4096,0.95,off,,warm,0.33,76.26,80.79 70.84 77.15,1336.4,,,,7530,1782,0.0,ok,,b12977-1579b0254
+cache,Q4_K_M,9.12,all experts in RAM + MoE cache,1024,2688,0.95,off,,warm,0.48,66.01,65.36 62.13 70.54,1151.0,,,,6122,1815,0.1,ok,,b12977-1579b0254
+cache,Q4_K_M,9.12,all experts in RAM + MoE cache,1024,3072,0.95,off,,warm,0.44,61.96,56.92 68.18 60.78,1179.1,,,,6506,1802,0.0,ok,,b12977-1579b0254
+cache,Q4_K_M,9.12,all experts in RAM + MoE cache,1024,3584,0.95,off,,warm,0.39,68.04,57.96 72.43 73.74,1252.8,,,,7016,1797,0.0,ok,,b12977-1579b0254
+cache,Q4_K_M,9.12,all experts in RAM + MoE cache,1024,4096,0.95,off,,warm,0.33,76.86,80.86 71.45 78.25,1332.1,,,,7530,1811,0.0,ok,,b12977-1579b0254
+cache,Q4_K_M,9.12,all experts in RAM + MoE cache,1024,2688,0.95,off,,warm,0.48,66.15,65.86 62.04 70.54,1149.7,,,,6122,1795,0.0,ok,,b12977-1579b0254
+cache,Q4_K_M,9.12,all experts in RAM + MoE cache,1024,3072,0.95,off,,warm,0.44,61.76,57.32 67.76 60.2,1178.2,,,,6506,1808,0.0,ok,,b12977-1579b0254
+cache,Q4_K_M,9.12,all experts in RAM + MoE cache,1024,3584,0.95,off,,warm,0.39,67.97,57.87 72.27 73.76,1247.7,,,,7016,1776,0.0,ok,,b12977-1579b0254
+cache,Q4_K_M,9.12,all experts in RAM + MoE cache,1024,4096,0.95,off,,warm,0.33,76.88,80.84 71.44 78.36,1329.0,,,,7530,1808,0.0,ok,,b12977-1579b0254
+final,IQ2_M,5.81,all on the GPU (-ngl 99),,,,off,,warm,0.1,62.11,72.23 57.43 56.68,1735.3,,,,7624,1639,0.0,ok,,b12977-1579b0254
+final,Q4_K_M,9.12,all experts in RAM + MoE cache,1024,4096,0.95,off,,warm,0.33,76.65,80.38 71.4 78.18,1332.8,,,,7530,1737,0.5,ok,,b12977-1579b0254
