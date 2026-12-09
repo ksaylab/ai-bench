@@ -1,0 +1,4 @@
+machine,model,use_case,battery,battery_version,passed,executions,cases,runs,score_pct,min_run_pct,max_run_pct,easy_pct,medium_pct,hard_pct,unstable_cases,errors,threshold_pct,verdict,tier_qualifier,borderline,ceiling_pct,floor_pct,pct_of_ceiling,normalized,calibrated,avg_time_s,avg_tok_s,avg_ttft_s,avg_gen_tok_s,peak_vram_mib,avg_power_w,wh_per_run,cost_usd
+pc-rtx2060,nemotron3.5-bolt-e2b@think-2048,agent,28178aaf6f13,v4,45,60,20,3,75.0,70.0,80.0,100.0,100.0,66.7,6,0,80.0,Unstable,,0,100.0,18.3,75.0,69.4,1,5.03,88.43,0.128,90.92,2594,141.7,3.9603,
+pc-rtx2060,nemotron3.5-bolt-e2b@think-2048,chat_pt,bcaa947ab167,v4,47,66,22,3,71.2,68.2,72.7,100.0,66.7,66.7,6,0,80.0,Not good for,,0,100.0,19.7,71.2,64.1,1,4.54,92.17,0.078,93.94,2594,143.5,3.9839,
+pc-rtx2060,nemotron3.5-bolt-e2b@think-2048,rag,df0f60dedfec,v4,34,57,19,3,59.6,57.9,63.2,100.0,57.1,53.3,5,0,80.0,Not good for,,0,100.0,31.6,59.6,40.9,1,6.04,88.33,0.116,90.52,2594,142.5,4.5437,

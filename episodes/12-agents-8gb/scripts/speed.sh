@@ -13,6 +13,9 @@
 #          router preset
 #   final  the community IQ2_M (5.81 GB) all on the GPU and the Q4_K_M with the chosen cache (CACHE), the same
 #          measurement for both
+#   router (not run by this script) router_tg.py through the router presets, the two files interleaved in 2 rounds:
+#          the final phase gave 62.1 against 76.7 tok/s, with the IQ2_M falling from 72 to 57 over its three answers;
+#          the speed of each 512-token answer depends on the text (seed 2 gives ~64 tok/s on the IQ2_M every time)
 # DRY_RUN=1 prints the server commands and runs nothing.
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -22,7 +25,7 @@ if [ "${1:-}" = "--to-csv" ]; then
   OUT=$2 DST=$3
   python3 - "$OUT" <<'EOF' > "$OUT/all.jsonl"
 import json, pathlib, sys
-for phase in ("cache", "final"):
+for phase in ("cache", "final", "router"):
     p = pathlib.Path(sys.argv[1]) / f"{phase}.jsonl"
     if p.exists():
         for line in p.read_text().splitlines():

@@ -1,0 +1,184 @@
+run_id,machine,model,use_case,case,tier,rep,seed,passed,reason,time_s,prompt_tokens,completion_tokens,tok_s,ttft_s,gen_tok_s,peak_vram_mib,avg_power_w,energy_wh,cost_usd,finish,judge_score,judge_cost_usd,context_words,battery
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,chat_pt,explain_vpn,easy,0,1000,1,,6.941,34,536,77.22,3.041,137.42,3616,113.0,0.217862,,stop,,,,bcaa947ab167
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,chat_pt,formal_rewrite,easy,0,1000,1,,5.328,42,716,134.38,0.042,135.45,3616,147.9,0.218997,,stop,,,,bcaa947ab167
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,chat_pt,incident_summary,easy,0,1000,1,,4.423,126,588,132.95,0.055,134.62,3618,148.9,0.182929,,stop,,,,bcaa947ab167
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,chat_pt,grammar_fix,medium,0,1000,0,missing: faz dois anos,15.19,74,2081,137.0,0.051,137.46,3618,149.6,0.631342,,stop,,,,bcaa947ab167
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,chat_pt,false_premise_states,medium,0,1000,1,,16.184,32,2191,135.38,0.056,135.85,3618,149.9,0.673858,,stop,,,,bcaa947ab167
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,chat_pt,list_without_words,medium,0,1000,1,,4.309,61,581,134.85,0.062,136.81,3618,150.0,0.179607,,stop,,,,bcaa947ab167
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,chat_pt,dates_in_order,hard,0,1000,1,,5.182,95,693,133.73,0.051,135.05,3618,149.8,0.215698,,stop,,,,bcaa947ab167
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,chat_pt,relative_deadlines_order,hard,0,1000,1,,15.523,101,2103,135.48,0.052,135.93,3618,150.2,0.647473,,stop,,,,bcaa947ab167
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,chat_pt,false_premise_holiday,medium,0,1000,1,,15.721,40,2142,136.25,0.062,136.78,3618,149.9,0.654566,,stop,,,,bcaa947ab167
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,chat_pt,yes_no_only,medium,0,1000,1,,1.668,39,219,131.32,0.055,135.82,3618,148.1,0.068622,,stop,,,,bcaa947ab167
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,chat_pt,false_premise_capital,medium,0,1000,1,,4.107,33,554,134.9,0.039,136.19,3618,149.1,0.170086,,stop,,,,bcaa947ab167
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,chat_pt,exact_word_count,hard,0,1000,1,,7.478,41,1023,136.79,0.041,137.54,3618,149.1,0.3098,,stop,,,,bcaa947ab167
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,chat_pt,weekday_of_date,hard,0,1000,1,,15.127,34,2076,137.24,0.046,137.65,3618,150.8,0.633687,,stop,,,,bcaa947ab167
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,chat_pt,date_plus_45_days,hard,0,1000,1,,15.345,41,2062,134.38,0.058,134.89,3618,150.1,0.639594,,stop,,,,bcaa947ab167
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,chat_pt,raise_then_discount,hard,0,1000,1,,3.374,58,451,133.67,0.055,135.88,3618,149.3,0.139981,,stop,,,,bcaa947ab167
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,chat_pt,words_ending_cao,hard,0,1000,1,,15.102,49,2069,137.0,0.042,137.39,3618,149.6,0.627722,,stop,,,,bcaa947ab167
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,chat_pt,business_days_deadline,hard,0,1000,1,,12.231,65,1629,133.18,0.057,133.8,3618,148.3,0.503915,,stop,,,,bcaa947ab167
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,chat_pt,compound_interest,hard,0,1000,1,,2.689,54,358,133.14,0.051,135.71,3618,149.7,0.11183,,stop,,,,bcaa947ab167
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,chat_pt,flight_duration,hard,0,1000,1,,3.102,61,415,133.8,0.041,135.59,3618,149.7,0.129008,,stop,,,,bcaa947ab167
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,chat_pt,deadline_tiradentes,hard,0,1000,0,missing: \b22/04\b,15.075,71,2062,136.78,0.044,137.18,3618,150.1,0.62874,,stop,,,,bcaa947ab167
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,chat_pt,lisbon_time_summer,hard,0,1000,1,,6.596,54,876,132.81,0.056,133.95,3618,149.9,0.274647,,stop,,,,bcaa947ab167
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,chat_pt,weekday_new_year_2027,medium,0,1000,0,missing: sexta,14.988,35,2057,137.24,0.041,137.61,3618,150.3,0.625784,,stop,,,,bcaa947ab167
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,rag,single_passage,easy,0,1000,1,,2.213,279,284,128.36,0.088,133.67,3618,149.5,0.091877,,stop,,,,df0f60dedfec
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,rag,answer_absent,easy,0,1000,1,,3.272,284,428,130.8,0.077,133.93,3618,147.6,0.134249,,stop,,,,df0f60dedfec
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,rag,long_two_hops,hard,0,1000,1,,3.689,3976,398,107.9,0.664,131.61,3622,148.2,0.151874,,stop,,,3000,df0f60dedfec
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,rag,meal_limit_by_date,hard,0,1000,0,"missing citation [5, 6]",17.013,676,2262,132.96,0.164,134.25,3622,149.6,0.707161,,stop,,,,df0f60dedfec
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,rag,meal_domestic_unchanged,medium,0,1000,1,,5.399,659,705,130.58,0.127,133.72,3622,149.4,0.223997,,stop,,,,df0f60dedfec
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,rag,sev3_no_target,medium,0,1000,1,,3.575,661,465,130.09,0.116,134.44,3622,149.2,0.148122,,stop,,,,df0f60dedfec
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,rag,payments_oncall_lead,hard,0,1000,1,,4.184,658,546,130.49,0.099,133.65,3622,149.4,0.173669,,stop,,,,df0f60dedfec
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,rag,purchase_quotes_after_change,hard,0,1000,1,,7.601,672,1010,132.87,0.099,134.61,3622,149.5,0.315693,,stop,,,,df0f60dedfec
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,rag,purchase_cfo,medium,0,1000,1,,9.903,666,1305,131.78,0.116,133.35,3622,149.1,0.41028,,stop,,,,df0f60dedfec
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,rag,credential_rotation_date,medium,0,1000,0,extra citation [2],54.665,676,7230,132.26,0.12,132.55,3622,149.7,2.273746,,stop,,,,df0f60dedfec
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,rag,vpn_effective_date,medium,0,1000,1,,15.549,678,2065,132.81,0.177,134.34,3622,148.9,0.6433,,stop,,,,df0f60dedfec
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,rag,partly_absent,medium,0,1000,1,,4.771,663,618,129.54,0.138,133.41,3622,149.1,0.197592,,stop,,,,df0f60dedfec
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,rag,long_renamed_room,hard,0,1000,1,,11.34,3974,1425,125.66,0.664,133.47,3622,149.6,0.471351,,stop,,,3000,df0f60dedfec
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,rag,purchase_exact_threshold,hard,0,1000,1,,10.879,667,1468,134.94,0.158,136.93,3622,149.7,0.452503,,stop,,,,df0f60dedfec
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,rag,sev2_after_midnight,hard,0,1000,1,,8.369,680,1130,135.02,0.127,137.1,3622,150.1,0.348888,,stop,,,,df0f60dedfec
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,rag,false_premise_office_hours,medium,0,1000,1,,11.231,663,1504,133.91,0.12,135.35,3622,148.8,0.464096,,stop,,,,df0f60dedfec
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,rag,long_three_hops,hard,0,1000,1,,6.43,4030,758,117.88,0.679,131.8,3622,148.8,0.26571,,stop,,,3000,df0f60dedfec
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,rag,long_updates_out_of_order,hard,0,1000,1,,3.393,4000,354,104.34,0.706,131.76,3622,139.2,0.13121,,stop,,,3000,df0f60dedfec
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,rag,vacation_accrued_may,hard,0,1000,0,missing: \b8\b,17.191,690,2307,134.2,0.164,135.49,3622,149.5,0.713728,,stop,,,,df0f60dedfec
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,agent,weather_call,easy,0,1000,1,,0.792,426,90,113.57,0.127,135.2,3622,147.4,0.032455,,tool_calls,,,,28178aaf6f13
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,agent,contact_schema,easy,0,1000,1,,2.205,68,290,131.55,0.043,134.19,3622,148.4,0.090875,,stop,,,,28178aaf6f13
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,agent,meeting_relative_date,hard,0,1000,1,,1.439,914,167,116.08,0.193,134.11,3622,148.0,0.059132,,tool_calls,,,,28178aaf6f13
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,agent,ticket_for_oldest_order,hard,0,1000,1,,1.493,1003,193,129.3,0.055,134.24,3622,149.3,0.061928,,tool_calls,,,,28178aaf6f13
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,agent,act_on_result_threshold,medium,0,1000,1,,0.991,979,126,127.14,0.052,134.13,3622,149.1,0.04106,,tool_calls,,,,28178aaf6f13
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,agent,refund_late_orders,hard,0,1000,1,,2.688,1122,353,131.32,0.067,134.7,3622,148.3,0.110712,,tool_calls,,,,28178aaf6f13
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,agent,refund_above_total,hard,0,1000,1,,1.117,962,143,128.03,0.051,134.17,3622,143.1,0.044411,,stop,,,,28178aaf6f13
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,agent,priority_from_sum,medium,0,1000,1,,1.478,1001,191,129.24,0.055,134.26,3622,150.0,0.061566,,tool_calls,,,,28178aaf6f13
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,agent,meeting_next_week_tuesday,hard,0,1000,1,,1.198,913,155,129.4,0.041,133.98,3622,145.7,0.048475,,tool_calls,,,,28178aaf6f13
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,agent,look_up_before_refund,hard,0,1000,1,,0.928,888,120,129.29,0.038,134.78,3622,150.2,0.038741,,tool_calls,,,,28178aaf6f13
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,agent,refund_some_items,hard,0,1000,1,,1.392,997,179,128.58,0.056,133.96,3622,149.9,0.057959,,tool_calls,,,,28178aaf6f13
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,agent,close_old_resolved,hard,0,1000,1,,1.884,993,247,131.1,0.053,134.9,3622,147.0,0.076914,,tool_calls,,,,28178aaf6f13
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,agent,ask_for_customer_id,hard,0,1000,1,,2.624,881,345,131.48,0.037,133.37,3622,149.2,0.108754,,stop,,,,28178aaf6f13
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,agent,two_matching_orders,hard,0,1000,1,,3.737,1188,485,129.79,0.085,132.82,3622,147.8,0.153441,,stop,,,,28178aaf6f13
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,agent,meeting_missing_time,medium,0,1000,1,,2.922,905,384,131.4,0.039,133.2,3622,149.8,0.121603,,stop,,,,28178aaf6f13
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,agent,refund_cheapest_order,hard,0,1000,1,,1.744,1006,226,129.58,0.056,133.86,3622,148.3,0.071879,,tool_calls,,,,28178aaf6f13
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,agent,meeting_first_monday,hard,0,1000,0,date: '2026-04-04' != '2026-04-06',6.122,908,817,133.45,0.039,134.32,3622,149.7,0.254645,,tool_calls,,,,28178aaf6f13
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,agent,refund_half_late_over_50,hard,0,1000,1,,3.545,1176,474,133.7,0.084,136.94,3622,149.0,0.146768,,tool_calls,,,,28178aaf6f13
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,agent,close_after_business_days,hard,0,1000,0,"4 tool call(s), expected 2",9.337,1044,1246,133.45,0.061,134.33,3622,149.0,0.38656,,tool_calls,,,,28178aaf6f13
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,agent,refund_budget_skip,hard,0,1000,1,,5.691,1093,753,132.31,0.087,134.37,3622,149.2,0.23582,,tool_calls,,,,28178aaf6f13
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,chat_pt,explain_vpn,easy,1,1001,1,,3.592,34,482,134.17,0.05,136.05,3622,149.2,0.148909,,stop,,,,bcaa947ab167
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,chat_pt,formal_rewrite,easy,1,1001,1,,3.676,42,489,133.04,0.04,134.5,3622,150.2,0.153332,,stop,,,,bcaa947ab167
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,chat_pt,incident_summary,easy,1,1001,1,,5.657,126,760,134.35,0.052,135.59,3622,149.4,0.234748,,stop,,,,bcaa947ab167
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,chat_pt,grammar_fix,medium,1,1001,0,missing: faz dois anos,15.202,74,2080,136.83,0.049,137.27,3622,150.4,0.635004,,stop,,,,bcaa947ab167
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,chat_pt,false_premise_states,medium,1,1001,1,,15.776,32,2152,136.41,0.051,136.86,3622,150.2,0.658416,,stop,,,,bcaa947ab167
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,chat_pt,list_without_words,medium,1,1001,1,,6.11,61,820,134.2,0.061,135.55,3622,148.9,0.252699,,stop,,,,bcaa947ab167
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,chat_pt,dates_in_order,hard,1,1001,1,,4.563,95,611,133.91,0.053,135.49,3622,148.6,0.188396,,stop,,,,bcaa947ab167
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,chat_pt,relative_deadlines_order,hard,1,1001,1,,13.812,101,1863,134.88,0.051,135.38,3622,148.9,0.571208,,stop,,,,bcaa947ab167
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,chat_pt,false_premise_holiday,medium,1,1001,0,missing: 7 de setembro|07/09|sete de setembro,12.209,40,1645,134.73,0.059,135.39,3622,150.8,0.511589,,stop,,,,bcaa947ab167
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,chat_pt,yes_no_only,medium,1,1001,1,,1.452,39,191,131.52,0.051,136.35,3622,149.7,0.060392,,stop,,,,bcaa947ab167
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,chat_pt,false_premise_capital,medium,1,1001,1,,4.431,33,593,133.82,0.039,135.02,3622,149.4,0.183942,,stop,,,,bcaa947ab167
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,chat_pt,exact_word_count,hard,1,1001,1,,5.39,41,737,136.73,0.042,137.8,3622,150.4,0.225152,,stop,,,,bcaa947ab167
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,chat_pt,weekday_of_date,hard,1,1001,1,,15.344,34,2069,134.85,0.042,135.22,3622,149.8,0.638475,,stop,,,,bcaa947ab167
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,chat_pt,date_plus_45_days,hard,1,1001,0,missing: 06/03/2026,15.39,41,2062,133.99,0.052,134.44,3622,149.9,0.6409,,stop,,,,bcaa947ab167
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,chat_pt,raise_then_discount,hard,1,1001,1,,3.958,58,532,134.4,0.054,136.26,3622,149.6,0.164541,,stop,,,,bcaa947ab167
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,chat_pt,words_ending_cao,hard,1,1001,1,,15.078,49,2068,137.15,0.042,137.54,3622,150.6,0.630951,,stop,,,,bcaa947ab167
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,chat_pt,business_days_deadline,hard,1,1001,1,,10.905,65,1455,133.42,0.057,134.13,3622,149.9,0.453963,,stop,,,,bcaa947ab167
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,chat_pt,compound_interest,hard,1,1001,1,,9.03,54,1214,134.44,0.052,135.22,3622,149.5,0.374952,,stop,,,,bcaa947ab167
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,chat_pt,flight_duration,hard,1,1001,1,,6.181,61,830,134.27,0.048,135.32,3622,148.4,0.254895,,stop,,,,bcaa947ab167
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,chat_pt,deadline_tiradentes,hard,1,1001,0,missing: \b22/04\b,15.052,71,2059,136.79,0.048,137.23,3622,149.6,0.6255,,stop,,,,bcaa947ab167
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,chat_pt,lisbon_time_summer,hard,1,1001,1,,5.653,54,752,133.02,0.054,134.29,3622,149.6,0.234912,,stop,,,,bcaa947ab167
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,chat_pt,weekday_new_year_2027,medium,1,1001,0,missing: sexta,14.983,35,2057,137.29,0.041,137.67,3622,150.2,0.625167,,stop,,,,bcaa947ab167
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,rag,single_passage,easy,1,1001,1,,2.771,279,365,131.7,0.046,133.91,3622,148.2,0.114067,,stop,,,,df0f60dedfec
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,rag,answer_absent,easy,1,1001,1,,2.618,284,341,130.28,0.076,134.17,3622,147.5,0.107247,,stop,,,,df0f60dedfec
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,rag,long_two_hops,hard,1,1001,1,,3.147,3976,406,129.02,0.061,131.57,3622,149.6,0.13079,,stop,,,3000,df0f60dedfec
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,rag,meal_limit_by_date,hard,1,1001,1,,9.473,676,1252,132.17,0.125,133.94,3622,149.8,0.394219,,stop,,,,df0f60dedfec
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,rag,meal_domestic_unchanged,medium,1,1001,1,,4.665,659,607,130.11,0.127,133.74,3622,149.5,0.193794,,stop,,,,df0f60dedfec
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,rag,sev3_no_target,medium,1,1001,1,,3.132,661,404,128.99,0.1,133.24,3622,149.3,0.129869,,stop,,,,df0f60dedfec
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,rag,payments_oncall_lead,hard,1,1001,1,,3.858,658,503,130.37,0.1,133.85,3622,148.5,0.159203,,stop,,,,df0f60dedfec
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,rag,purchase_quotes_after_change,hard,1,1001,1,,9.063,672,1200,132.41,0.1,133.88,3622,149.2,0.37572,,stop,,,,df0f60dedfec
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,rag,purchase_cfo,medium,1,1001,1,,11.889,666,1585,133.32,0.122,134.7,3622,150.1,0.495755,,stop,,,,df0f60dedfec
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,rag,credential_rotation_date,medium,1,1001,1,,10.909,676,1444,132.37,0.124,133.89,3622,147.8,0.447965,,stop,,,,df0f60dedfec
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,rag,vpn_effective_date,medium,1,1001,1,,15.865,678,2143,135.07,0.132,136.2,3622,149.9,0.66056,,stop,,,,df0f60dedfec
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,rag,partly_absent,medium,1,1001,0,missing: (not in the (document|passages)|not (mentioned|provided|stated|specified|covered|available|included)|no information|(does not|doesn't|do not|don't) (say|mention|specify|contain|include|state|provide)),5.395,663,701,129.92,0.141,133.42,3622,150.3,0.225241,,stop,,,,df0f60dedfec
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,rag,long_renamed_room,hard,1,1001,0,missing: \b7319\b,15.762,3974,2114,134.12,0.07,134.72,3622,149.4,0.653986,,stop,,,3000,df0f60dedfec
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,rag,purchase_exact_threshold,hard,1,1001,1,,14.806,667,2013,135.96,0.082,136.71,3622,150.3,0.618033,,stop,,,,df0f60dedfec
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,rag,sev2_after_midnight,hard,1,1001,1,,5.54,680,753,135.91,0.052,137.21,3622,150.6,0.231847,,stop,,,,df0f60dedfec
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,rag,false_premise_office_hours,medium,1,1001,1,,8.704,663,1157,132.92,0.114,134.69,3622,149.9,0.362483,,stop,,,,df0f60dedfec
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,rag,long_three_hops,hard,1,1001,1,,6.767,4030,894,132.11,0.07,133.5,3622,149.7,0.281427,,stop,,,3000,df0f60dedfec
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,rag,long_updates_out_of_order,hard,1,1001,1,,5.295,4000,695,131.26,0.083,133.36,3622,150.4,0.221256,,stop,,,3000,df0f60dedfec
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,rag,vacation_accrued_may,hard,1,1001,0,missing: \b8\b,16.862,690,2244,133.08,0.154,134.31,3622,149.9,0.701926,,stop,,,,df0f60dedfec
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,agent,weather_call,easy,1,1001,1,,0.799,426,90,112.62,0.133,135.21,3622,147.2,0.032677,,tool_calls,,,,28178aaf6f13
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,agent,contact_schema,easy,1,1001,1,,2.232,68,294,131.7,0.045,134.4,3622,150.7,0.093492,,stop,,,,28178aaf6f13
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,agent,meeting_relative_date,hard,1,1001,1,,1.299,914,167,128.61,0.054,134.23,3622,148.2,0.053472,,tool_calls,,,,28178aaf6f13
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,agent,ticket_for_oldest_order,hard,1,1001,1,,1.538,1003,199,129.39,0.056,134.25,3622,151.3,0.06467,,tool_calls,,,,28178aaf6f13
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,agent,act_on_result_threshold,medium,1,1001,1,,0.922,979,117,126.93,0.051,134.44,3622,142.3,0.036448,,tool_calls,,,,28178aaf6f13
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,agent,refund_late_orders,hard,1,1001,1,,2.572,1122,337,131.04,0.07,134.68,3622,148.3,0.105933,,tool_calls,,,,28178aaf6f13
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,agent,refund_above_total,hard,1,1001,1,,1.121,962,144,128.43,0.047,134.02,3622,151.7,0.047259,,stop,,,,28178aaf6f13
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,agent,priority_from_sum,medium,1,1001,1,,1.472,1001,190,129.08,0.056,134.2,3622,145.1,0.059356,,tool_calls,,,,28178aaf6f13
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,agent,meeting_next_week_tuesday,hard,1,1001,1,,1.197,913,155,129.49,0.044,134.39,3622,145.5,0.048399,,tool_calls,,,,28178aaf6f13
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,agent,look_up_before_refund,hard,1,1001,1,,0.858,888,110,128.17,0.036,133.86,3622,148.8,0.03549,,tool_calls,,,,28178aaf6f13
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,agent,refund_some_items,hard,1,1001,1,,1.3,997,166,127.7,0.058,133.64,3622,146.0,0.052727,,tool_calls,,,,28178aaf6f13
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,agent,close_old_resolved,hard,1,1001,1,,1.647,993,215,130.58,0.053,134.89,3622,149.5,0.068406,,tool_calls,,,,28178aaf6f13
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,agent,ask_for_customer_id,hard,1,1001,1,,3.944,881,519,131.58,0.038,132.84,3622,147.5,0.161602,,stop,,,,28178aaf6f13
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,agent,two_matching_orders,hard,1,1001,0,called refund_order but no tool was needed,7.321,1188,960,131.12,0.085,132.67,3622,149.1,0.303164,,tool_calls,,,,28178aaf6f13
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,agent,meeting_missing_time,medium,1,1001,1,,2.404,905,312,129.81,0.06,133.13,3622,149.0,0.099492,,stop,,,,28178aaf6f13
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,agent,refund_cheapest_order,hard,1,1001,1,,1.747,1006,226,129.39,0.058,133.82,3622,147.6,0.071624,,tool_calls,,,,28178aaf6f13
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,agent,meeting_first_monday,hard,1,1001,1,,7.771,908,1036,133.31,0.042,134.04,3622,149.2,0.322035,,tool_calls,,,,28178aaf6f13
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,agent,refund_half_late_over_50,hard,1,1001,1,,3.689,1176,490,132.84,0.113,137.04,3622,144.9,0.148529,,tool_calls,,,,28178aaf6f13
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,agent,close_after_business_days,hard,1,1001,1,,12.352,1044,1650,133.58,0.061,134.24,3622,149.8,0.51408,,tool_calls,,,,28178aaf6f13
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,agent,refund_budget_skip,hard,1,1001,0,"1 tool call(s), expected 2",4.475,1093,586,130.95,0.096,133.81,3622,149.2,0.185483,,tool_calls,,,,28178aaf6f13
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,chat_pt,explain_vpn,easy,2,1002,1,,2.955,34,395,133.68,0.046,135.79,3622,149.6,0.122854,,stop,,,,bcaa947ab167
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,chat_pt,formal_rewrite,easy,2,1002,1,,2.837,42,377,132.88,0.035,134.55,3622,148.8,0.117285,,stop,,,,bcaa947ab167
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,chat_pt,incident_summary,easy,2,1002,1,,4.517,126,600,132.83,0.05,134.32,3622,149.1,0.187119,,stop,,,,bcaa947ab167
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,chat_pt,grammar_fix,medium,2,1002,0,missing: faz dois anos,15.213,74,2080,136.73,0.046,137.14,3622,150.4,0.635627,,stop,,,,bcaa947ab167
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,chat_pt,false_premise_states,medium,2,1002,1,,15.842,32,2161,136.41,0.052,136.86,3622,150.2,0.660884,,stop,,,,bcaa947ab167
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,chat_pt,list_without_words,medium,2,1002,1,,4.705,61,635,134.97,0.054,136.54,3622,150.0,0.195995,,stop,,,,bcaa947ab167
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,chat_pt,dates_in_order,hard,2,1002,1,,4.29,95,574,133.81,0.05,135.38,3622,149.6,0.178273,,stop,,,,bcaa947ab167
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,chat_pt,relative_deadlines_order,hard,2,1002,1,,15.767,101,2103,133.38,0.051,133.82,3622,150.0,0.656881,,stop,,,,bcaa947ab167
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,chat_pt,false_premise_holiday,medium,2,1002,1,,16.157,40,2177,134.74,0.053,135.19,3622,150.3,0.674402,,stop,,,,bcaa947ab167
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,chat_pt,yes_no_only,medium,2,1002,1,,1.037,39,134,129.23,0.05,135.8,3622,141.1,0.040637,,stop,,,,bcaa947ab167
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,chat_pt,false_premise_capital,medium,2,1002,1,,2.942,33,389,132.22,0.038,133.93,3622,147.7,0.120761,,stop,,,,bcaa947ab167
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,chat_pt,exact_word_count,hard,2,1002,1,,3.634,41,495,136.22,0.04,137.73,3622,150.2,0.151667,,stop,,,,bcaa947ab167
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,chat_pt,weekday_of_date,hard,2,1002,1,,15.453,34,2071,134.02,0.037,134.34,3622,148.9,0.639194,,stop,,,,bcaa947ab167
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,chat_pt,date_plus_45_days,hard,2,1002,1,,15.546,41,2088,134.31,0.051,134.75,3622,149.4,0.645324,,stop,,,,bcaa947ab167
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,chat_pt,raise_then_discount,hard,2,1002,1,,5.317,58,712,133.91,0.051,135.21,3622,149.8,0.221226,,stop,,,,bcaa947ab167
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,chat_pt,words_ending_cao,hard,2,1002,1,,15.04,49,2065,137.3,0.043,137.69,3622,150.5,0.628677,,stop,,,,bcaa947ab167
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,chat_pt,business_days_deadline,hard,2,1002,1,,15.324,65,2069,135.01,0.053,135.48,3622,148.8,0.633335,,stop,,,,bcaa947ab167
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,chat_pt,compound_interest,hard,2,1002,1,,6.518,54,893,137.0,0.054,138.14,3622,149.9,0.271388,,stop,,,,bcaa947ab167
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,chat_pt,flight_duration,hard,2,1002,1,,4.057,61,544,134.09,0.044,135.56,3622,149.4,0.16833,,stop,,,,bcaa947ab167
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,chat_pt,deadline_tiradentes,hard,2,1002,1,,15.913,71,2179,136.93,0.043,137.3,3622,150.1,0.663625,,stop,,,,bcaa947ab167
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,chat_pt,lisbon_time_summer,hard,2,1002,1,,7.143,54,967,135.37,0.051,136.34,3622,148.5,0.294745,,stop,,,,bcaa947ab167
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,chat_pt,weekday_new_year_2027,medium,2,1002,0,missing: sexta,14.981,35,2057,137.31,0.039,137.67,3622,150.2,0.625085,,stop,,,,bcaa947ab167
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,rag,single_passage,easy,2,1002,1,,2.116,279,278,131.39,0.042,134.04,3622,141.6,0.083209,,stop,,,,df0f60dedfec
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,rag,answer_absent,easy,2,1002,1,,3.129,284,409,130.72,0.074,133.86,3622,149.0,0.129548,,stop,,,,df0f60dedfec
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,rag,long_two_hops,hard,2,1002,1,,2.58,3976,336,130.23,0.053,132.95,3622,149.8,0.107358,,stop,,,3000,df0f60dedfec
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,rag,meal_limit_by_date,hard,2,1002,1,,7.686,676,1022,132.97,0.053,133.9,3622,149.1,0.318434,,stop,,,,df0f60dedfec
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,rag,meal_domestic_unchanged,medium,2,1002,1,,6.477,659,851,131.39,0.11,133.66,3622,149.2,0.268425,,stop,,,,df0f60dedfec
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,rag,sev3_no_target,medium,2,1002,1,,3.03,661,389,128.36,0.112,133.27,3624,148.8,0.125289,,stop,,,,df0f60dedfec
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,rag,payments_oncall_lead,hard,2,1002,1,,4.694,658,614,130.81,0.099,133.64,3624,149.3,0.194722,,stop,,,,df0f60dedfec
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,rag,purchase_quotes_after_change,hard,2,1002,1,,8.432,672,1116,132.35,0.1,133.94,3624,148.2,0.347231,,stop,,,,df0f60dedfec
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,rag,purchase_cfo,medium,2,1002,1,,12.672,666,1674,132.1,0.115,133.31,3624,148.9,0.524259,,stop,,,,df0f60dedfec
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,rag,credential_rotation_date,medium,2,1002,0,missing: 2026-03-16,16.193,676,2161,133.45,0.049,133.86,3624,148.6,0.668448,,stop,,,,df0f60dedfec
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,rag,vpn_effective_date,medium,2,1002,1,,11.423,678,1514,132.54,0.131,134.08,3624,148.4,0.470961,,stop,,,,df0f60dedfec
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,rag,partly_absent,medium,2,1002,1,,6.479,663,847,130.73,0.124,133.29,3624,148.4,0.267037,,stop,,,,df0f60dedfec
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,rag,long_renamed_room,hard,2,1002,0,missing: \b7319\b,15.465,3974,2064,133.46,0.061,133.99,3624,149.9,0.643852,,stop,,,3000,df0f60dedfec
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,rag,purchase_exact_threshold,hard,2,1002,1,,13.53,667,1832,135.4,0.15,136.92,3624,150.5,0.565595,,stop,,,,df0f60dedfec
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,rag,sev2_after_midnight,hard,2,1002,1,,3.945,680,513,130.03,0.129,134.41,3624,149.5,0.163846,,stop,,,,df0f60dedfec
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,rag,false_premise_office_hours,medium,2,1002,1,,11.565,663,1532,132.47,0.1,133.63,3624,149.5,0.480246,,stop,,,,df0f60dedfec
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,rag,long_three_hops,hard,2,1002,1,,3.635,4030,469,129.02,0.071,131.58,3624,150.1,0.151617,,stop,,,3000,df0f60dedfec
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,rag,long_updates_out_of_order,hard,2,1002,1,,5.368,4000,707,131.71,0.08,133.71,3624,145.8,0.217478,,stop,,,3000,df0f60dedfec
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,rag,vacation_accrued_may,hard,2,1002,0,missing: \b8\b,16.054,690,2119,131.99,0.153,133.26,3624,149.6,0.666989,,stop,,,,df0f60dedfec
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,agent,weather_call,easy,2,1002,1,,0.713,426,90,126.29,0.049,135.52,3624,151.2,0.02995,,tool_calls,,,,28178aaf6f13
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,agent,contact_schema,easy,2,1002,1,,2.126,68,280,131.7,0.037,134.01,3624,148.6,0.087764,,stop,,,,28178aaf6f13
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,agent,meeting_relative_date,hard,2,1002,1,,1.296,914,167,128.86,0.05,134.08,3624,149.0,0.053673,,tool_calls,,,,28178aaf6f13
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,agent,ticket_for_oldest_order,hard,2,1002,1,,1.592,1003,206,129.43,0.055,134.09,3624,149.0,0.065905,,tool_calls,,,,28178aaf6f13
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,agent,act_on_result_threshold,medium,2,1002,1,,0.925,979,117,126.52,0.052,134.12,3624,143.6,0.036908,,tool_calls,,,,28178aaf6f13
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,agent,refund_late_orders,hard,2,1002,1,,2.691,1122,353,131.17,0.066,134.46,3624,148.5,0.111026,,tool_calls,,,,28178aaf6f13
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,agent,refund_above_total,hard,2,1002,1,,1.116,962,143,128.14,0.049,134.08,3624,143.6,0.044519,,stop,,,,28178aaf6f13
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,agent,priority_from_sum,medium,2,1002,1,,1.481,1001,191,128.95,0.057,134.12,3624,150.6,0.061996,,tool_calls,,,,28178aaf6f13
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,agent,meeting_next_week_tuesday,hard,2,1002,1,,1.198,913,155,129.41,0.042,134.1,3624,150.6,0.050129,,tool_calls,,,,28178aaf6f13
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,agent,look_up_before_refund,hard,2,1002,1,,0.857,888,110,128.39,0.039,134.51,3624,150.7,0.035867,,tool_calls,,,,28178aaf6f13
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,agent,refund_some_items,hard,2,1002,1,,1.275,997,163,127.81,0.057,133.81,3624,147.9,0.05242,,tool_calls,,,,28178aaf6f13
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,agent,close_old_resolved,hard,2,1002,1,,1.728,993,226,130.79,0.053,134.9,3624,149.8,0.071915,,tool_calls,,,,28178aaf6f13
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,agent,ask_for_customer_id,hard,2,1002,1,,2.765,881,363,131.29,0.037,133.05,3624,149.6,0.114898,,stop,,,,28178aaf6f13
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,agent,two_matching_orders,hard,2,1002,1,,3.656,1188,478,130.75,0.086,133.89,3624,148.8,0.151103,,stop,,,,28178aaf6f13
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,agent,meeting_missing_time,medium,2,1002,1,,2.722,905,357,131.16,0.041,133.15,3624,146.7,0.110943,,stop,,,,28178aaf6f13
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,agent,refund_cheapest_order,hard,2,1002,0,"called get_order, expected refund_order",1.213,1006,155,127.8,0.056,134.01,3624,150.0,0.05056,,tool_calls,,,,28178aaf6f13
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,agent,meeting_first_monday,hard,2,1002,0,date: '2026-04-02' != '2026-04-06',13.652,908,1816,133.02,0.043,133.44,3624,149.4,0.566444,,tool_calls,,,,28178aaf6f13
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,agent,refund_half_late_over_50,hard,2,1002,1,,3.562,1176,473,132.78,0.109,136.97,3624,144.8,0.143265,,tool_calls,,,,28178aaf6f13
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,agent,close_after_business_days,hard,2,1002,1,,14.648,1044,1958,133.67,0.061,134.23,3624,148.8,0.605428,,tool_calls,,,,28178aaf6f13
+2026-12-09-1919-pc-rtx2060-lfm3-1.7b-v4,pc-rtx2060,lfm3-1.7b@think-2048,agent,refund_budget_skip,hard,2,1002,1,,6.913,1093,913,132.07,0.076,133.55,3624,148.6,0.28532,,tool_calls,,,,28178aaf6f13
