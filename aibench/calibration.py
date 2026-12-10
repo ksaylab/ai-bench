@@ -18,6 +18,8 @@ import tomllib
 from collections import defaultdict
 from pathlib import Path
 
+from aibench import cases
+
 ROOT = Path(__file__).resolve().parents[1]
 ANCHORS_FILE = ROOT / "anchors.toml"
 CALIBRATION = ROOT / "calibration"
@@ -41,6 +43,20 @@ def anchors(path=None):
         if a.get("role") not in ROLES:
             raise CalibrationError(f"anchor {a.get('name')!r}: role must be one of {', '.join(ROLES)}")
     return out
+
+
+def anchor_use_cases(anchor):
+    """The batteries one anchor runs: its `use_cases` list when it has one; otherwise every default (text) battery,
+    plus docs when it reads images (`images = true`). An anchor that cannot see never gets an image, and a docs-only
+    ceiling never moves the ruler of a text battery."""
+    if anchor.get("use_cases"):
+        return set(anchor["use_cases"])
+    return set(cases.DEFAULT_USE_CASES) | ({"docs"} if anchor.get("images") else set())
+
+
+def anchors_for(use_cases, path=None):
+    """The anchors that run every one of these batteries, in anchors.toml order."""
+    return [a for a in anchors(path) if set(use_cases) <= anchor_use_cases(a)]
 
 
 def anchor_names(path=None):

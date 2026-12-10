@@ -8,7 +8,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 from unittest import mock
 
-from aibench import calibration, client, run, verdict
+from aibench import calibration, cases, client, run, verdict
 from tests.test_run import QUIET, FakeServer, pinned, read
 
 ANCHORS = {"ceil-a": "ceiling", "ceil-b": "ceiling", "floor-x": "floor"}
@@ -195,14 +195,16 @@ class TestAnchorRuns(unittest.TestCase):
         a = {x["name"]: x for x in calibration.anchors()}
         self.assertEqual({n: x["role"] for n, x in a.items()},
                          {"deepseek/deepseek-v4-pro": "ceiling", "z-ai/glm-5.3-flash": "ceiling",
-                          "mistralai/ministral-3b-2512": "floor", "ibm-granite/granite-4.2-8b": "reference"})
+                          "mistralai/ministral-3b-2512": "floor", "ibm-granite/granite-4.2-8b": "reference",
+                          "qwen/qwen3-vl-235b-a22b-instruct": "ceiling"})
         run.check_sampling(list(a), {n: x["sampling"] for n, x in a.items()})
         run.check_provider(list(a), {n: x.get("provider") for n, x in a.items()})
         run.check_reasoning(list(a), {n: x.get("reasoning") for n, x in a.items()})
         self.assertEqual({n: (x.get("reasoning") or {}).get("effort") for n, x in a.items()},
                          {"deepseek/deepseek-v4-pro": "high", "z-ai/glm-5.3-flash": "max",
                           "mistralai/ministral-3b-2512": None,  # the floor's only endpoint has no reasoning
-                          "ibm-granite/granite-4.2-8b": None})   # thinking modes, no effort levels
+                          "ibm-granite/granite-4.2-8b": None,   # thinking modes, no effort levels
+                          "qwen/qwen3-vl-235b-a22b-instruct": None})  # an instruct model: no reasoning
         self.assertEqual(a["ibm-granite/granite-4.2-8b"]["reasoning"], {"enabled": True})
 
     def test_prices_come_from_the_public_model_list(self):
@@ -258,6 +260,51 @@ class TestAnchorRuns(unittest.TestCase):
         meta = json.loads((d / "meta.json").read_text())
         self.assertEqual(meta["anchors"]["ceil-a"]["reasoning"], {"effort": "max"})
         self.assertNotIn("reasoning", meta["anchors"]["floor-x"])
+
+    def test_anchor_use_cases(self):
+        toml = self.tmp / "anchors.toml"
+        toml.write_text('[[anchor]]\nname = "text"\nrole = "ceiling"\n'
+                        '[[anchor]]\nname = "eyes"\nrole = "floor"\nimages = true\n'
+                        '[[anchor]]\nname = "docs-only"\nrole = "ceiling"\nimages = true\nuse_cases = ["docs"]\n',
+                        encoding="utf-8")
+        a = {x["name"]: x for x in calibration.anchors(toml)}
+        default = set(cases.DEFAULT_USE_CASES)
+        self.assertEqual(calibration.anchor_use_cases(a["text"]), default)
+        self.assertEqual(calibration.anchor_use_cases(a["eyes"]), default | {"docs"})
+        self.assertEqual(calibration.anchor_use_cases(a["docs-only"]), {"docs"})
+        self.assertEqual([x["name"] for x in calibration.anchors_for({"docs"}, toml)], ["eyes", "docs-only"])
+        self.assertEqual([x["name"] for x in calibration.anchors_for({"rag"}, toml)], ["text", "eyes"])
+
+    def test_calibrate_docs_picks_only_image_anchors(self):
+        self.assertEqual({x["name"] for x in calibration.anchors_for({"docs"})},
+                         {"z-ai/glm-5.3-flash", "qwen/qwen3-vl-235b-a22b-instruct", "mistralai/ministral-3b-2512"})
+        self.assertNotIn("qwen/qwen3-vl-235b-a22b-instruct",
+                         {x["name"] for x in calibration.anchors_for(set(cases.DEFAULT_USE_CASES))})
+        from aibench import __main__ as cli
+        with mock.patch("sys.stdout"):
+            self.assertEqual(cli.main(["calibrate", "--simulate", "--use-cases", "docs"]), 0)
+        meta = json.loads(next((self.tmp / "calibration" / "runs").glob("*/meta.json")).read_text())
+        self.assertEqual(set(meta["models"]), {x["name"] for x in calibration.anchors_for({"docs"})})
+
+    def test_mixed_use_cases_with_different_anchors_are_refused(self):
+        from aibench import __main__ as cli
+        with mock.patch("sys.stdout"), mock.patch("sys.stderr") as err:
+            self.assertEqual(cli.main(["calibrate", "--simulate", "--models", "deepseek/deepseek-v4-pro",
+                                       "--use-cases", "docs"]), 1)
+            self.assertIn("deepseek/deepseek-v4-pro", "".join(c.args[0] for c in err.write.call_args_list))
+        with mock.patch("sys.stdout"), mock.patch("sys.stderr"):
+            self.assertEqual(cli.main(["calibrate", "--simulate", "--use-cases", "docs,rag",
+                                       "--models", "qwen/qwen3-vl-235b-a22b-instruct"]), 1)
+        self.assertFalse((self.tmp / "calibration" / "runs").exists())
+
+    def test_the_vision_ceiling_never_moves_the_text_ruler(self):
+        rows = [{"use_case": "rag", "battery": "b1", "model": "glm", "role": "ceiling", "score_pct": 90.0},
+                {"use_case": "rag", "battery": "b1", "model": "floor", "role": "floor", "score_pct": 30.0},
+                {"use_case": "docs", "battery": "d1", "model": "qwen-vl", "role": "ceiling", "score_pct": 99.0},
+                {"use_case": "docs", "battery": "d1", "model": "floor", "role": "floor", "score_pct": 20.0}]
+        ref = calibration.reference(rows)
+        self.assertEqual(ref[("rag", "b1")]["ceiling"], 90.0)
+        self.assertEqual(ref[("docs", "d1")]["ceiling_model"], "qwen-vl")
 
     def test_calibrate_gives_the_anchors_room_to_reason(self):
         # the first anchor run cut deepseek-v4-pro at 8192 tokens while it reasoned on humaneval_129: a cut ceiling

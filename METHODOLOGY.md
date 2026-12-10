@@ -15,6 +15,7 @@ repository (except the `coding_public` reference battery, 8.5), and scored autom
 | `agent` | `cases/agent.jsonl` + `agent_tools.json` | 17 | Tool/function calling through the API's `tools` field: the right tool, arguments valid against the tool's JSON Schema and equal to the expected values; several calls in one answer when the task needs them; the next step after a fixed history of earlier calls and their results (filter, add up or compare the results, retry after a tool error, ask when an id is missing, do not act past a limit). Also: not calling a tool when none is needed, and JSON output in an exact schema (types, enums, required keys, no extra keys). |
 | `chat_pt` | `cases/chat_pt.jsonl` | 19 | Chat and summaries in Brazilian Portuguese: required facts present, length limits (words/sentences/lines), answer in Portuguese, false premises corrected. |
 | `coding_public` | `cases/coding_public/cases.jsonl` | 10 | Reference only (8.5): 5 HumanEval and 5 MBPP problems, scored like `coding`, never part of the verdict. |
+| `docs` | `cases/docs.jsonl` + `cases/docs/*.png` | 18 | Reading Brazilian documents from an image (body composition report, blood test, printed and handwritten prescription, meal plan, receipt; two of them as phone photos): the answer is a JSON object in an exact schema with the values printed in the document (numbers as JSON numbers, out-of-range results by the printed reference). The images are fictitious, drawn once by `scripts/make_docs_images.py` and committed; their bytes are part of the battery version. Opt-in: it runs only when named (`--use-cases docs`), because it sends an image. Prompts in Brazilian Portuguese, like `chat_pt`. |
 
 - Every case has `example_good` and `example_bad`; the tests check that the checker passes the first and fails the
   second. A new case only goes in with both.
@@ -169,6 +170,22 @@ Anchors, in [`anchors.toml`](anchors.toml) (role and pinned sampling), with ids 
 | Reference | `ibm-granite/granite-4.2-8b` (full thinking mode; it has no token budget) | 0.06 / 0.15 (2026-11-18) | Approved |
 
 All three accept `temperature`, `top_p`, `seed` and tool calling, so every anchor runs with pinned parameters (8.4).
+
+**Anchors per battery** (since 2026-12-10). The `docs` battery sends an image with every case, so its ruler is the
+anchors that read images; `anchors.toml` says which batteries each anchor runs (`images = true` adds `docs` to the text
+batteries, `use_cases` limits an anchor to some of them), and `calibrate` refuses an anchor on a battery it does not
+run. `python3 -m aibench calibrate --use-cases docs` runs only the image anchors.
+
+| Anchor | Role | Text batteries | `docs` |
+| --- | --- | --- | --- |
+| `deepseek/deepseek-v4-pro` | Ceiling | yes | no (text only) |
+| `z-ai/glm-5.3-flash` | Ceiling | yes | yes |
+| `qwen/qwen3-vl-235b-a22b-instruct` | Ceiling | no | yes (0.20 / 0.88 USD per 1M in / out, 2026-12-10) |
+| `mistralai/ministral-3b-2512` | Floor | yes | yes |
+| `ibm-granite/granite-4.2-8b` | Reference | yes | no (text only) |
+
+The GLM endpoint moved on 2026-12-10 from `novita/fp8`, gone from OpenRouter's endpoint list, to `near-ai/fp8` (fp8,
+seed, tools and reasoning); runs record the provider that answered (8.4).
 
 Cost estimate of one full anchor run (every battery, 37 cases × 3 repeats = 111 calls per anchor, 333 in total, RAG
 documents at the default 3000 words): ~45k input tokens per anchor, and 35k to 220k output tokens depending on how

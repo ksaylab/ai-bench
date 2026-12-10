@@ -4,6 +4,9 @@
 # role: "ceiling" (strong, low-cost) or "floor" (deliberately small and weak, with tool calling); the ruler uses only
 # these. "reference": a model shown next to the ruler (anchors.csv, pruning report) that never moves it.
 # [anchor.sampling]: pinned like the local models (8.4).
+# Batteries (METHODOLOGY.md 8.2): an anchor runs every default (text) battery; `images = true` adds docs, which sends an
+# image; `use_cases = [...]` limits it to those batteries (the docs-only ceiling). An anchor that cannot see never gets
+# an image, and the docs ceiling never moves the ruler of a text battery.
 # [anchor.provider]: OpenRouter's provider routing object, sent as given. One provider endpoint (`order`, a slug from
 # https://openrouter.ai/api/v1/models/<id>/endpoints), no fallback, and require_parameters = true so a provider that
 # would silently ignore seed or tools refuses the call instead. Endpoints chosen on 2026-11-03: fp8 (no fp4 for a
@@ -33,6 +36,7 @@ effort = "high"
 [[anchor]]
 name = "z-ai/glm-5.3-flash"
 role = "ceiling"
+images = true   # text, image and video in (OpenRouter model list, 2026-12-10)
 
 [anchor.sampling]
 temperature = 1.0
@@ -42,8 +46,10 @@ source = "Z.AI GLM-5.3-Flash doc: temperature 1, top_p 0.95 (same in generation_
 card = "https://docs.z.ai/guides/llm/glm-5.3-flash"
 verified = true
 
-[anchor.provider]   # same provider and precision as the other ceiling; Z.AI's own endpoint ignores seed
-order = ["novita/fp8"]
+# 2026-12-10: novita/fp8 is gone from the endpoint list; near-ai/fp8 is the cheapest fp8 endpoint with seed, tools and
+# reasoning, uptime 100% over the last 30 minutes and the last day. Z.AI's own endpoint ignores seed.
+[anchor.provider]
+order = ["near-ai/fp8"]
 allow_fallbacks = false
 require_parameters = true
 
@@ -53,6 +59,7 @@ effort = "max"
 [[anchor]]
 name = "mistralai/ministral-3b-2512"
 role = "floor"
+images = true   # text and image in (OpenRouter model list, 2026-12-10)
 
 [anchor.sampling]
 temperature = 0.1
@@ -93,3 +100,25 @@ require_parameters = true
 # local models cannot be matched; the length of its reasoning is in each run's responses.jsonl.
 [anchor.reasoning]
 enabled = true
+
+# The docs-only ceiling (2026-11-28, decision of the user): a strong open model that reads images, next to the GLM.
+# Endpoint chosen on 2026-12-10: fp8, with seed, uptime 100% over the last 30 minutes, the cheaper of the two.
+[[anchor]]
+name = "qwen/qwen3-vl-235b-a22b-instruct"
+role = "ceiling"
+images = true
+use_cases = ["docs"]
+
+[anchor.sampling]
+temperature = 0.7
+top_p = 0.8
+top_k = 20
+seed = 2000
+source = "Qwen3-VL-235B-A22B-Instruct generation_config.json: temperature 0.7, top_p 0.8, top_k 20 (repetition_penalty 1.0)"
+card = "https://huggingface.co/Qwen/Qwen3-VL-235B-A22B-Instruct"
+verified = true
+
+[anchor.provider]
+order = ["deepinfra/fp8"]
+allow_fallbacks = false
+require_parameters = true
