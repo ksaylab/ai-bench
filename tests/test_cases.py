@@ -5,13 +5,14 @@ import unittest
 from aibench import cases, schema, text
 
 ALL = cases.load()
+DOCS = cases.load({"docs"})
 
 
 class TestBatteries(unittest.TestCase):
     def test_every_use_case_has_a_battery(self):
-        self.assertEqual({c["use_case"] for c in ALL}, set(cases.USE_CASES))
+        self.assertEqual({c["use_case"] for c in ALL + DOCS}, set(cases.USE_CASES))
         for uc in cases.USE_CASES:
-            self.assertGreaterEqual(sum(c["use_case"] == uc for c in ALL), 5, uc)
+            self.assertGreaterEqual(sum(c["use_case"] == uc for c in ALL + DOCS), 5, uc)
 
     def test_every_case_has_a_tier(self):
         for c in ALL:
@@ -61,7 +62,7 @@ class TestBatteries(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)))
 
     def test_good_example_passes_and_bad_example_fails(self):
-        for c in ALL:
+        for c in ALL + DOCS:
             with self.subTest(case=c["id"]):
                 ok, why = cases.check(c, c["example_good"])
                 self.assertTrue(ok, why)
@@ -225,6 +226,91 @@ class TestAgentSteps(unittest.TestCase):
         self.assertEqual([x["role"] for x in cases.messages({"system": "S", "prompt": "P"})], ["system", "user"])
 
 
+class TestDocs(unittest.TestCase):
+    """Cases with an image (the docs battery): the image goes in the user message, and its bytes are part of the
+    request and of the battery version."""
+
+    CASE = {"id": "d1", "kind": "json_schema", "tier": "easy", "image": "docs/a.png",
+            "prompt": "Leia o documento e responda só com JSON: {\"total\": número}.",
+            "schema": {"type": "object", "properties": {"total": {"type": "number"}}, "required": ["total"]},
+            "expected": {"total": 12.5}, "example_good": "{\"total\": 12.5}", "example_bad": "{\"total\": 21.5}"}
+
+    def setUp(self):
+        import shutil
+        import tempfile
+        from pathlib import Path
+        self.dir = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.dir)
+        (self.dir / "docs").mkdir()
+        (self.dir / "docs" / "a.png").write_bytes(b"\x89PNG first image")
+
+    def write(self, *extra):
+        lines = [self.CASE, *extra]
+        (self.dir / "docs.jsonl").write_text("".join(json.dumps(c) + "\n" for c in lines), encoding="utf-8")
+        return cases.load({"docs"}, folder=self.dir)
+
+    def test_a_docs_case_needs_an_existing_image(self):
+        (self.dir / "docs" / "a.png").unlink()
+        with self.assertRaisesRegex(ValueError, "d1"):
+            self.write()
+
+    def test_messages_carry_text_then_image(self):
+        import base64
+        c = self.write()[0]
+        content = cases.messages(c)[-1]["content"]
+        self.assertEqual(content[0], {"type": "text", "text": self.CASE["prompt"]})
+        self.assertEqual(content[1], {"type": "image_url", "image_url": {
+            "url": "data:image/png;base64," + base64.b64encode(b"\x89PNG first image").decode()}})
+        json.dumps(c)  # a loaded case stays plain JSON
+
+    def test_image_mime_follows_the_extension(self):
+        for name, mime in (("b.jpg", "image/jpeg"), ("c.jpeg", "image/jpeg"), ("d.JPG", "image/jpeg"),
+                           ("e.png", "image/png")):
+            (self.dir / "docs" / name).write_bytes(b"x")
+            part = cases.image_part(self.dir / "docs" / name)
+            self.assertTrue(part["image_url"]["url"].startswith(f"data:{mime};base64,"), name)
+        (self.dir / "docs" / "f.gif").write_bytes(b"x")
+        with self.assertRaises(ValueError):
+            cases.image_part(self.dir / "docs" / "f.gif")
+        with self.assertRaisesRegex(ValueError, "d2"):
+            self.write({**self.CASE, "id": "d2", "image": "docs/f.gif"})
+
+    def test_request_hash_changes_with_the_image_bytes(self):
+        before = cases.request_hash(self.write()[0])
+        self.assertEqual(before, cases.request_hash(self.write()[0]))
+        (self.dir / "docs" / "a.png").write_bytes(b"\x89PNG other image")
+        self.assertNotEqual(before, cases.request_hash(self.write()[0]))
+
+    def test_battery_hash_changes_when_one_png_changes(self):
+        self.write()
+        (self.dir / "docs" / "b.png").write_bytes(b"unused image")
+        before = cases.battery_hash("docs", folder=self.dir)
+        (self.dir / "docs" / "b.png").write_bytes(b"unused image, one byte more")
+        changed = cases.battery_hash("docs", folder=self.dir)
+        self.assertNotEqual(before, changed)
+        (self.dir / "docs" / "b.png").rename(self.dir / "docs" / "c.png")
+        self.assertNotEqual(changed, cases.battery_hash("docs", folder=self.dir))
+
+    def test_docs_is_not_a_default_use_case(self):
+        self.assertIn("docs", cases.USE_CASES)
+        self.assertNotIn("docs", cases.DEFAULT_USE_CASES)
+        self.assertEqual({c["use_case"] for c in cases.load()}, set(cases.DEFAULT_USE_CASES))
+
+    def test_docs_tiers_are_balanced(self):
+        self.assertEqual(len(DOCS), 18)
+        for tier in cases.TIERS:
+            self.assertEqual(sum(c["tier"] == tier for c in DOCS), 6, tier)
+
+    def test_docs_cases_ask_for_four_fields_at_most(self):
+        for c in DOCS:
+            self.assertLessEqual(len(c["expected"]), 4, c["id"])
+            self.assertEqual(c["kind"], "json_schema", c["id"])
+
+    def test_docs_prompts_are_portuguese(self):
+        for c in DOCS:
+            self.assertTrue(text.is_portuguese(c["prompt"]), c["id"])
+
+
 class TestEnglishOnly(unittest.TestCase):
     """Everything is English except the content of the Portuguese chat battery."""
     MARKERS = ("ção", "ções", "você", "não ", "também", " para o ", " uma ", "rodada", "modelo ", "episódio",
@@ -234,7 +320,7 @@ class TestEnglishOnly(unittest.TestCase):
         from pathlib import Path
         root = Path(__file__).resolve().parents[1]
         # the two episode 07 scripts keep the Portuguese prompts they measured (the language of chat_pt)
-        allowed = {"cases/chat_pt.jsonl", "tests/test_cases.py", "episodes/07-llama-cpp-v1/scripts/moe_bench.py",
+        allowed = {"cases/chat_pt.jsonl", "cases/docs.jsonl", "tests/test_cases.py", "episodes/07-llama-cpp-v1/scripts/moe_bench.py",
                    "episodes/07-llama-cpp-v1/scripts/longprompt_test.py",
                    "episodes/11-qwen4-low-bit/scripts/qwen4_ladder.py",
                    # the docs battery: Brazilian documents, like chat_pt (METHODOLOGY.md 1)

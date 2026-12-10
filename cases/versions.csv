@@ -23,3 +23,4 @@ rag,6ec3e5bdd9cb,v3,2026-11-14,18 cases; episodes 06 and later
 agent,28178aaf6f13,v4,2026-11-19,v3 plus 3 case(s) a reasoning model fails (20 cases); episode 08 and later
 chat_pt,bcaa947ab167,v4,2026-11-19,v3 plus 3 case(s) a reasoning model fails (22 cases); episode 08 and later
 rag,df0f60dedfec,v4,2026-11-19,v3 plus 1 case(s) a reasoning model fails (19 cases); episode 08 and later
+docs,edb719979d1a,v1 draft,2026-12-10,first battery (18 cases with an image each); not screened on the anchors yet

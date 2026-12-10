@@ -197,6 +197,16 @@ class TestRun(unittest.TestCase):
         meta = json.loads(next((self.tmp / "episodes" / "99-test" / "results" / "runs").glob("*/meta.json")).read_text())
         self.assertEqual(meta["max_tokens"], 32768)
 
+    def test_a_docs_run_never_writes_the_image(self):
+        import base64
+        d = run.run("99-test", "pc-rtx2060", ["a"], use_cases={"docs"}, simulate=True, **QUIET)
+        png = next(c for c in cases.load({"docs"}) if c["image"].endswith(".png"))["image_path"]
+        sample = base64.b64encode(Path(png).read_bytes()).decode()[:40]
+        for f in d.iterdir():
+            body = f.read_text(encoding="utf-8")
+            self.assertNotIn("base64,", body, f.name)
+            self.assertNotIn(sample, body, f.name)
+
     def test_simulated_run_writes_everything_and_is_not_publishable(self):
         d = run.run("99-test", "pc-rtx2060", ["a", "b"], simulate=True, **QUIET)
         self.assertEqual(len(read(d / "executions.csv")), 2 * 3 * len(cases.load()))
@@ -463,6 +473,17 @@ class TestVerdict(unittest.TestCase):
         md = verdict.markdown([v])
         self.assertIn("100% ✅", md)
         self.assertIn("40% ❌", md)
+
+    def test_docs_gets_a_verdict_and_a_column_only_where_it_ran(self):
+        text_only = verdict.verdicts(verdict.scores(self.rows("coding", 5, 3, set())))[0]
+        self.assertNotIn(verdict.LABELS["docs"], verdict.markdown([text_only]))
+        rows = self.rows("coding", 5, 3, set()) + self.rows("docs", 5, 3, {(r, 0) for r in range(3)})  # 80%
+        v = verdict.verdicts(verdict.scores(rows))[0]
+        self.assertEqual(v["docs_pct"], 80.0)
+        self.assertIn(verdict.LABELS["docs"], v["good_for"])
+        md = verdict.markdown([v])
+        self.assertIn(f"{verdict.LABELS['docs']} ≥ 80%", md)
+        self.assertIn("80% ✅", md)
 
 
 if __name__ == "__main__":

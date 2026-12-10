@@ -22,6 +22,7 @@ A case with tools may set `history`: earlier steps `{"call": {name, arguments}, 
 as the assistant's tool calls and the tool results, so the checked answer is the agent's next step.
 Every case has a `tier` (easy, medium, hard; METHODOLOGY.md 8.3).
 """
+import base64
 import hashlib
 import json
 import re
@@ -35,7 +36,10 @@ from aibench.text import final_answer, is_portuguese, normalize, sentences, word
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = ROOT / "cases"
-USE_CASES = ["coding", "rag", "agent", "chat_pt", "coding_public"]
+USE_CASES = ["coding", "rag", "agent", "chat_pt", "coding_public", "docs"]
+# run only when asked by name (--use-cases): docs sends an image, which a model without vision cannot take
+OPT_IN_USE_CASES = {"docs"}
+DEFAULT_USE_CASES = [uc for uc in USE_CASES if uc not in OPT_IN_USE_CASES]
 REFERENCE_USE_CASES = {"coding_public"}  # scored like the others, never part of a Good for / Not good for verdict
 FILES = {"coding_public": "coding_public/cases.jsonl"}  # default: <use case>.jsonl
 KINDS = {"regex", "lines", "summary", "code", "rag", "tool_call", "tool_calls", "no_tool", "json_schema"}
@@ -49,6 +53,9 @@ CHECKER_VERSION = 3
 
 
 BATTERY_FILES = {"agent": ["agent_tools.json"], "rag": ["rag_documents.json"]}
+# folders whose every file is part of a battery (the images of docs), hashed by name and bytes in name order
+BATTERY_DIRS = {"docs": "docs"}
+IMAGE_TYPES = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg"}
 
 
 _VERSIONS = {}
@@ -75,6 +82,10 @@ def battery_hash(use_case, context_words=3000, folder=CASES):
     h = hashlib.sha256(f"checker={CHECKER_VERSION}\0".encode())
     for name in [battery_file(use_case)] + BATTERY_FILES.get(use_case, []):
         h.update(name.encode() + b"\0" + (Path(folder) / name).read_bytes() + b"\0")
+    if use_case in BATTERY_DIRS:
+        for p in sorted((Path(folder) / BATTERY_DIRS[use_case]).iterdir()):
+            if p.is_file() and not p.name.startswith("."):
+                h.update(f"{BATTERY_DIRS[use_case]}/{p.name}".encode() + b"\0" + p.read_bytes() + b"\0")
     if use_case == "rag":
         h.update(f"context_words={context_words}".encode())
     return h.hexdigest()[:12]
@@ -97,7 +108,7 @@ def documents():
 
 def load(use_cases=None, context_words=3000, folder=CASES):
     """All cases of the selected use cases, with prompts, tools and generated documents filled in."""
-    use_cases = use_cases or USE_CASES
+    use_cases = use_cases or DEFAULT_USE_CASES
     unknown = set(use_cases) - set(USE_CASES)
     if unknown:
         raise ValueError(f"unknown use case(s): {', '.join(sorted(unknown))} (use {', '.join(USE_CASES)})")
@@ -114,6 +125,12 @@ def load(use_cases=None, context_words=3000, folder=CASES):
                 raise ValueError(f"{uc}.jsonl:{n}: tier must be one of {', '.join(TIERS)}")
             if uc in REFERENCE_USE_CASES and not (c.get("source") and c.get("license")):
                 raise ValueError(f"{uc}:{n}: a case taken from a public set needs `source` and `license`")
+            if "image" in c:
+                path = Path(folder) / c["image"]
+                if not path.is_file() or path.suffix.lower() not in IMAGE_TYPES:
+                    raise ValueError(f"{uc}:{n}: case {c.get('id')}: image {c['image']!r} is missing or not "
+                                     f"{'/'.join(IMAGE_TYPES)}")
+                c["image_path"] = str(path.resolve())
             if "tools" in c:
                 reg = reg or tools_registry()
                 c["tool_specs"] = [{"type": "function", "function": reg[t]} for t in c["tools"]]
@@ -370,9 +387,22 @@ def check(c, answer):
     return {"lines": _lines, "summary": _summary, "rag": _rag, "json_schema": _json_schema, "code": _code}[kind](c, text)
 
 
+def image_part(path):
+    """The image of a case as an OpenAI content part, inline as a data URL (what llama-server and OpenRouter take)."""
+    path = Path(path)
+    mime = IMAGE_TYPES.get(path.suffix.lower())
+    if mime is None:
+        raise ValueError(f"{path.name}: images must be {'/'.join(IMAGE_TYPES)}")
+    return {"type": "image_url",
+            "image_url": {"url": f"data:{mime};base64," + base64.b64encode(path.read_bytes()).decode()}}
+
+
 def messages(c):
     m = [{"role": "system", "content": c["system"]}] if c.get("system") else []
-    m.append({"role": "user", "content": c["prompt"]})
+    if c.get("image_path"):
+        m.append({"role": "user", "content": [{"type": "text", "text": c["prompt"]}, image_part(c["image_path"])]})
+    else:
+        m.append({"role": "user", "content": c["prompt"]})
     for i, step in enumerate(c.get("history") or []):
         call_id = f"call{i:05d}"  # Mistral's API wants exactly 9 letters or digits
         call = {"id": call_id, "type": "function", "function": {

@@ -75,7 +75,8 @@ def main(argv=None):
     p.add_argument("--group", help="only the models.toml models in this group")
     p.add_argument("--runs", type=int, default=run.MIN_RUNS)
     p.add_argument("--url")
-    p.add_argument("--use-cases", help=f"comma separated, from {','.join(cases.USE_CASES)} (default: all)")
+    p.add_argument("--use-cases", help=f"comma separated, from {','.join(cases.USE_CASES)} (default: all but "
+                   f"{','.join(sorted(cases.OPT_IN_USE_CASES))}, which run only when named)")
     p.add_argument("--judge", help="OpenRouter model that scores the cases with a rubric (cannot be a compared model)")
     p.add_argument("--judge-url", help="OpenRouter-compatible address for the judge (default: OpenRouter)")
     p.add_argument("--context-words", type=int, default=3000, help="size of the long RAG documents")
@@ -98,7 +99,8 @@ def main(argv=None):
     p.add_argument("--models", help="comma separated subset of the anchors (default: all of anchors.toml)")
     p.add_argument("--runs", type=int, default=run.MIN_RUNS)
     p.add_argument("--url", help="OpenRouter-compatible address (default: OpenRouter)")
-    p.add_argument("--use-cases", help=f"comma separated, from {','.join(cases.USE_CASES)} (default: all)")
+    p.add_argument("--use-cases", help=f"comma separated, from {','.join(cases.USE_CASES)} (default: all but "
+                   f"{','.join(sorted(cases.OPT_IN_USE_CASES))}, which run only when named)")
     p.add_argument("--context-words", type=int, default=3000, help="size of the long RAG documents")
     p.add_argument("--max-tokens", type=int, default=32768,
                    help="room to reason: a ceiling cut at the limit fails for lack of room, not of skill")

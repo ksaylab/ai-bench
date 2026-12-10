@@ -26,13 +26,16 @@ from collections import defaultdict
 
 from aibench.cases import battery_version
 
-GOOD_THRESHOLD = {"coding": 80.0, "rag": 80.0, "agent": 80.0, "chat_pt": 80.0}
+GOOD_THRESHOLD = {"coding": 80.0, "rag": 80.0, "agent": 80.0, "chat_pt": 80.0, "docs": 80.0}
 MIN_RUNS = 3
 MAX_ERROR_RATE = 0.10
 CALIBRATED_CEILING_MIN = 90.0
 CALIBRATED_FLOOR_MAX = 40.0
 LABELS = {"coding": "Coding", "rag": "RAG (answers with sources)", "agent": "Agents / tool calling",
-          "chat_pt": "Chat & summaries in Portuguese", "coding_public": "Coding, public sets (reference)"}
+          "chat_pt": "Chat & summaries in Portuguese", "coding_public": "Coding, public sets (reference)",
+          "docs": "Reading documents (images)"}
+# batteries a table shows only when some model ran them (docs is opt-in: cases.OPT_IN_USE_CASES)
+SHOWN_WHEN_RUN = {"docs"}
 # Batteries that are scored but never get a verdict (METHODOLOGY.md 8.5): their verdict column says so.
 REFERENCE = {"coding_public"}
 SCORE_COLUMNS = ["machine", "model", "use_case", "battery", "battery_version", "passed", "executions", "cases", "runs", "score_pct",
@@ -187,13 +190,15 @@ def markdown(verdict_rows, score_rows=None):
     any_unsure = any(r.get("inconclusive") for r in verdict_rows)
     any_unstable = any(r.get("unstable") for r in verdict_rows)
     any_uncal = any(r.get("not_calibrated") for r in verdict_rows)
-    head = ["Model", "Machine"] + [LABELS[uc] for uc in GOOD_THRESHOLD] + ["Good for", "Not good for"] + (
+    shown = [uc for uc in GOOD_THRESHOLD
+             if uc not in SHOWN_WHEN_RUN or any(r.get(f"{uc}_pct", "") != "" for r in verdict_rows)]
+    head = ["Model", "Machine"] + [LABELS[uc] for uc in shown] + ["Good for", "Not good for"] + (
         ["Inconclusive ⚠️"] if any_unsure else []) + (["Unstable ⚠️"] if any_unstable else []) + (
         ["Not calibrated ⚠️"] if any_uncal else [])
     lines = ["| " + " | ".join(head) + " |", "| " + " | ".join(["---"] * len(head)) + " |"]
     for r in verdict_rows:
         cells = [f"`{r['model']}`", r["machine"]]
-        for uc in GOOD_THRESHOLD:
+        for uc in shown:
             v = r[f"{uc}_pct"]
             unsure = any(LABELS[uc] in r.get(k, "") for k in ("inconclusive", "unstable", "not_calibrated"))
             mark = "⚠️" if unsure else ("✅" if v != "" and v >= GOOD_THRESHOLD[uc] else "❌")
@@ -206,7 +211,7 @@ def markdown(verdict_rows, score_rows=None):
         if any_uncal:
             cells.append(r["not_calibrated"] or "—")
         lines.append("| " + " | ".join(cells) + " |")
-    rules = ", ".join(f"{LABELS[uc]} ≥ {t:.0f}%" for uc, t in GOOD_THRESHOLD.items())
+    rules = ", ".join(f"{LABELS[uc]} ≥ {GOOD_THRESHOLD[uc]:.0f}%" for uc in shown)
     out = ("\n".join(lines) + f"\n\nGood for: {rules}, over at least {MIN_RUNS} runs. Unstable: the repeats fall on "
            "both sides of the threshold. See METHODOLOGY.md.\n")
     seen = {}
