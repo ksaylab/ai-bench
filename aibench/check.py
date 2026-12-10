@@ -39,7 +39,7 @@ ALLOWED = {
 SKIP_FILES = {".gitleaks.toml"}
 # made-up addresses are expected in synthetic data (is_synthetic); secrets never are
 SYNTHETIC_OK = {"IPv4", "host:port", "e-mail"}
-BINARY_SUFFIXES = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".pdf", ".gguf", ".zip", ".gz"}
+BINARY_SUFFIXES = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".pdf", ".gguf", ".zip", ".gz", ".ttf", ".otf"}
 SERIOUS_IN_HISTORY = ("private term", "OpenRouter/OpenAI token", "GitHub token", "private key", "IPv4")
 
 

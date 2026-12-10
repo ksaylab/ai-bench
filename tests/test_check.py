@@ -58,6 +58,11 @@ class TestCheck(unittest.TestCase):
                   "calibration/runs/x/scores.csv", "HOW-TO-RUN.md", "aibench/client.py", "responses.md"):
             self.assertFalse(check.is_synthetic(Path(p)), p)
 
+    def test_font_files_are_binary(self):
+        # a TrueType font is binary: its byte tables can look like a host and a port, which they are not
+        self.assertIn(".ttf", check.BINARY_SUFFIXES)
+        self.assertIn(".otf", check.BINARY_SUFFIXES)
+
     def test_excerpt_is_masked(self):
         secret = f("sk-or", "-v1-", *["a"] * 64)
         self.assertTrue(all(secret not in hit for _, hit in check.findings(secret)))
