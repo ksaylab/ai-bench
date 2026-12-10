@@ -73,8 +73,11 @@ and Nemotron Bolt E2B, score 75.0%, 15 points below the 1.7B model, whose worst 
   3 a wrong tool, 3 a wrong number of calls.
 - MiniCPM5 Q4_K_M, 15: 8 acted when it should have asked, 3 a wrong tool, 2 a wrong number of calls, 2 a wrong
   argument. Acting instead of asking is also what MiniCPM5-2B did in episode 09.
-- Nemotron Bolt E2B, 15: 13 a wrong number of calls, mostly one call where the case needs two (it stops halfway
-  through multi-step cases: `look_up_before_refund`, `refund_late_orders`, `close_old_resolved`), 2 a wrong argument.
+- Nemotron Bolt E2B, 15: 13 a wrong number of calls, 2 a wrong argument. Of the 13, 9 are one call where the case
+  needs two: its reasoning plans every call and then makes only the first, while the battery asks for all of them in
+  the same answer (`refund_late_orders`, `close_old_resolved`, `refund_half_late_over_50`, `refund_budget_skip`,
+  `close_after_business_days`). 3 are no call at all: in `look_up_before_refund` it asks the customer for an amount it
+  could look up. 1 is three calls where the case needs two.
 - `lfm3-1.7b`, 6, and `ornith1.5-9b`, 2.
 
 **MiniCPM5 at 2 bits on the GPU against the official 4 bits with its experts in RAM.** The Q4_K_M scores higher in
