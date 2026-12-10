@@ -184,8 +184,10 @@ run. `python3 -m aibench calibrate --use-cases docs` runs only the image anchors
 | `mistralai/ministral-3b-2512` | Floor | yes | yes |
 | `ibm-granite/granite-4.2-8b` | Reference | yes | no (text only) |
 
-The GLM endpoint moved on 2026-12-10 from `novita/fp8`, gone from OpenRouter's endpoint list, to `near-ai/fp8` (fp8,
-seed, tools and reasoning); runs record the provider that answered (8.4).
+The GLM endpoint moved on 2026-12-10 from `novita/fp8`, gone from OpenRouter's endpoint list, first to `near-ai/fp8`
+and the same day to `inceptron/fp8` (fp8, seed, tools, reasoning and images), because `near-ai/fp8` answered
+"temporarily rate-limited upstream" to every request for an hour. Runs record the provider that answered (8.4); the
+text batteries' GLM runs before this date were made on `novita/fp8` and stay as they were measured.
 
 Cost estimate of one full anchor run (every battery, 37 cases × 3 repeats = 111 calls per anchor, 333 in total, RAG
 documents at the default 3000 words): ~45k input tokens per anchor, and 35k to 220k output tokens depending on how

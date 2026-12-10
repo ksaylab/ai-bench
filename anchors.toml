@@ -46,10 +46,12 @@ source = "Z.AI GLM-5.3-Flash doc: temperature 1, top_p 0.95 (same in generation_
 card = "https://docs.z.ai/guides/llm/glm-5.3-flash"
 verified = true
 
-# 2026-12-10: novita/fp8 is gone from the endpoint list; near-ai/fp8 is the cheapest fp8 endpoint with seed, tools and
-# reasoning, uptime 100% over the last 30 minutes and the last day. Z.AI's own endpoint ignores seed.
+# 2026-12-10: novita/fp8 is gone from the endpoint list. near-ai/fp8, the cheapest fp8 endpoint with seed, answered
+# "temporarily rate-limited upstream" (HTTP 429) to every request for an hour the same day, so the anchor moved to
+# inceptron/fp8: fp8, seed, tools, reasoning and images, US$0.15/0.50 per 1M tokens, uptime 100% over the last 30
+# minutes and the last day. Z.AI's own endpoint and baseten/fp8 ignore seed.
 [anchor.provider]
-order = ["near-ai/fp8"]
+order = ["inceptron/fp8"]
 allow_fallbacks = false
 require_parameters = true
 
