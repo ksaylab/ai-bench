@@ -69,7 +69,9 @@ def main(argv=None):
     p.add_argument("--out")
 
     p = sub.add_parser("run", help="run the use-case batteries (score, verdict, time, cost)")
-    p.add_argument("--episode", required=True)
+    p.add_argument("--episode", help="the episode the run belongs to; without it, --models and --out are needed")
+    p.add_argument("--cases-dir", help="a private case folder in the format of cases/ (e.g. real documents for docs); "
+                                       "needs --out outside episodes/ and calibration/")
     p.add_argument("--machine", required=True, choices=machines)
     p.add_argument("--models", help="comma separated; default: the episode's models.toml entries for the machine")
     p.add_argument("--group", help="only the models.toml models in this group")
@@ -167,6 +169,8 @@ def main(argv=None):
                 Path(a.out).write_text(text + "\n", encoding="utf-8")
             print(text)
         elif a.cmd == "run":
+            if not a.episode and not (a.models and a.out):
+                raise ValueError("without --episode, give --models and --out")
             models = a.models.split(",") if a.models else \
                 [m["name"] for m in episode_models(a.episode, a.machine, a.group)]
             use_cases = set(a.use_cases.split(",")) if a.use_cases else None
@@ -174,9 +178,10 @@ def main(argv=None):
                 raise ValueError(f"unknown use case(s): {','.join(sorted(use_cases - set(cases.USE_CASES)))}")
             dest = run.run(a.episode, a.machine, models, a.runs, a.url, use_cases, a.judge, a.context_words, a.label,
                            a.simulate, a.smoke, a.skip_code, a.max_tokens, a.out, judge_url=a.judge_url,
-                           sampling=model_sampling(a.episode, models), server_args=a.server_args,
-                           stream=not a.no_stream, gpu_sampling=not a.no_gpu_sampling,
-                           thinking=a.thinking if a.thinking is not None else episode_thinking(a.episode, models))
+                           sampling=model_sampling(a.episode, models) if a.episode else {},
+                           server_args=a.server_args, stream=not a.no_stream, gpu_sampling=not a.no_gpu_sampling,
+                           thinking=a.thinking if a.thinking is not None or not a.episode
+                           else episode_thinking(a.episode, models), cases_dir=a.cases_dir)
             print(f"run written to {_rel(dest)}")
             print((dest / "verdicts.md").read_text(encoding="utf-8"))
         elif a.cmd == "calibrate":

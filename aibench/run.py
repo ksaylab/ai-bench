@@ -173,7 +173,7 @@ def write_results(folder, rows, reference=None):
 def run(episode, machine, models, runs=MIN_RUNS, url=None, use_cases=None, judge_model=None, context_words=3000,
         label="run", simulate=False, smoke=False, skip_code=False, max_tokens=32768, out=None, log=print,
         judge_url=None, sampling=None, server_args=None, anchors=None, root=None, model_info=None, stream=True,
-        gpu_sampling=True, providers=None, reasoning=None, case_ids=None, thinking=None):
+        gpu_sampling=True, providers=None, reasoning=None, case_ids=None, thinking=None, cases_dir=None):
     """`sampling`: model -> its [model.sampling] table (temperature, top_p, ..., base seed). `server_args`: the model
     server's command line, recorded in meta.json (paths and addresses scrubbed). `anchors`: model -> role, for a
     calibration run (`root` = calibration/, `model_info` = prices read from OpenRouter). `stream`: streaming
@@ -182,10 +182,21 @@ def run(episode, machine, models, runs=MIN_RUNS, url=None, use_cases=None, judge
     `reasoning`: model -> its [anchor.reasoning] table, sent as OpenRouter's `reasoning` object (e.g. the effort).
     `case_ids`: only these cases (to screen a few on the anchors); a partial battery cannot be published.
     `thinking`: "off", "unlimited" or a reasoning budget (thinking_level), sent per request; the results are named
-    model@think-<level>."""
+    model@think-<level>. `cases_dir`: a private case folder in the format of cases/ (the real documents of docs); its
+    run must go to `out`, outside episodes/ and calibration/, and meta.json never records the folder's path.
+    Without an episode, `out` says where the run goes (tests and private runs that belong to no episode)."""
     ep = EPISODES / episode if episode else None
-    if root is None and (ep is None or not ep.is_dir()):
+    if root is None and not (episode is None and out) and (ep is None or not ep.is_dir()):
         raise RunError(f"episode {episode!r} not found in {EPISODES.name}/")
+    folder = cases.CASES
+    if cases_dir is not None:
+        folder = Path(cases_dir).resolve()
+        target = Path(out).resolve() if out else None
+        inside = [d for d in (Path(EPISODES).resolve(), Path(calibration.CALIBRATION).resolve())
+                  if target is not None and (target == d or d in target.parents)]
+        if target is None or inside or root is not None:
+            raise RunError("a run of a private case folder (--cases-dir) needs --out outside episodes/ and "
+                           "calibration/, and is never an anchor run")
     if not models:
         raise RunError("no models (use --models or the episode's models.toml)")
     level = None if thinking is None else thinking_level(thinking)
@@ -216,7 +227,7 @@ def run(episode, machine, models, runs=MIN_RUNS, url=None, use_cases=None, judge
     for m in models:
         if sampling[m] and not sampling[m].get("verified", True):
             log(f"warning: the sampling of {m} is not verified against its model card (verified = false)")
-    battery = cases.load(use_cases, context_words)
+    battery = cases.load(use_cases, context_words, folder=folder)
     if case_ids:
         if missing := sorted(set(case_ids) - {c["id"] for c in battery}):
             raise RunError(f"no case with id {', '.join(missing)}" + (" in these use cases" if use_cases else ""))
@@ -239,7 +250,8 @@ def run(episode, machine, models, runs=MIN_RUNS, url=None, use_cases=None, judge
     dest.mkdir(parents=True, exist_ok=True)
     environment = {"machine": machine, "simulated": True} if simulate else env.capture(
         machine, model_url, server_host=os.environ.get("AIBENCH_SERVER_HOST"), models=models, key=key)
-    hashes = {uc: cases.battery_hash(uc, context_words) for uc in sorted({c["use_case"] for c in battery})}
+    hashes = {uc: cases.battery_hash(uc, context_words, folder=folder)
+              for uc in sorted({c["use_case"] for c in battery})}
     meta = {"run_id": run_id, "episode": episode or "", "machine": machine, "models": models, "runs": runs,
             "use_cases": sorted({c["use_case"] for c in battery}), "cases": [c["id"] for c in battery],
             "context_words": context_words, "judge": judge_model or "", "start": now.isoformat(timespec="seconds"),
@@ -253,7 +265,8 @@ def run(episode, machine, models, runs=MIN_RUNS, url=None, use_cases=None, judge
             "server_args": env.scrub(server_args or os.environ.get("AIBENCH_SERVER_ARGS", "")),
             "battery": hashes, "checker_version": cases.CHECKER_VERSION,
             **({"thinking": level, "contestants": {m: contestant(m, level) for m in models}} if level is not None else {}),
-            "requests": {c["id"]: cases.request_hash(c) for c in battery}}
+            "requests": {c["id"]: cases.request_hash(c) for c in battery},
+            **({"cases_dir": "external"} if cases_dir is not None else {})}
     if anchors:
         meta["anchors"] = {m: {"role": anchors[m], **((model_info or {}).get(m) or {}),
                                **(extra[m] or {})} for m in models}

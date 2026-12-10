@@ -112,6 +112,24 @@ Wh): locally when the client is the PC, over ssh when `AIBENCH_SERVER_HOST` is s
 `--no-gpu-sampling` turn them off; without a GPU the columns stay empty.
 `speed` measures GGUF files with `llama-bench`; models only available in Ollama have no speed measurement.
 
+## Reading documents (`docs`, opt-in)
+
+`docs` sends an image with every case, so it runs only when named, and only on models that read images (in llama-server,
+a preset with an `mmproj`):
+
+```bash
+python3 -m aibench run --episode <episode> --machine pc-rtx2060 --use-cases docs --models gemma4-e4b-visao
+python3 -m aibench calibrate --use-cases docs     # only the anchors that read images (anchors.toml), paid
+```
+
+- A model without vision gets a server error on every case: the run stops after 3 in a row, with no `meta.json`, so
+  nothing is merged. The runner does not try to find out beforehand which models can see.
+- The images are inline in the request (a base64 data URL); the run records the request hash, never the image.
+- `--cases-dir <folder>` runs a private case folder in the same format (`docs.jsonl`, `docs/*.jpg|png`,
+  `versions.csv`), for example real documents kept outside this repository. It needs `--out` outside `episodes/` and
+  `calibration/`, it never runs on the anchors, and `meta.json` says `"cases_dir": "external"` instead of the path.
+  Without `--episode`, give `--models` and `--out`.
+
 ## RunPod (rented GPU)
 
 Cost: the hourly price of the chosen GPU, plus the time to start the pod and download the model (~4 to 5 min per

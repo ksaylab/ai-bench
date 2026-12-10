@@ -207,6 +207,57 @@ class TestRun(unittest.TestCase):
             self.assertNotIn("base64,", body, f.name)
             self.assertNotIn(sample, body, f.name)
 
+    def external(self):
+        """A private case folder outside the repository, in the same format as cases/ (docs only)."""
+        ext = self.tmp / "private-cases"
+        (ext / "docs").mkdir(parents=True)
+        case = next(c for c in cases.load({"docs"}) if c["id"] == "receipt_total")
+        (ext / "docs" / "r1.jpg").write_bytes(Path(case["image_path"]).read_bytes() + b"private")
+        keep = {k: v for k, v in case.items() if k not in ("use_case", "image_path")}
+        (ext / "docs.jsonl").write_text(json.dumps({**keep, "id": "real_1", "image": "docs/r1.jpg"}) + "\n",
+                                        encoding="utf-8")
+        (ext / "versions.csv").write_text("use_case,battery,version,date,note\n", encoding="utf-8")
+        return ext
+
+    def test_external_cases_need_an_outside_out(self):
+        ext = self.external()
+        for out in (None, self.tmp / "episodes" / "99-test" / "results" / "x", self.tmp / "calibration" / "x"):
+            with self.subTest(out=out), self.assertRaises(run.RunError):
+                run.run("99-test", "pc-rtx2060", ["a"], use_cases={"docs"}, simulate=True, cases_dir=ext, out=out,
+                        **QUIET)
+        self.assertFalse((self.tmp / "episodes" / "99-test" / "results" / "x").exists())
+        self.assertFalse((self.tmp / "calibration" / "x").exists())
+
+    def test_external_cases_are_hashed_from_their_folder(self):
+        ext = self.external()
+        d = run.run(None, "pc-rtx2060", ["a"], use_cases={"docs"}, simulate=True, cases_dir=ext,
+                    out=self.tmp / "outside" / "r", **QUIET)
+        meta = json.loads((d / "meta.json").read_text())
+        self.assertEqual(meta["battery"]["docs"], cases.battery_hash("docs", folder=ext))
+        self.assertNotEqual(meta["battery"]["docs"], cases.battery_hash("docs"))
+        self.assertEqual((meta["cases_dir"], meta["cases"]), ("external", ["real_1"]))
+        for f in d.iterdir():
+            self.assertNotIn(str(ext), f.read_text(encoding="utf-8"), f.name)
+
+    def test_a_run_without_episode_needs_out(self):
+        with self.assertRaises(run.RunError):
+            run.run(None, "pc-rtx2060", ["a"], use_cases={"docs"}, simulate=True, **QUIET)
+        d = run.run(None, "pc-rtx2060", ["a"], use_cases={"docs"}, simulate=True, out=self.tmp / "outside" / "s",
+                    **QUIET)
+        self.assertEqual(json.loads((d / "meta.json").read_text())["episode"], "")
+
+    def test_the_run_command_takes_a_private_case_folder(self):
+        from aibench import __main__ as cli
+        ext, out = self.external(), self.tmp / "outside" / "cli"
+        with mock.patch("sys.stdout"), mock.patch("sys.stderr"):
+            self.assertEqual(cli.main(["run", "--machine", "pc-rtx2060", "--models", "a", "--simulate",
+                                       "--use-cases", "docs", "--cases-dir", str(ext)]), 1)  # no --out
+            self.assertEqual(cli.main(["run", "--machine", "pc-rtx2060", "--simulate", "--use-cases", "docs",
+                                       "--out", str(out)]), 1)  # no episode and no --models
+            self.assertEqual(cli.main(["run", "--machine", "pc-rtx2060", "--models", "a", "--simulate",
+                                       "--use-cases", "docs", "--cases-dir", str(ext), "--out", str(out)]), 0)
+        self.assertEqual(json.loads((out / "meta.json").read_text())["cases"], ["real_1"])
+
     def test_simulated_run_writes_everything_and_is_not_publishable(self):
         d = run.run("99-test", "pc-rtx2060", ["a", "b"], simulate=True, **QUIET)
         self.assertEqual(len(read(d / "executions.csv")), 2 * 3 * len(cases.load()))
