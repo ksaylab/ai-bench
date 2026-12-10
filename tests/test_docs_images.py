@@ -1,5 +1,6 @@
 """The fixed, fictitious images of the docs battery (METHODOLOGY.md 1): valid PNGs of a size the vision presets read,
 made by a generator that holds no valid CPF or CNPJ and names no real brand."""
+import json
 import re
 import struct
 import unittest
@@ -8,6 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 IMAGES = ROOT / "cases" / "docs"
 GENERATOR = ROOT / "scripts" / "make_docs_images.py"
+DOCS_CASES = ROOT / "cases" / "docs.jsonl"
 BRANDS = ("Fleury", "Dasa", "Hermes Pardini", "Tanita", "InBody", "Omron", "Drogasil", "Raia", "Pague Menos",
           "Carrefour")
 
@@ -67,6 +69,18 @@ class TestDocsImages(unittest.TestCase):
             self.assertFalse(cpf_is_valid(cpf), cpf)
         for cnpj in re.findall(r"\d{2}\.\d{3}\.\d{3}/\d{4}-\d{2}", body):
             self.assertFalse(cnpj_is_valid(cnpj), cnpj)
+
+    def test_every_png_is_used_by_a_case(self):
+        used = {json.loads(l)["image"].split("/", 1)[1] for l in DOCS_CASES.read_text(encoding="utf-8").splitlines()
+                if l.strip()}
+        self.assertEqual(sorted(p.name for p in IMAGES.glob("*.png") if p.name not in used), [])
+
+    def test_the_thermal_receipt_cases_add_up(self):
+        cases = {c["id"]: c for c in map(json.loads, DOCS_CASES.read_text(encoding="utf-8").splitlines())}
+        s = cases["receipt3_summary"]["expected"]
+        self.assertAlmostEqual(s["subtotal"] - s["descontos"], s["total"], places=6)
+        cash = cases["receipt3_cash"]["expected"]
+        self.assertAlmostEqual(s["pago_no_pix"] + cash["pago_em_dinheiro"] - s["total"], cash["troco"], places=6)
 
     def test_the_generator_names_no_real_brand(self):
         body = GENERATOR.read_text(encoding="utf-8").lower()

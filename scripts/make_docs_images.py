@@ -52,20 +52,6 @@ DOCS = {
         ],
         "out_of_range": ["Glicose", "Colesterol total", "LDL", "Vitamina D"],
     },
-    "prescription-1": {
-        "date": "20/05/2026",
-        "items": [
-            ("Amoxicilina 500 mg", "21 cápsulas", "Tomar 1 cápsula de 8 em 8 horas, por 7 dias."),
-            ("Ibuprofeno 400 mg", "10 comprimidos", "Tomar 1 comprimido de 12 em 12 horas, se houver dor, por até 5 dias."),
-        ],
-    },
-    "prescription-2-handwritten": {
-        "date": "03/06/2026",
-        "items": [
-            ("Losartana 50 mg", "Tomar 1 comprimido pela manhã. Uso contínuo."),
-            ("Omeprazol 20 mg", "Tomar 1 cápsula em jejum, por 30 dias."),
-        ],
-    },
     "meal-plan-1": {
         "kcal": "1.800", "water_l": "2,5",
         "meals": [
@@ -79,17 +65,68 @@ DOCS = {
             ("Ceia", "22:00", ["1 xícara de chá sem açúcar"]),
         ],
     },
-    "receipt-1": {
-        "shop": "MERCADO EXEMPLO LTDA", "cnpj": "12.345.678/0001-00", "date": "11/07/2026 18:42",
-        "items": [  # (description, quantity, unit, unit price, line total)
-            ("ARROZ TIPO 1 5KG", "1", "UN", "27,90", "27,90"),
-            ("FEIJAO CARIOCA 1KG", "2", "UN", "8,49", "16,98"),
-            ("LEITE INTEGRAL 1L", "12", "UN", "4,79", "57,48"),
-            ("CAFE TORRADO 500G", "1", "UN", "18,90", "18,90"),
-            ("BANANA PRATA KG", "1,235", "KG", "6,99", "8,63"),
-            ("AZEITE EXTRA VIRGEM 500ML", "1", "UN", "39,90", "39,90"),
+    "body-composition-2": {  # two visits side by side, the newest on the left, the columns named only by date
+        "age": 41, "height_cm": 172,
+        "visits": ("12/09/2026", "14/03/2026"),
+        "rows": [  # (label, unit, newest, previous)
+            ("Peso", "kg", "75,9", "78,4"),
+            ("IMC", "kg/m2", "25,7", "26,5"),
+            ("Gordura corporal", "%", "22,8", "24,6"),
+            ("Massa de gordura", "kg", "17,3", "19,3"),
+            ("Massa muscular esquelética", "kg", "34,0", "33,1"),
+            ("Água corporal total", "L", "44,1", "43,2"),
+            ("Nível de gordura visceral", "nível", "8", "9"),
+            ("Taxa metabólica basal", "kcal", "1.712", "1.684"),
         ],
-        "subtotal": "169,79", "discount": "10,00", "total": "159,79", "payment": "Cartão de Débito",
+    },
+    "blood-panel-2-photo": {  # the current result next to the previous one; counts in x10³/µL
+        "date": "18/09/2026", "previous": "02/04/2026",
+        "rows": [  # (analyte, result, previous, unit, reference)
+            ("Hemoglobina", "14,2", "13,9", "g/dL", "13,0 a 17,0"),
+            ("Leucócitos", "11,26", "7,84", "x10³/µL", "3,50 a 10,50"),
+            ("Plaquetas", "137", "248", "x10³/µL", "150 a 450"),
+            ("Glicose", "96", "104", "mg/dL", "70 a 99"),
+            ("Colesterol total", "186", "212", "mg/dL", "inferior a 190"),
+            ("HDL", "38", "48", "mg/dL", "superior a 40"),
+            ("Triglicerídeos", "162", "131", "mg/dL", "inferior a 150"),
+            ("Creatinina", "1,08", "0,94", "mg/dL", "0,70 a 1,30"),
+            ("TSH", "4,12", "2,31", "µUI/mL", "0,45 a 4,50"),
+            ("Ferritina", "18", "64", "ng/mL", "30 a 400"),
+        ],
+        "out_of_range": ["Leucócitos", "Plaquetas", "HDL", "Triglicerídeos", "Ferritina"],
+    },
+    "prescription-3-handwritten": {
+        "date": "19/09/2026",
+        "items": [
+            ("Prednisolona 20 mg", "Tomar 1 e ½ comprimido pela manhã, por 5 dias."),
+            ("Dipirona 1 g", "Tomar 1 comprimido de 6/6 h se dor ou febre. Não passar de 4 comprimidos por dia."),
+            ("Azitromicina 500 mg", "Tomar 1 comprimido 1 vez ao dia, por 3 dias."),
+        ],
+    },
+    "receipt-3-photo": {  # a long, faded thermal receipt: no item count, item discounts, cash with change
+        "shop": "SUPERMERCADO EXEMPLO DO BAIRRO LTDA", "cnpj": "45.678.901/0001-00", "date": "20/09/2026 09:58",
+        "items": [  # (description, quantity, unit, unit price, line total, item discount)
+            ("PAO FRANCES KG", "0,612", "KG", "14,90", "9,12", ""),
+            ("LEITE UHT INTEGRAL 1L", "6", "UN", "5,29", "31,74", "3,00"),
+            ("OVOS BRANCOS DZ", "2", "UN", "12,90", "25,80", ""),
+            ("TOMATE KG", "1,148", "KG", "7,49", "8,60", ""),
+            ("DETERGENTE 500ML", "3", "UN", "2,79", "8,37", ""),
+            ("QUEIJO MUSSARELA KG", "0,356", "KG", "49,90", "17,76", "1,78"),
+            ("REFRIGERANTE 2L", "2", "UN", "9,49", "18,98", ""),
+            ("PAPEL HIGIENICO 12UN", "1", "UN", "22,90", "22,90", "4,00"),
+            ("CAFE TORRADO 500G", "1", "UN", "19,90", "19,90", ""),
+        ],
+        "subtotal": "163,17", "discounts": "8,78", "total": "154,39",
+        "payments": [("PIX", "50,00"), ("DINHEIRO", "110,00")], "change": "5,61",
+    },
+    "meal-plan-2": {  # a week in a table: days as columns, lunch and dinner as rows
+        "days": ("Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"),
+        "rows": [
+            ("Almoço", ["Frango 120 g", "Carne moída 100 g", "Peixe 150 g", "Frango 120 g", "Omelete 2 ovos",
+                        "Carne 120 g", "Livre"]),
+            ("Jantar", ["Peixe 150 g", "Frango 100 g", "Sopa de legumes", "Peixe 150 g", "Frango 100 g",
+                        "Omelete 2 ovos", "Peixe 130 g"]),
+        ],
     },
     "receipt-2-photo": {
         "shop": "LOJA EXEMPLO DE ELETRO LTDA", "cnpj": "98.765.432/0001-00", "date": "28/08/2026 15:07",
@@ -184,31 +221,6 @@ def blood_panel(data):
     return im
 
 
-def prescription(data):
-    im, d = page()
-    w, h = im.size
-    d.text((w // 2, 90), "Dra. Exemplo Fictícia", font=font(SANS_BOLD, 40), fill=INK, anchor="mm")
-    d.text((w // 2, 140), "Clínica Médica · CRM 000000 (fictício)", font=font(SANS, 24), fill=GREY, anchor="mm")
-    d.line((60, 190, w - 60, 190), fill=GREY, width=2)
-    f, fb = font(SANS, 28), font(SANS_BOLD, 30)
-    d.text((60, 230), f"Paciente: {PATIENT}", font=f, fill=INK)
-    d.text((60, 300), "Uso oral", font=fb, fill=INK)
-    y = 370
-    for i, (drug, amount, how) in enumerate(data["items"], 1):
-        d.text((60, y), f"{i}. {drug}", font=fb, fill=INK)
-        d.text((w - 60, y), amount, font=f, fill=INK, anchor="ra")
-        y += 50
-        for line in wrap(how, f, w - 180, d):
-            d.text((100, y), line, font=f, fill=INK)
-            y += 42
-        y += 40
-    d.text((60, h - 260), f"Data: {data['date']}", font=f, fill=INK)
-    d.line((w - 460, h - 190, w - 60, h - 190), fill=INK, width=2)
-    d.text((w - 260, h - 165), "Assinatura e carimbo", font=font(SANS, 22), fill=GREY, anchor="mm")
-    notice(d, w, h)
-    return im
-
-
 def handwritten_prescription(data):
     im, d = page()
     w, h = im.size
@@ -296,6 +308,146 @@ def receipt(data):
     return im
 
 
+def body_composition_compare(data):
+    im, d = page()
+    w, h = im.size
+    header(d, w, "Relatório de Composição Corporal", "Bioimpedância · comparativo · Analisador genérico BC-100 (fictício)")
+    f, fb, fs = font(SANS, 26), font(SANS_BOLD, 26), font(SANS, 22)
+    d.text((60, 160), f"Nome: {PATIENT}", font=f, fill=INK)
+    d.text((60, 202), f"Idade: {data['age']} anos    Altura: {data['height_cm']} cm", font=f, fill=INK)
+    cols = (720, 930)
+    y = 290
+    d.text((60, y), "Medida", font=fs, fill=GREY)
+    for x, visit in zip(cols, data["visits"]):
+        d.text((x, y), visit, font=fb, fill=INK, anchor="ra")
+    y += 50
+    d.line((60, y - 10, w - 60, y - 10), fill=GREY, width=2)
+    for label, unit, new, old in data["rows"]:
+        d.text((60, y), f"{label} ({unit})", font=f, fill=INK)
+        d.text((cols[0], y), new, font=fb, fill=INK, anchor="ra")
+        d.text((cols[1], y), old, font=f, fill=INK, anchor="ra")
+        y += 64
+        d.line((60, y - 16, w - 60, y - 16), fill=(220, 220, 220), width=1)
+    d.text((60, y + 30), "Valores estimados por bioimpedância elétrica. Não substitui avaliação profissional.",
+           font=font(SANS, 20), fill=GREY)
+    notice(d, w, h)
+    return im
+
+
+def blood_panel_compare(data):
+    im, d = page()
+    w, h = im.size
+    header(d, w, "Laboratório Exemplo de Análises Clínicas", "Laudo de exames · documento fictício")
+    f = font(SANS, 24)
+    d.text((60, 150), f"Paciente: {PATIENT}    CPF: {CPF}", font=f, fill=INK)
+    d.text((60, 188), f"Data da coleta: {data['date']}    Material: sangue", font=f, fill=INK)
+    m, mb, ms = font(MONO, 23), font(MONO_BOLD, 23), font(MONO, 19)
+    cols = (60, 360, 520, 690, 840)
+    y = 270
+    for x, t in zip(cols, ("Exame", "Resultado", f"Anterior", "Unidade", "Referência")):
+        d.text((x, y), t, font=ms, fill=GREY)
+    d.text((cols[2], y + 24), data["previous"], font=ms, fill=GREY)
+    y += 62
+    d.line((60, y, w - 60, y), fill=GREY, width=1)
+    y += 14
+    for name, result, previous, unit, ref in data["rows"]:
+        d.text((cols[0], y), name, font=m, fill=INK)
+        d.text((cols[1], y), result, font=mb, fill=INK)
+        d.text((cols[2], y), previous, font=m, fill=GREY)
+        d.text((cols[3], y), unit, font=m, fill=INK)
+        d.text((cols[4], y), ref, font=ms, fill=INK)
+        y += 46
+    d.text((60, y + 30), "Liberado eletronicamente. Valores de referência para adultos.", font=font(SANS, 20),
+           fill=GREY)
+    notice(d, w, h)
+    return im
+
+
+def thermal_receipt(data):
+    """A thermal-printer receipt: narrow, grey ink, no item count printed, item discounts on their own line."""
+    w, ink = 600, (70, 70, 74)
+    im, d = page(w, 1700)
+    m, mb, ms = font(MONO, 22), font(MONO_BOLD, 22), font(MONO, 18)
+    y = 36
+    for line, f in ((data["shop"], mb), (f"CNPJ {data['cnpj']}", ms), ("AV. EXEMPLO, 2000 - JARDIM", ms),
+                    ("DOCUMENTO AUXILIAR DA NOTA FISCAL", ms), ("DE CONSUMIDOR ELETRONICA (FICTICIO)", ms)):
+        d.text((w // 2, y), line, font=f, fill=ink, anchor="ma")
+        y += 28
+    y += 8
+    d.text((24, y), "-" * 46, font=ms, fill=ink)
+    y += 26
+    d.text((24, y), "# COD DESCRICAO  QTD UN x VL.UNIT", font=ms, fill=ink)
+    d.text((w - 24, y), "VL.ITEM", font=ms, fill=ink, anchor="ra")
+    y += 28
+    for i, (desc, qty, unit, price, total, disc) in enumerate(data["items"], 1):
+        d.text((24, y), f"{i:03d} {7890000 + 37 * i} {desc}", font=m, fill=ink)
+        y += 28
+        d.text((64, y), f"{qty} {unit} x {price}", font=m, fill=ink)
+        d.text((w - 24, y), total, font=m, fill=ink, anchor="ra")
+        y += 30
+        if disc:
+            d.text((64, y), "DESCONTO NO ITEM", font=ms, fill=ink)
+            d.text((w - 24, y), f"-{disc}", font=m, fill=ink, anchor="ra")
+            y += 30
+    d.text((24, y), "-" * 46, font=ms, fill=ink)
+    y += 30
+    rows = [("SUBTOTAL R$", data["subtotal"], m), ("DESCONTOS R$", data["discounts"], m),
+            ("TOTAL R$", data["total"], mb)]
+    rows += [(name, value, m) for name, value in data["payments"]] + [("TROCO R$", data["change"], m)]
+    for label, value, f in rows:
+        d.text((24, y), label, font=f, fill=ink)
+        d.text((w - 24, y), value, font=f, fill=ink, anchor="ra")
+        y += 32
+    y += 16
+    d.text((24, y), f"EMISSAO: {data['date']}", font=ms, fill=ink)
+    y += 28
+    d.text((24, y), "CONSUMIDOR NAO IDENTIFICADO", font=ms, fill=ink)
+    y += 60
+    im = im.crop((0, 0, w, y + 60))
+    notice(ImageDraw.Draw(im), *im.size)
+    # thermal paper fades unevenly: lighter towards the bottom
+    fade = Image.linear_gradient("L").resize(im.size).point(lambda v: 255 - v // 4)
+    return Image.composite(im, Image.new("RGB", im.size, PAPER), fade)
+
+
+def meal_plan_week(data):
+    im, d = page(1600, 900)
+    w, h = im.size
+    header(d, w, "Cardápio da Semana", "Nutricionista Exemplo · CRN 00000 (fictício) · proteína de cada refeição")
+    f, fb = font(SANS, 22), font(SANS_BOLD, 24)
+    d.text((60, 150), f"Paciente: {PATIENT}", font=font(SANS, 24), fill=INK)
+    x0, cw, y0, rh = 210, 190, 230, 150
+    for i, day in enumerate(data["days"]):
+        d.rectangle((x0 + i * cw, y0, x0 + (i + 1) * cw, y0 + 50), fill=(236, 242, 236), outline=GREY)
+        d.text((x0 + i * cw + cw // 2, y0 + 25), day, font=fb, fill=INK, anchor="mm")
+    for r, (meal, cells) in enumerate(data["rows"]):
+        top = y0 + 50 + r * rh
+        d.rectangle((60, top, x0, top + rh), outline=GREY)
+        d.text((76, top + rh // 2), meal, font=fb, fill=INK, anchor="lm")
+        for i, cell in enumerate(cells):
+            d.rectangle((x0 + i * cw, top, x0 + (i + 1) * cw, top + rh), outline=GREY)
+            for k, line in enumerate(wrap(cell, f, cw - 24, d)):
+                d.text((x0 + i * cw + 12, top + 40 + k * 32), line, font=f, fill=INK)
+    d.text((60, y0 + 50 + 2 * rh + 40), "Acompanhamentos livres: salada, legumes, arroz integral (4 colheres) e feijão "
+           "(1 concha).", font=f, fill=GREY)
+    notice(d, w, h)
+    return im
+
+
+def check_receipt(data):
+    """The receipt's own arithmetic: line totals, subtotal, discounts, total and change all add up."""
+    num = lambda s: float(s.replace(".", "").replace(",", "."))
+    items = data["items"]
+    for desc, qty, _, price, total, *_ in items:
+        assert round(num(qty) * num(price) + 1e-9, 2) == num(total), desc
+    assert round(sum(num(i[4]) for i in items), 2) == num(data["subtotal"])
+    if "discounts" in data:
+        assert round(sum(num(i[5]) for i in items if i[5]), 2) == num(data["discounts"])
+        assert round(num(data["subtotal"]) - num(data["discounts"]), 2) == num(data["total"])
+        paid = sum(num(v) for _, v in data["payments"])
+        assert round(paid - num(data["total"]), 2) == num(data["change"])
+
+
 def wrap(text, f, width, d):
     lines, line = [], ""
     for word in text.split():
@@ -336,16 +488,20 @@ def main(out_dir=ROOT / "cases" / "docs"):
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     rng = random.Random(SEED)
+    for name in ("receipt-2-photo", "receipt-3-photo"):
+        check_receipt(DOCS[name])
     images = {
         "body-composition-1": body_composition(DOCS["body-composition-1"]),
+        "body-composition-2": body_composition_compare(DOCS["body-composition-2"]),
         "blood-panel-1": blood_panel(DOCS["blood-panel-1"]),
-        "prescription-1": prescription(DOCS["prescription-1"]),
-        "prescription-2-handwritten": handwritten_prescription(DOCS["prescription-2-handwritten"]),
+        "prescription-3-handwritten": handwritten_prescription(DOCS["prescription-3-handwritten"]),
         "meal-plan-1": meal_plan(DOCS["meal-plan-1"]),
-        "receipt-1": receipt(DOCS["receipt-1"]),
+        "meal-plan-2": meal_plan_week(DOCS["meal-plan-2"]),
     }
     images["blood-panel-1-photo"] = photo(images["blood-panel-1"], rng, 3.0)
     images["receipt-2-photo"] = photo(receipt(DOCS["receipt-2-photo"]), rng, -4.0)
+    images["blood-panel-2-photo"] = photo(blood_panel_compare(DOCS["blood-panel-2-photo"]), rng, -2.5)
+    images["receipt-3-photo"] = photo(thermal_receipt(DOCS["receipt-3-photo"]), rng, 2.5)
     written = []
     for name, im in sorted(images.items()):
         path = out_dir / f"{name}.png"

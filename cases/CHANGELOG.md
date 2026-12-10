@@ -8,6 +8,26 @@ The hash stays the identity of a battery version. Since 2026-11-18 each one also
 (`battery_version`) and under every `verdicts.md` table. A battery without a name fails the tests: name it when it
 changes. "draft" marks a version that ran once on the anchors and was fixed the same day.
 
+## 2026-12-10
+
+- Battery `docs` v1 draft (`7213cdca7309`) screened on the anchors (`calibrate --smoke`, 3 repeats each, US$0.037;
+  smoke runs are not published): `qwen/qwen3-vl-235b-a22b-instruct` 51/54, `z-ai/glm-5.3-flash` 54/54 (on
+  `inceptron/fp8`, see METHODOLOGY.md 8.2), the floor `mistralai/ministral-3b-2512` 40/54. 13 of the 18 cases were
+  `too_easy` (both ceilings and the floor passed every repeat), 4 of them tagged hard: they asked to copy a number
+  printed clearly. The 4 cases that separated the floor all hide a reading trap (a thousands separator read as a
+  decimal point, kcal read as thousands, a unit price against a line total, a sum of clock times), and so do the
+  failures of the local models on real documents (a year, a discount, debit against credit, a count).
+- `blood_out_of_range` (`ceilings_disagree`: GLM 3/3, Qwen3-VL 0/3) reviewed and kept: the expected list matches the
+  printed ranges; Qwen3-VL also lists HDL 48 ("superior a 40") and triglycerides 131 ("inferior a 150").
+- The 13 `too_easy` cases were removed and 13 harder ones written, each with a reading trap, on five new documents
+  (`scripts/make_docs_images.py`): `body-composition-2` (two visits, the newest on the left, the columns named only
+  by date), `blood-panel-2-photo` (the previous result next to the current one, counts in x10³/µL),
+  `prescription-3-handwritten` (1½ tablets, a daily maximum in tablets of 1 g), `receipt-3-photo` (a faded thermal
+  receipt with no item count, item discounts, PIX and cash with change) and `meal-plan-2` (a week as a 7-column
+  table). `prescription-1`, `prescription-2-handwritten` and `receipt-1` are no longer used and were deleted; the
+  five images still in use are byte for byte the same. Tiers: 6 easy, 6 medium, 6 hard. New version `v1 draft 2`
+  (`e343f5a3313f`), to be screened on the anchors before v1.
+
 ## 2026-11-19
 
 - Batteries v4 of `agent`, `chat_pt` and `rag`: v3 plus 7 cases that a small model that reasons fails. v3 was

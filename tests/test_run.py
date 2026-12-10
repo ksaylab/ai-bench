@@ -211,7 +211,7 @@ class TestRun(unittest.TestCase):
         """A private case folder outside the repository, in the same format as cases/ (docs only)."""
         ext = self.tmp / "private-cases"
         (ext / "docs").mkdir(parents=True)
-        case = next(c for c in cases.load({"docs"}) if c["id"] == "receipt_total")
+        case = next(c for c in cases.load({"docs"}) if c["id"] == "receipt3_cash")
         (ext / "docs" / "r1.jpg").write_bytes(Path(case["image_path"]).read_bytes() + b"private")
         keep = {k: v for k, v in case.items() if k not in ("use_case", "image_path")}
         (ext / "docs.jsonl").write_text(json.dumps({**keep, "id": "real_1", "image": "docs/r1.jpg"}) + "\n",

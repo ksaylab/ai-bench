@@ -24,3 +24,4 @@ agent,28178aaf6f13,v4,2026-11-19,v3 plus 3 case(s) a reasoning model fails (20 c
 chat_pt,bcaa947ab167,v4,2026-11-19,v3 plus 3 case(s) a reasoning model fails (22 cases); episode 08 and later
 rag,df0f60dedfec,v4,2026-11-19,v3 plus 1 case(s) a reasoning model fails (19 cases); episode 08 and later
 docs,7213cdca7309,v1 draft,2026-12-10,first battery (18 cases with an image each); not screened on the anchors yet; prescription_ibuprofen asks for the tablets prescribed in total (two local models read "1 per dose")
+docs,e343f5a3313f,v1 draft 2,2026-12-10,13 of the 18 cases rewritten harder after the screening of v1 draft (all three anchors passed them on every repeat): five new documents (a two-visit body composition, a blood panel photo with the previous result and counts in x10³/µL, a handwritten prescription with 1½ tablets and a daily maximum, a faded thermal receipt with item discounts and change, a week menu table); not screened yet
