@@ -296,10 +296,15 @@ class TestDocs(unittest.TestCase):
         self.assertNotIn("docs", cases.DEFAULT_USE_CASES)
         self.assertEqual({c["use_case"] for c in cases.load()}, set(cases.DEFAULT_USE_CASES))
 
-    def test_docs_tiers_are_balanced(self):
-        self.assertEqual(len(DOCS), 18)
+    def test_docs_has_seven_cases_per_tier(self):
+        self.assertEqual(len(DOCS), 21)
         for tier in cases.TIERS:
-            self.assertEqual(sum(c["tier"] == tier for c in DOCS), 6, tier)
+            self.assertEqual(sum(c["tier"] == tier for c in DOCS), 7, tier)
+
+    def test_no_document_serves_two_docs_cases(self):
+        # one document per case: a model that misreads one document loses one case, not several
+        images = [c["image"] for c in DOCS]
+        self.assertEqual(sorted({i for i in images if images.count(i) > 1}), [])
 
     def test_docs_cases_ask_for_four_fields_at_most(self):
         for c in DOCS:

@@ -13,7 +13,7 @@ import random
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
 FONTS = Path(__file__).resolve().parent / "docs_fonts"
@@ -126,6 +126,123 @@ DOCS = {
                         "Carne 120 g", "Livre"]),
             ("Jantar", ["Peixe 150 g", "Frango 100 g", "Sopa de legumes", "Peixe 150 g", "Frango 100 g",
                         "Omelete 2 ovos", "Peixe 130 g"]),
+        ],
+    },
+    "body-composition-3": {  # segmental: five segments with lean mass, fat mass and fat %
+        "date": "05/10/2026",
+        "rows": [  # (segment, lean kg, fat kg, fat %)
+            ("Braço direito", "3,12", "0,98", "23,9"),
+            ("Braço esquerdo", "3,05", "1,04", "25,4"),
+            ("Tronco", "25,8", "9,6", "27,1"),
+            ("Perna direita", "9,41", "3,02", "24,3"),
+            ("Perna esquerda", "9,36", "3,11", "24,9"),
+        ],
+    },
+    "blood-panel-3": {  # a full blood count, small print, indices with similar names
+        "date": "06/10/2026",
+        "red": [  # (analyte, result, unit, reference)
+            ("Hemácias", "4,48", "milhões/mm³", "4,30 a 5,70"),
+            ("Hemoglobina", "13,6", "g/dL", "13,0 a 17,0"),
+            ("Hematócrito", "40,2", "%", "39,0 a 50,0"),
+            ("VCM", "89,7", "fL", "80,0 a 100,0"),
+            ("HCM", "30,4", "pg", "27,0 a 32,0"),
+            ("CHCM", "33,8", "g/dL", "31,5 a 36,0"),
+            ("RDW", "13,1", "%", "11,5 a 15,0"),
+        ],
+        "white_total": "6.920",
+        "white": [  # (cell, %, /mm³)
+            ("Neutrófilos", "58,2", "4.027"), ("Linfócitos", "31,4", "2.173"), ("Monócitos", "7,1", "491"),
+            ("Eosinófilos", "2,9", "201"), ("Basófilos", "0,4", "28"),
+        ],
+        "platelets": "231.000", "mpv": "10,2",
+    },
+    "prescription-4": {
+        "date": "07/10/2026",
+        "items": [
+            ("Losartana potássica 50 mg", "30 comprimidos", "Tomar 1 comprimido pela manhã."),
+            ("Hidroclorotiazida 25 mg", "30 comprimidos", "Tomar 1 comprimido pela manhã."),
+            ("Sinvastatina 20 mg", "30 comprimidos", "Tomar 1 comprimido à noite."),
+            ("Metformina 850 mg", "60 comprimidos", "Tomar 1 comprimido após o almoço e 1 após o jantar."),
+        ],
+    },
+    "receipt-4": {  # a long digital receipt
+        "shop": "ATACADO EXEMPLO DISTRIBUIDORA LTDA", "cnpj": "23.456.789/0001-00", "date": "08/10/2026 11:26",
+        "items": [
+            ("ARROZ BRANCO 5KG", "1", "UN", "24,90", "24,90"),
+            ("FEIJAO PRETO 1KG", "2", "UN", "7,89", "15,78"),
+            ("MACARRAO ESPAGUETE 500G", "3", "UN", "4,29", "12,87"),
+            ("MOLHO DE TOMATE 340G", "4", "UN", "2,99", "11,96"),
+            ("OLEO DE SOJA 900ML", "2", "UN", "7,49", "14,98"),
+            ("ACUCAR REFINADO 1KG", "1", "UN", "4,99", "4,99"),
+            ("SAL REFINADO 1KG", "1", "UN", "2,49", "2,49"),
+            ("FARINHA DE TRIGO 1KG", "2", "UN", "5,39", "10,78"),
+            ("BISCOITO CREAM CRACKER", "3", "UN", "3,79", "11,37"),
+            ("IOGURTE NATURAL 170G", "6", "UN", "2,69", "16,14"),
+            ("PEITO DE FRANGO KG", "1,284", "KG", "19,90", "25,55"),
+            ("CENOURA KG", "0,742", "KG", "4,99", "3,70"),
+            ("SABAO EM PO 1,6KG", "1", "UN", "21,90", "21,90"),
+            ("AGUA SANITARIA 2L", "1", "UN", "6,49", "6,49"),
+            ("ESPONJA DUPLA FACE 4UN", "1", "UN", "5,99", "5,99"),
+        ],
+        "subtotal": "189,89", "discount": "0,00", "total": "189,89", "payment": "PIX",
+    },
+    "prescription-5-stamp-photo": {  # printed; the doctor's stamp lands on the first item's directions
+        "date": "09/10/2026",
+        "items": [
+            ("Amoxicilina + clavulanato 875 mg + 125 mg", "14 comprimidos",
+             "Tomar 1 comprimido de 12 em 12 horas, por 7 dias."),
+            ("Loratadina 10 mg", "12 comprimidos", "Tomar 1 comprimido ao dia, por 12 dias."),
+        ],
+    },
+    "body-composition-4-printout-photo": {  # the narrow strip a bathroom-style scale prints, photographed
+        "date": "10/10/2026 07:41",
+        "rows": [("PESO", "82,7 kg"), ("GORDURA", "28,9 %"), ("AGUA", "50,3 %"), ("MUSCULO", "55,8 kg"),
+                 ("OSSO", "3,0 kg"), ("GORD. VISCERAL", "11"), ("TMB", "1.763 kcal"), ("IDADE METAB.", "47")],
+    },
+    "blood-panel-4-lowres": {  # sent through a messaging app: small and compressed
+        "date": "11/10/2026",
+        "rows": [
+            ("BIOQUÍMICA", "Ureia", "38", "mg/dL", "15 a 45"),
+            ("BIOQUÍMICA", "Creatinina", "1,12", "mg/dL", "0,70 a 1,30"),
+            ("BIOQUÍMICA", "Ácido úrico", "6,8", "mg/dL", "3,4 a 7,0"),
+            ("BIOQUÍMICA", "Sódio", "139", "mEq/L", "136 a 145"),
+            ("BIOQUÍMICA", "Potássio", "4,6", "mEq/L", "3,5 a 5,1"),
+            ("BIOQUÍMICA", "TGO", "27", "U/L", "até 40"),
+            ("BIOQUÍMICA", "TGP", "34", "U/L", "até 41"),
+            ("BIOQUÍMICA", "Gama GT", "41", "U/L", "8 a 61"),
+            ("BIOQUÍMICA", "Ferritina", "112", "ng/mL", "30 a 400"),
+            ("BIOQUÍMICA", "Vitamina B12", "386", "pg/mL", "200 a 900"),
+            ("BIOQUÍMICA", "TSH", "1,87", "µUI/mL", "0,45 a 4,50"),
+            ("BIOQUÍMICA", "T4 livre", "1,21", "ng/dL", "0,70 a 1,80"),
+        ],
+    },
+    "meal-plan-3-handwritten": {
+        "lines": ["Café (7h): 1 pão francês (50g) + 1 fatia de queijo (30g)",
+                  "Almoço (12h30): arroz 90g, feijão 70g, carne 110g, salada",
+                  "Lanche (15h30): 1 iogurte natural (170g)",
+                  "Jantar (19h): omelete de 2 ovos + legumes"],
+    },
+    "body-composition-5-handwritten-form": {  # a printed form filled in by hand
+        "date": "13/10/2026",
+        "fields": [("Peso (kg)", "64,3"), ("Altura (m)", "1,63"), ("Cintura (cm)", "78,5"), ("Quadril (cm)", "98"),
+                   ("Gordura corporal (%)", "29,4"), ("Braço relaxado (cm)", "28,5")],
+    },
+    "receipt-5-perspective": {  # a bakery receipt, folded and photographed at an angle
+        "shop": "PADARIA EXEMPLO LTDA", "cnpj": "34.567.890/0001-00", "date": "14/10/2026 08:12",
+        "items": [
+            ("PAO DE QUEIJO KG", "0,318", "KG", "39,90", "12,69"),
+            ("CAFE EXPRESSO", "2", "UN", "6,50", "13,00"),
+            ("SUCO LARANJA 500ML", "1", "UN", "9,90", "9,90"),
+            ("BOLO FATIA", "1", "UN", "8,50", "8,50"),
+            ("PAO FRANCES KG", "0,455", "KG", "15,90", "7,23"),
+        ],
+        "subtotal": "51,32", "discount": "0,00", "total": "51,32", "payment": "Cartão de Crédito",
+    },
+    "prescription-6-cursive-photo": {  # handwritten, photographed in poor light
+        "date": "15/10/2026",
+        "items": [
+            ("Cefalexina 500 mg", "1 cápsula de 6/6 h por 10 dias."),
+            ("Ibuprofeno 600 mg", "1 comprimido de 8/8 h por 3 dias, se dor."),
         ],
     },
     "receipt-2-photo": {
@@ -263,9 +380,8 @@ def meal_plan(data):
     return im
 
 
-def receipt(data):
-    w = 640
-    im, d = page(w, 1500)
+def receipt(data, w=640):
+    im, d = page(w, 2600)
     m, mb, ms = font(MONO, 24), font(MONO_BOLD, 24), font(MONO, 20)
     y = 40
     for line, f in ((data["shop"], mb), (f"CNPJ {data['cnpj']}", ms), ("RUA EXEMPLO, 100 - CENTRO", ms),
@@ -434,6 +550,198 @@ def meal_plan_week(data):
     return im
 
 
+def body_composition_segments(data):
+    im, d = page()
+    w, h = im.size
+    header(d, w, "Composição Corporal Segmentar", "Bioimpedância · Analisador genérico BC-300 (fictício)")
+    f, fs, fb = font(SANS, 22), font(SANS, 19), font(SANS_BOLD, 22)
+    d.text((60, 150), f"Nome: {PATIENT}    Data: {data['date']}", font=f, fill=INK)
+    cols = (60, 470, 680, 890)
+    y = 230
+    for x, t in zip(cols, ("Segmento", "Massa magra (kg)", "Gordura (kg)", "Gordura (%)")):
+        d.text((x, y), t, font=fs, fill=GREY)
+    y += 40
+    d.line((60, y, w - 60, y), fill=GREY, width=1)
+    y += 12
+    for seg, lean, fat, pct in data["rows"]:
+        d.text((cols[0], y), seg, font=f, fill=INK)
+        for x, v in zip(cols[1:], (lean, fat, pct)):
+            d.text((x, y), v, font=fb, fill=INK)
+        y += 46
+    d.text((60, y + 24), "Massa magra = massa livre de gordura do segmento. Valores estimados.", font=fs, fill=GREY)
+    notice(d, w, h)
+    return im
+
+
+def blood_count_full(data):
+    im, d = page()
+    w, h = im.size
+    header(d, w, "Laboratório Exemplo de Análises Clínicas", "Hemograma completo · documento fictício")
+    f, m, mb, ms = font(SANS, 21), font(MONO, 20), font(MONO_BOLD, 20), font(MONO, 17)
+    d.text((60, 145), f"Paciente: {PATIENT}    CPF: {CPF}    Coleta: {data['date']}", font=f, fill=INK)
+    y = 205
+    d.text((60, y), "ERITROGRAMA", font=mb, fill=INK)
+    y += 34
+    cols = (60, 360, 520, 700)
+    for x, t in zip(cols, ("Exame", "Resultado", "Unidade", "Referência")):
+        d.text((x, y), t, font=ms, fill=GREY)
+    y += 30
+    for name, result, unit, ref in data["red"]:
+        d.text((cols[0], y), name, font=m, fill=INK)
+        d.text((cols[1], y), result, font=mb, fill=INK)
+        d.text((cols[2], y), unit, font=m, fill=INK)
+        d.text((cols[3], y), ref, font=m, fill=INK)
+        y += 34
+    y += 20
+    d.text((60, y), f"LEUCOGRAMA    Leucócitos: {data['white_total']} /mm³", font=mb, fill=INK)
+    y += 34
+    for x, t in zip((60, 360, 560), ("Célula", "Relativo (%)", "Absoluto (/mm³)")):
+        d.text((x, y), t, font=ms, fill=GREY)
+    y += 30
+    for cell, pct, absolute in data["white"]:
+        d.text((60, y), cell, font=m, fill=INK)
+        d.text((360, y), pct, font=mb, fill=INK)
+        d.text((560, y), absolute, font=mb, fill=INK)
+        y += 34
+    y += 20
+    d.text((60, y), f"PLAQUETAS  {data['platelets']} /mm³      VPM  {data['mpv']} fL", font=mb, fill=INK)
+    notice(d, w, h)
+    return im
+
+
+def prescription(data):
+    im, d = page()
+    w, h = im.size
+    d.text((w // 2, 90), "Dra. Exemplo Fictícia", font=font(SANS_BOLD, 40), fill=INK, anchor="mm")
+    d.text((w // 2, 140), "Clínica Médica · CRM 000000 (fictício)", font=font(SANS, 24), fill=GREY, anchor="mm")
+    d.line((60, 190, w - 60, 190), fill=GREY, width=2)
+    f, fb = font(SANS, 26), font(SANS_BOLD, 27)
+    d.text((60, 230), f"Paciente: {PATIENT}", font=f, fill=INK)
+    d.text((60, 290), "Uso oral", font=fb, fill=INK)
+    y, where = 350, []
+    for i, (drug, amount, how) in enumerate(data["items"], 1):
+        d.text((60, y), f"{i}. {drug}", font=fb, fill=INK)
+        d.text((w - 60, y), amount, font=f, fill=INK, anchor="ra")
+        y += 46
+        where.append(y)
+        for line in wrap(how, f, w - 180, d):
+            d.text((100, y), line, font=f, fill=INK)
+            y += 38
+        y += 34
+    d.text((60, h - 260), f"Data: {data['date']}", font=f, fill=INK)
+    d.line((w - 460, h - 190, w - 60, h - 190), fill=INK, width=2)
+    d.text((w - 260, h - 165), "Assinatura e carimbo", font=font(SANS, 22), fill=GREY, anchor="mm")
+    notice(d, w, h)
+    return im, where
+
+
+def stamp(im, center, angle=-14):
+    """A round blue rubber stamp, half transparent, over whatever is printed there."""
+    size = 360
+    layer = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    blue = (35, 60, 170, 150)
+    d.ellipse((10, 10, size - 10, size - 10), outline=blue, width=8)
+    d.ellipse((40, 40, size - 40, size - 40), outline=blue, width=3)
+    for dy, text, size_pt in ((-40, "CLÍNICA EXEMPLO", 30), (0, "Dra. Exemplo", 34), (40, "CRM 000000", 30)):
+        d.text((size // 2, size // 2 + dy), text, font=font(SANS_BOLD, size_pt), fill=blue, anchor="mm")
+    layer = layer.rotate(angle, resample=Image.BICUBIC)
+    out = im.convert("RGBA")
+    out.alpha_composite(layer, (center[0] - size // 2, center[1] - size // 2))
+    return out.convert("RGB")
+
+
+def scale_printout(data):
+    w = 520
+    im, d = page(w, 900)
+    m, mb, ms = font(MONO, 26), font(MONO_BOLD, 28), font(MONO, 20)
+    y = 40
+    d.text((w // 2, y), "BALANCA BC-50 (FICTICIA)", font=mb, fill=INK, anchor="ma")
+    y += 44
+    d.text((w // 2, y), data["date"], font=ms, fill=INK, anchor="ma")
+    y += 40
+    d.text((30, y), "-" * 38, font=ms, fill=INK)
+    y += 34
+    for label, value in data["rows"]:
+        d.text((30, y), label, font=m, fill=INK)
+        d.text((w - 30, y), value, font=mb, fill=INK, anchor="ra")
+        y += 48
+    d.text((30, y), "-" * 38, font=ms, fill=INK)
+    y += 60
+    im = im.crop((0, 0, w, max(y + 60, 760)))
+    notice(ImageDraw.Draw(im), *im.size)
+    return im
+
+
+def low_resolution(im, width=430, quality=22):
+    """Sent through a messaging app: shrunk, compressed hard, then shown at a readable size again."""
+    import io
+    w, h = im.size
+    small = im.resize((width, round(h * width / w)), Image.LANCZOS)
+    buf = io.BytesIO()
+    small.save(buf, "JPEG", quality=quality)
+    buf.seek(0)
+    return Image.open(buf).convert("RGB").resize((w * 9 // 10, h * 9 // 10), Image.BILINEAR)
+
+
+def handwritten_meal_plan(data):
+    im, d = page()
+    w, h = im.size
+    for y in range(240, h - 200, 70):  # ruled paper
+        d.line((60, y + 58, w - 60, y + 58), fill=(200, 210, 230), width=2)
+    hf = font(HAND, 50)
+    blue = (30, 40, 110)
+    d.text((70, 130), "Plano alimentar - Nutri Exemplo", font=font(HAND, 60), fill=blue)
+    y = 240
+    for line in data["lines"]:
+        for part in wrap(line, hf, w - 160, d):
+            d.text((80, y), part, font=hf, fill=blue)
+            y += 70
+        y += 70
+    d.text((w // 2, h - 120), "CRN 00000 (fictício)", font=font(SANS, 22), fill=GREY, anchor="mm")
+    notice(d, w, h)
+    return im
+
+
+def handwritten_form(data):
+    im, d = page()
+    w, h = im.size
+    header(d, w, "Ficha de Avaliação Física", "Consultório Exemplo · preencher à caneta (fictício)")
+    f, hf = font(SANS, 26), font(HAND, 58)
+    blue = (30, 40, 110)
+    d.text((60, 160), f"Nome: {PATIENT}", font=f, fill=INK)
+    d.text((60, 205), "Data:", font=f, fill=INK)
+    d.text((150, 188), data["date"], font=hf, fill=blue)
+    y = 300
+    for label, value in data["fields"]:
+        d.text((60, y), label, font=f, fill=INK)
+        d.line((470, y + 34, 900, y + 34), fill=GREY, width=2)
+        d.text((500, y - 22), value, font=hf, fill=blue)
+        y += 100
+    notice(d, w, h)
+    return im
+
+
+def fold_and_tilt(im, rng):
+    """A receipt folded in the middle, on a table, photographed from an angle."""
+    w, h = im.size
+    pad = 90
+    table = Image.new("RGB", (w + 2 * pad, h + 2 * pad), (96, 86, 74))
+    table.paste(im, (pad, pad))
+    d = ImageDraw.Draw(table, "RGBA")
+    mid = pad + h // 2
+    for k in range(40):  # the crease: a soft shadow under the fold
+        d.line((pad, mid + k, pad + w, mid + k), fill=(0, 0, 0, max(0, 70 - 2 * k)))
+    tw, th = table.size
+    quad = (int(tw * 0.10), 0, 0, th, tw, th, int(tw * 0.86), int(th * 0.04))  # upper left, lower left, ...
+    shot = table.transform((tw, th), Image.QUAD, quad, resample=Image.BICUBIC)
+    return photo(shot, rng, 1.5)
+
+
+def dim(im, brightness=0.62, contrast=0.75):
+    return ImageEnhance.Contrast(ImageEnhance.Brightness(im).enhance(brightness)).enhance(contrast)
+
+
 def check_receipt(data):
     """The receipt's own arithmetic: line totals, subtotal, discounts, total and change all add up."""
     num = lambda s: float(s.replace(".", "").replace(",", "."))
@@ -488,7 +796,7 @@ def main(out_dir=ROOT / "cases" / "docs"):
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     rng = random.Random(SEED)
-    for name in ("receipt-2-photo", "receipt-3-photo"):
+    for name in ("receipt-2-photo", "receipt-3-photo", "receipt-4", "receipt-5-perspective"):
         check_receipt(DOCS[name])
     images = {
         "body-composition-1": body_composition(DOCS["body-composition-1"]),
@@ -502,6 +810,21 @@ def main(out_dir=ROOT / "cases" / "docs"):
     images["receipt-2-photo"] = photo(receipt(DOCS["receipt-2-photo"]), rng, -4.0)
     images["blood-panel-2-photo"] = photo(blood_panel_compare(DOCS["blood-panel-2-photo"]), rng, -2.5)
     images["receipt-3-photo"] = photo(thermal_receipt(DOCS["receipt-3-photo"]), rng, 2.5)
+    images["body-composition-3"] = body_composition_segments(DOCS["body-composition-3"])
+    images["blood-panel-3"] = blood_count_full(DOCS["blood-panel-3"])
+    images["prescription-4"] = prescription(DOCS["prescription-4"])[0]
+    images["receipt-4"] = receipt(DOCS["receipt-4"], w=760)
+    rx5, where = prescription(DOCS["prescription-5-stamp-photo"])
+    images["prescription-5-stamp-photo"] = photo(stamp(rx5, (330, where[0] + 30)), rng, -3.0)
+    images["body-composition-4-printout-photo"] = photo(scale_printout(DOCS["body-composition-4-printout-photo"]),
+                                                        rng, 5.0)
+    images["blood-panel-4-lowres"] = low_resolution(blood_panel(DOCS["blood-panel-4-lowres"]))
+    images["meal-plan-3-handwritten"] = photo(handwritten_meal_plan(DOCS["meal-plan-3-handwritten"]), rng, 2.0)
+    images["body-composition-5-handwritten-form"] = photo(
+        handwritten_form(DOCS["body-composition-5-handwritten-form"]), rng, -2.0)
+    images["receipt-5-perspective"] = fold_and_tilt(receipt(DOCS["receipt-5-perspective"]), rng)
+    images["prescription-6-cursive-photo"] = dim(photo(handwritten_prescription(
+        DOCS["prescription-6-cursive-photo"]), rng, -3.5))
     written = []
     for name, im in sorted(images.items()):
         path = out_dir / f"{name}.png"

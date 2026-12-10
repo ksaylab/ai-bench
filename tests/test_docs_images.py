@@ -75,13 +75,6 @@ class TestDocsImages(unittest.TestCase):
                 if l.strip()}
         self.assertEqual(sorted(p.name for p in IMAGES.glob("*.png") if p.name not in used), [])
 
-    def test_the_thermal_receipt_cases_add_up(self):
-        cases = {c["id"]: c for c in map(json.loads, DOCS_CASES.read_text(encoding="utf-8").splitlines())}
-        s = cases["receipt3_summary"]["expected"]
-        self.assertAlmostEqual(s["subtotal"] - s["descontos"], s["total"], places=6)
-        cash = cases["receipt3_cash"]["expected"]
-        self.assertAlmostEqual(s["pago_no_pix"] + cash["pago_em_dinheiro"] - s["total"], cash["troco"], places=6)
-
     def test_the_generator_names_no_real_brand(self):
         body = GENERATOR.read_text(encoding="utf-8").lower()
         self.assertEqual([b for b in BRANDS if b.lower() in body], [])

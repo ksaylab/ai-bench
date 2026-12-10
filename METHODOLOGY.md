@@ -15,7 +15,7 @@ repository (except the `coding_public` reference battery, 8.5), and scored autom
 | `agent` | `cases/agent.jsonl` + `agent_tools.json` | 17 | Tool/function calling through the API's `tools` field: the right tool, arguments valid against the tool's JSON Schema and equal to the expected values; several calls in one answer when the task needs them; the next step after a fixed history of earlier calls and their results (filter, add up or compare the results, retry after a tool error, ask when an id is missing, do not act past a limit). Also: not calling a tool when none is needed, and JSON output in an exact schema (types, enums, required keys, no extra keys). |
 | `chat_pt` | `cases/chat_pt.jsonl` | 19 | Chat and summaries in Brazilian Portuguese: required facts present, length limits (words/sentences/lines), answer in Portuguese, false premises corrected. |
 | `coding_public` | `cases/coding_public/cases.jsonl` | 10 | Reference only (8.5): 5 HumanEval and 5 MBPP problems, scored like `coding`, never part of the verdict. |
-| `docs` | `cases/docs.jsonl` + `cases/docs/*.png` | 18 | Reading Brazilian documents from an image (body composition report, blood test, printed and handwritten prescription, meal plan, receipt; two of them as phone photos): the answer is a JSON object in an exact schema with the values printed in the document (numbers as JSON numbers, out-of-range results by the printed reference). The images are fictitious, drawn once by `scripts/make_docs_images.py` and committed; their bytes are part of the battery version. Opt-in: it runs only when named (`--use-cases docs`), because it sends an image. Prompts in Brazilian Portuguese, like `chat_pt`. |
+| `docs` | `cases/docs.jsonl` + `cases/docs/*.png` | 21 | Extracting data from Brazilian documents in an image (body composition reports, blood tests, printed and handwritten prescriptions, meal plans, receipts): every case asks only to copy values printed or written in its document, finding the right row and column, never to compute, count, convert or compare them; the answer is a JSON object in an exact schema (numbers as JSON numbers). 7 cases per tier and one document per case; the difficulty comes from the image: easy = a clean, dense digital document, medium = a phone photo or a table where position matters, hard = handwriting, faded thermal paper, low resolution, perspective or poor light. The images are fictitious, drawn once by `scripts/make_docs_images.py` and committed; their bytes are part of the battery version. Opt-in: it runs only when named (`--use-cases docs`), because it sends an image. Prompts in Brazilian Portuguese, like `chat_pt`. |
 
 - Every case has `example_good` and `example_bad`; the tests check that the checker passes the first and fails the
   second. A new case only goes in with both.
@@ -394,6 +394,12 @@ Local (PC):
 - Without nvidia-smi (no NVIDIA GPU, a remote server without `AIBENCH_SERVER_HOST`, OpenRouter, simulated runs)
   the GPU columns stay empty and `meta.json` says why (`gpu_sampling.<model>.status`); the run itself is unaffected.
   `--no-gpu-sampling` turns it off.
+- **Speed in `docs`** (since 2026-12-10): each model is shown with seconds per document, time to read the image
+  (`ttft_s`: the image and the prompt processed), completion tokens, peak VRAM (with the vision projector loaded)
+  and Wh per document, as **medians over the executions without the first call of each run**, which includes
+  loading the model (5 to 13 s of TTFT alone on the vision presets). The averages in `scores.csv` keep that first
+  call; the episode computes the medians from `executions.csv`. With one document per case no image is served from
+  the cache, so reading the image counts in every case, as in real use.
 - The sampler reads GPU 0 every 500 ms. An execution shorter than that gets the last sample before it ends, so
   per-execution numbers of very short cases are approximate; the per-battery numbers are what the video uses.
 - The `tok_s` column of `executions.csv` is completion tokens divided by the whole response time (prompt processing

@@ -10,6 +10,22 @@ changes. "draft" marks a version that ran once on the anchors and was fixed the 
 
 ## 2026-12-10
 
+- Battery `docs` rebuilt as **extraction only** (design addendum of 2026-12-10), `v1 draft 6` (`c193701ffe94`): of
+  the 20 cases of `v1 draft 5`, 13 asked for a sum, a difference, a conversion or a count and 2 for a comparison with
+  the reference range, so the battery measured arithmetic, which the text batteries already measure; and several
+  cases shared a document and its trap (4 on the thermal receipt, 3 on the two-visit body composition). Now 21
+  cases, 7 per tier, each on its own document, each asking to copy 3 or 4 values; the difficulty comes from the
+  image. Kept as they were (already extraction only): `bc_four_values` and `blood_count` (now easy) and
+  `receipt_photo_cable` (now medium). Seven existing documents get a new extraction case; 11 new documents
+  (`body-composition-3` segmental, `blood-panel-3` full blood count, `prescription-4`, `receipt-4`,
+  `prescription-5-stamp-photo`, `body-composition-4-printout-photo`, `blood-panel-4-lowres`,
+  `meal-plan-3-handwritten`, `body-composition-5-handwritten-form`, `receipt-5-perspective`,
+  `prescription-6-cursive-photo`). Removed: `bc2_changes`, `bc2_fat_mass_drop`, `bc2_latest_weight`,
+  `blood_out_of_range`, `lab2_out_of_range`, `lab2_platelet_drop`, `meal1_fruit_lunch`, `meal2_chicken_week`,
+  `meal2_dinner_fish`, `meal_plan_gap`, `receipt2_accessories`, `receipt3_cash`, `receipt3_cheese`,
+  `receipt3_count`, `receipt3_top_item`, `rx3_prednisolone`, `rx3_prednisolone_course`. The anchor run of
+  `v1 draft 5` was stopped at 14 of 180 calls. A case the anchors and the floor all pass gets a harder image, not a
+  harder question.
 - Battery `docs` v1 draft (`7213cdca7309`) screened on the anchors (`calibrate --smoke`, 3 repeats each, US$0.037;
   smoke runs are not published): `qwen/qwen3-vl-235b-a22b-instruct` 51/54, `z-ai/glm-5.3-flash` 54/54 (on
   `inceptron/fp8`, see METHODOLOGY.md 8.2), the floor `mistralai/ministral-3b-2512` 40/54. 13 of the 18 cases were
@@ -27,6 +43,22 @@ changes. "draft" marks a version that ran once on the anchors and was fixed the 
   table). `prescription-1`, `prescription-2-handwritten` and `receipt-1` are no longer used and were deleted; the
   five images still in use are byte for byte the same. Tiers: 6 easy, 6 medium, 6 hard. New version `v1 draft 2`
   (`e343f5a3313f`), to be screened on the anchors before v1.
+- Second screening (`v1 draft 2`, US$0.039): 7 cases kept, 5 `ceilings_disagree` and 6 `too_easy`. The 5 where the
+  ceilings disagree (GLM 3/3, Qwen3-VL 0/3) were reviewed and kept: the prompts are unambiguous and Qwen3-VL misreads
+  them (it takes the right-hand column of `body-composition-2`, 14/03, for the newest visit, flips the sign of a drop
+  the prompt asks to be negative, counts 12 units instead of 15 and 4 fish dinners instead of 3). The 6 `too_easy`
+  cases were rewritten again on the same documents (`v1 draft 3`, `c30c7fdc1ee4`).
+- Third screening (the 6 rewritten cases only, `--cases`, US$0.012): 2 kept, 1 `ceilings_disagree` (`lab2_platelet_drop`:
+  Qwen3-VL drops the x1000 the prompt asks for) kept, 3 still `too_easy` and removed (`lab2_hdl`, `rx3_date_count`,
+  `meal2_free_day`): 15 cases that separate.
+- 10 new candidates on the existing images (`v1 draft 4`, `fddc9424b625`), screened with `--cases` (US$0.018): 7
+  separated, 3 `too_easy` removed (`receipt2_installment`, `meal1_water_snack`, `receipt3_bread`). Of the 7, two more
+  cases on the column order of `body-composition-2` (`bc2_bmr_latest`, `bc2_fat_mass_old`) were left out: with them a
+  model that misreads that one table would lose 5 cases of 22; one case per tier keeps that trap
+  (`bc2_latest_weight`, `bc2_changes`, `bc2_fat_mass_drop`).
+- Battery `docs` v1 (`c49ecf43a6c2`): 20 cases, 3 easy, 9 medium and 8 hard. Fewer easy cases than a third: an easy
+  case the floor passes on every repeat is `too_easy`, so the easy ones that stay are those with a small reading
+  trap (cash and change on a faded receipt, an item discount, the newest of two dated columns).
 
 ## 2026-11-19
 
