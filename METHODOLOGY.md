@@ -260,6 +260,14 @@ and how far the battery is from the 15 to 20 target). Every case is looked at on
 | No ceiling anchor passes on any repeat (`suspect`) | Reviewed: most likely a wrong expected value, a too strict checker or an ambiguous prompt. Fixed or removed. |
 | One ceiling passes every repeat and another fails every repeat (`ceilings_disagree`) | Reviewed: check the prompt is unambiguous. |
 
+- **Exception: `docs` v1** (2026-12-10, decision of the maintainer). Screened as extraction only, 12 of its 21
+  cases were `too_easy`, among them six of the seven hard ones (handwriting, faded thermal paper, low resolution, a
+  folded receipt in perspective, a cursive prescription in poor light): the anchors and the 3B floor read fictitious
+  documents almost perfectly, and the floor's few failures were in the number format (7.840 read as 7.84, "15h30"
+  for "15:30"), not in the reading. Degrading the images further would have measured an unreadable page nobody
+  uses. The battery was kept whole as a public reference that reading clean documents is solved; what separates
+  local models in the episode is the private set of real documents (aggregates only) and speed (8.6). Its tiers
+  name how hard the image looks, not how hard it was on the anchors.
 - The check uses **only the anchors and the floor, never the local contestants**, so the battery is not tuned to
   make a particular local model look good or bad.
 - After the check the battery version is frozen for the episode. Each run records the version of every battery

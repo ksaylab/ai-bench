@@ -1,0 +1,237 @@
+{
+  "run_id": "2026-12-10-2000-openrouter-docs-v1",
+  "episode": "",
+  "machine": "openrouter",
+  "models": [
+    "z-ai/glm-5.3-flash",
+    "mistralai/ministral-3b-2512",
+    "qwen/qwen3-vl-235b-a22b-instruct"
+  ],
+  "runs": 3,
+  "use_cases": [
+    "docs"
+  ],
+  "cases": [
+    "bc_four_values",
+    "blood_count",
+    "meal1_portions",
+    "bc3_segments",
+    "cbc_indices",
+    "rx4_fourth_drug",
+    "receipt4_item11",
+    "receipt_photo_cable",
+    "lab1_photo_values",
+    "lab2_current",
+    "bc2_latest_values",
+    "meal2_cells",
+    "rx5_under_stamp",
+    "bc4_printout",
+    "rx3_handwritten",
+    "receipt3_thermal",
+    "lab4_lowres",
+    "meal3_handwritten",
+    "bc5_form",
+    "receipt5_folded",
+    "rx6_cursive"
+  ],
+  "context_words": 3000,
+  "judge": "",
+  "start": "2026-12-10T20:00:48",
+  "smoke": false,
+  "simulated": false,
+  "max_tokens": 16384,
+  "publishable": true,
+  "thresholds_pct": {
+    "coding": 80.0,
+    "rag": 80.0,
+    "agent": 80.0,
+    "chat_pt": 80.0,
+    "docs": 80.0
+  },
+  "sampling": {
+    "z-ai/glm-5.3-flash": {
+      "sent": {
+        "temperature": 1.0,
+        "top_p": 0.95
+      },
+      "base_seed": 2000,
+      "seeds": [
+        2000,
+        2001,
+        2002
+      ],
+      "source": "Z.AI GLM-5.3-Flash doc: temperature 1, top_p 0.95 (same in generation_config.json)",
+      "card": "https://docs.z.ai/guides/llm/glm-5.3-flash",
+      "verified": true
+    },
+    "mistralai/ministral-3b-2512": {
+      "sent": {
+        "temperature": 0.1,
+        "top_p": 1.0
+      },
+      "base_seed": 2000,
+      "seeds": [
+        2000,
+        2001,
+        2002
+      ],
+      "source": "Ministral 3 3B card: start with temperature 0.1 (its code examples use 0.15); top_p not stated, API default 1.0",
+      "card": "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512",
+      "verified": true
+    },
+    "qwen/qwen3-vl-235b-a22b-instruct": {
+      "sent": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20
+      },
+      "base_seed": 2000,
+      "seeds": [
+        2000,
+        2001,
+        2002
+      ],
+      "source": "Qwen3-VL-235B-A22B-Instruct generation_config.json: temperature 0.7, top_p 0.8, top_k 20 (repetition_penalty 1.0)",
+      "card": "https://huggingface.co/Qwen/Qwen3-VL-235B-A22B-Instruct",
+      "verified": true
+    }
+  },
+  "server_args": "",
+  "battery": {
+    "docs": "c193701ffe94"
+  },
+  "checker_version": 3,
+  "requests": {
+    "bc_four_values": "9db1981857831f49c725ddf1d04b9a3d51f56a057395d7b305840de441b0ad11",
+    "blood_count": "d8e7ee91d9186e3e409acfe6cedef26ba61dce657f47e41a9da61481e383d3df",
+    "meal1_portions": "888e5f3d2b2206caa04a765f108655acf303953b66b4e0658a8d9b669bcb1877",
+    "bc3_segments": "07392d8591767780b28a684c164d0e9d26df96616b46b4d90b1a416716a48dca",
+    "cbc_indices": "613e22887b493eb35e9e6cfde7e83dd180af6111c224d9a010cc34f95aa0eb2c",
+    "rx4_fourth_drug": "4e8cc52abc36d1c37cd4d16cadee7dc83b4efee8f615b9651f79f51a18e3fcdd",
+    "receipt4_item11": "bbb07f8f51069f2d78a9c8c44d6b8577fc46a612627025fcc04fc40b3f29405c",
+    "receipt_photo_cable": "bf9cccf26f65d93b51a0a6b26acdf76737c6770ca5e9faeb20145a992fdb277d",
+    "lab1_photo_values": "4252d138b9efd8fc938c55e5db65dbfbcb00e19154ee31555b2dd3e5344d62e4",
+    "lab2_current": "1191aef5424355892208bc30a219dd4e662aedc03b6065cbd72b93795f306bd6",
+    "bc2_latest_values": "b9f4952babcdd2a1824fe80d3be51898d30fec4ebb56a4ce6a7eddddc06d0b40",
+    "meal2_cells": "1425f47c02101fd3229f3d7222c14f1999243e4d0c09c455817d3502ae81a8b6",
+    "rx5_under_stamp": "087aa8a7100221c21805c8db818b102758baaba0e2d5a1ca8b938b6298d4e609",
+    "bc4_printout": "6c2236b2f19a140a78078e0735e2511606ebcc0ca99eee8a731c3ea018a0cfa8",
+    "rx3_handwritten": "d8119d35bf949a70a4b6d3f17231c587d6245ff3cd1355760e0f16fcb4842d38",
+    "receipt3_thermal": "34261ac1eb6de63ade5e68138674cb97acb9326017abff0c759481f2849c0288",
+    "lab4_lowres": "1278d8255cf2af8d22496f66f67818dfac91299115f38299dcc07b963e4728d0",
+    "meal3_handwritten": "ec4f910d76af149a358d3b737e519843d16fd214da05ce48906ad676d4b54f2a",
+    "bc5_form": "89b0b3274f4dd329590a052b4d270815c50ca240e6f8afa14e9d6b1d6858f075",
+    "receipt5_folded": "ff4cd7a6fc5782c31e130a69abd6c9b53150f0bd5a3a39c69eae9132ac1bbab7",
+    "rx6_cursive": "a740bd8b8b7f3cf3a016832b06e9d4ca4298e94c3ccd978084362ca93229fc5b"
+  },
+  "anchors": {
+    "z-ai/glm-5.3-flash": {
+      "role": "ceiling",
+      "usd_per_1m_input": 0.105,
+      "usd_per_1m_output": 0.34,
+      "supported_parameters": [
+        "frequency_penalty",
+        "include_reasoning",
+        "logit_bias",
+        "logprobs",
+        "max_tokens",
+        "min_p",
+        "parallel_tool_calls",
+        "presence_penalty",
+        "reasoning",
+        "reasoning_effort",
+        "repetition_penalty",
+        "response_format",
+        "seed",
+        "stop",
+        "structured_outputs",
+        "temperature",
+        "tool_choice",
+        "tools",
+        "top_k",
+        "top_logprobs",
+        "top_p"
+      ],
+      "provider": {
+        "order": [
+          "inceptron/fp8"
+        ],
+        "allow_fallbacks": false,
+        "require_parameters": true
+      },
+      "reasoning": {
+        "effort": "max"
+      }
+    },
+    "mistralai/ministral-3b-2512": {
+      "role": "floor",
+      "usd_per_1m_input": 0.1,
+      "usd_per_1m_output": 0.1,
+      "supported_parameters": [
+        "frequency_penalty",
+        "max_tokens",
+        "presence_penalty",
+        "response_format",
+        "seed",
+        "stop",
+        "structured_outputs",
+        "temperature",
+        "tool_choice",
+        "tools",
+        "top_p"
+      ],
+      "provider": {
+        "order": [
+          "mistral"
+        ],
+        "allow_fallbacks": false,
+        "require_parameters": true
+      }
+    },
+    "qwen/qwen3-vl-235b-a22b-instruct": {
+      "role": "ceiling",
+      "usd_per_1m_input": 0.21,
+      "usd_per_1m_output": 1.9,
+      "supported_parameters": [
+        "frequency_penalty",
+        "logit_bias",
+        "logprobs",
+        "max_tokens",
+        "min_p",
+        "presence_penalty",
+        "repetition_penalty",
+        "response_format",
+        "seed",
+        "stop",
+        "structured_outputs",
+        "temperature",
+        "tool_choice",
+        "tools",
+        "top_k",
+        "top_logprobs",
+        "top_p"
+      ],
+      "provider": {
+        "order": [
+          "deepinfra/fp8"
+        ],
+        "allow_fallbacks": false,
+        "require_parameters": true
+      }
+    }
+  },
+  "anchors_checked": "2026-12-10",
+  "stream": true,
+  "gpu_sampling": {
+    "z-ai/glm-5.3-flash": {
+      "status": "not sampled: cloud model"
+    },
+    "mistralai/ministral-3b-2512": {
+      "status": "not sampled: cloud model"
+    },
+    "qwen/qwen3-vl-235b-a22b-instruct": {
+      "status": "not sampled: cloud model"
+    }
+  },
+  "end": "2026-12-10T20:10:09"
+}

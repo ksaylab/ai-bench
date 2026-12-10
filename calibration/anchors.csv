@@ -45,6 +45,9 @@ coding_public,0c6092d78c55,v1,z-ai/glm-5.3-flash,ceiling,30,30,3,100.0,100.0,100
 coding_public,908376ec7f97,v2,deepseek/deepseek-v4-pro,ceiling,30,30,3,100.0,100.0,100.0,0.200628
 coding_public,908376ec7f97,v2,mistralai/ministral-3b-2512,floor,21,30,3,70.0,70.0,70.0,0.000802
 coding_public,908376ec7f97,v2,z-ai/glm-5.3-flash,ceiling,30,30,3,100.0,100.0,100.0,0.010498
+docs,c193701ffe94,v1,mistralai/ministral-3b-2512,floor,46,63,3,73.0,71.4,76.2,0.009235
+docs,c193701ffe94,v1,qwen/qwen3-vl-235b-a22b-instruct,ceiling,57,63,3,90.5,85.7,95.2,0.023764
+docs,c193701ffe94,v1,z-ai/glm-5.3-flash,ceiling,63,63,3,100.0,100.0,100.0,0.013237
 rag,5263567493a5,v2,deepseek/deepseek-v4-pro,ceiling,57,60,3,95.0,95.0,95.0,0.101366
 rag,5263567493a5,v2,mistralai/ministral-3b-2512,floor,16,60,3,26.7,25.0,30.0,0.004961
 rag,5263567493a5,v2,z-ai/glm-5.3-flash,ceiling,60,60,3,100.0,100.0,100.0,0.009546

@@ -10,6 +10,17 @@ changes. "draft" marks a version that ran once on the anchors and was fixed the 
 
 ## 2026-12-10
 
+- Battery `docs` **v1** (`c193701ffe94`), run on the anchors (`calibration/runs/2026-12-10-2000-openrouter-docs-v1`,
+  3 repeats, `--max-tokens 16384` for all three because the Qwen3-VL endpoint caps the output there, US$0.046):
+  `z-ai/glm-5.3-flash` 63/63, `qwen/qwen3-vl-235b-a22b-instruct` 57/63 (one of them an HTTP 429 from the provider,
+  kept as recorded: 92.1% without it; the GLM sets the ceiling), floor `mistralai/ministral-3b-2512` 46/63.
+- Its screening (US$0.045) found 12 of the 21 cases `too_easy`, six of the seven hard ones among them, and one
+  `ceilings_disagree` (`bc2_latest_values`, kept: Qwen3-VL takes the 14/03 column for the newest visit). The floor
+  failed on the number format, not on the reading. The battery was kept whole by the maintainer's decision, an
+  exception to METHODOLOGY.md 8.3 written there: reading clean fictitious documents is solved, and what separates
+  local models is the private set of real documents and speed.
+- Spend on the anchors for `docs`, all screenings and both v1 runs included: about US$0.21 (cap US$0.50).
+
 - Battery `docs` rebuilt as **extraction only** (design addendum of 2026-12-10), `v1 draft 6` (`c193701ffe94`): of
   the 20 cases of `v1 draft 5`, 13 asked for a sum, a difference, a conversion or a count and 2 for a comparison with
   the reference range, so the battery measured arithmetic, which the text batteries already measure; and several

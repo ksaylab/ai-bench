@@ -1,0 +1,4 @@
+machine,model,coding_pct,rag_pct,agent_pct,chat_pt_pct,docs_pct,coding_public_pct,good_for,not_good_for,inconclusive,unstable,not_calibrated,runs,avg_time_s,cost_usd
+openrouter,mistralai/ministral-3b-2512,,,,,73.0,,,Reading documents (images),,,,3,1.54,0.009235
+openrouter,qwen/qwen3-vl-235b-a22b-instruct,,,,,90.5,,Reading documents (images),,,,,3,5.12,0.023764
+openrouter,z-ai/glm-5.3-flash,,,,,100.0,,Reading documents (images),,,,,3,1.95,0.013237
