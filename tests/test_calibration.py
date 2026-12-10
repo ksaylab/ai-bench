@@ -295,7 +295,21 @@ class TestAnchorRuns(unittest.TestCase):
         with mock.patch("sys.stdout"), mock.patch("sys.stderr"):
             self.assertEqual(cli.main(["calibrate", "--simulate", "--use-cases", "docs,rag",
                                        "--models", "qwen/qwen3-vl-235b-a22b-instruct"]), 1)
+        with mock.patch("sys.stdout"), mock.patch("sys.stderr") as err:
+            # no --models: the docs ruler and the rag ruler are different anchors, so it is refused, not narrowed
+            self.assertEqual(cli.main(["calibrate", "--simulate", "--use-cases", "docs,rag"]), 1)
+            self.assertIn("docs apart", "".join(c.args[0] for c in err.write.call_args_list))
         self.assertFalse((self.tmp / "calibration" / "runs").exists())
+
+    def test_the_pruning_report_covers_docs(self):
+        seen = {}
+        real = calibration.write_pruning
+        def spy(rows, battery_cases, root, current):
+            seen["batteries"] = {c["use_case"] for c in battery_cases}
+            return real(rows, battery_cases, root, current)
+        with mock.patch.object(calibration, "write_pruning", spy):
+            calibration.consolidate()
+        self.assertIn("docs", seen["batteries"])
 
     def test_the_vision_ceiling_never_moves_the_text_ruler(self):
         rows = [{"use_case": "rag", "battery": "b1", "model": "glm", "role": "ceiling", "score_pct": 90.0},

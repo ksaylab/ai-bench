@@ -191,12 +191,14 @@ def run(episode, machine, models, runs=MIN_RUNS, url=None, use_cases=None, judge
     folder = cases.CASES
     if cases_dir is not None:
         folder = Path(cases_dir).resolve()
-        target = Path(out).resolve() if out else None
-        inside = [d for d in (Path(EPISODES).resolve(), Path(calibration.CALIBRATION).resolve())
-                  if target is not None and (target == d or d in target.parents)]
-        if target is None or inside or root is not None:
-            raise RunError("a run of a private case folder (--cases-dir) needs --out outside episodes/ and "
-                           "calibration/, and is never an anchor run")
+        target = str(Path(out).resolve()).casefold() if out else None  # casefold: APFS ignores case
+        inside = target is not None and any(
+            target == d or target.startswith(d + os.sep)
+            for d in (str(Path(x).resolve()).casefold() for x in (EPISODES, calibration.CALIBRATION, ROOT)))
+        if target is None or inside or root is not None or machine == "openrouter":
+            raise RunError("a run of a private case folder (--cases-dir) needs --out outside the ai-bench "
+                           "repository, runs only on a local or rented machine (never OpenRouter) and is never an "
+                           "anchor run")
     if not models:
         raise RunError("no models (use --models or the episode's models.toml)")
     level = None if thinking is None else thinking_level(thinking)
@@ -421,6 +423,8 @@ def copy_run(folder, episode):
     if not (src / "meta.json").exists():
         raise RunError(f"{src.name} has not finished (no meta.json yet): copy it when it ends")
     meta = json.loads((src / "meta.json").read_text(encoding="utf-8"))
+    if meta.get("cases_dir"):
+        raise RunError(f"{src.name} ran a private case folder (--cases-dir): it never goes into an episode")
     toml = EPISODES / episode / "models.toml"
     if not toml.exists():
         raise RunError(f"episode {episode!r} not found in {EPISODES.name}/ (or it has no models.toml)")
@@ -484,6 +488,8 @@ def excluded(meta, folder, calibration=False):
     cannot sneak a dry run in), and it ran on a known local or rented target (OpenRouter runs are calibration anchors,
     never episode contestants). With calibration=True (calibration/runs/), only OpenRouter anchor runs are merged."""
     name = Path(folder).name
+    if meta.get("cases_dir"):
+        return "a private case folder (--cases-dir): never merged"
     if meta.get("simulated") or name.endswith("-simulated") or "-simulated-" in name:
         return "simulated"
     if meta.get("smoke") or any(name.endswith(s) or s + "-" in name for s in NOT_PUBLISHABLE_SUFFIXES):

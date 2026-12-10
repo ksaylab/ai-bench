@@ -188,6 +188,9 @@ def main(argv=None):
             table = {x["name"]: x for x in calibration.anchors()}
             use_cases = set(a.use_cases.split(",")) if a.use_cases else None
             wanted = use_cases or set(cases.DEFAULT_USE_CASES)
+            if not a.models and len({tuple(x["name"] for x in calibration.anchors_for({uc})) for uc in wanted}) > 1:
+                raise ValueError(f"the anchors differ between {', '.join(sorted(wanted))}: run docs apart from the "
+                                 "text batteries")
             names = a.models.split(",") if a.models else [x["name"] for x in calibration.anchors_for(wanted)]
             if unknown := [n for n in names if n not in table]:
                 raise ValueError(f"not in anchors.toml: {', '.join(unknown)}")

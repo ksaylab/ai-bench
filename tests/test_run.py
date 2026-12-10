@@ -1,5 +1,6 @@
 import csv
 import json
+import os
 import shutil
 import tempfile
 import threading
@@ -227,6 +228,28 @@ class TestRun(unittest.TestCase):
                         **QUIET)
         self.assertFalse((self.tmp / "episodes" / "99-test" / "results" / "x").exists())
         self.assertFalse((self.tmp / "calibration" / "x").exists())
+
+    def test_external_cases_never_go_to_openrouter_nor_into_the_repository(self):
+        ext = self.external()
+        refused = [dict(machine="openrouter", out=self.tmp / "outside" / "or", smoke=True),
+                   dict(machine="pc-rtx2060", out=run.ROOT / "real-docs-test"),
+                   dict(machine="pc-rtx2060", out=Path(str(run.ROOT).upper()) / "real-docs-test"),
+                   dict(machine="pc-rtx2060", out=Path(os.path.relpath(run.ROOT / "real-docs-test")))]
+        for kw in refused:
+            with self.subTest(**{k: str(v) for k, v in kw.items()}), self.assertRaises(run.RunError):
+                run.run(None, kw.pop("machine"), ["a"], use_cases={"docs"}, simulate=True, cases_dir=ext, **kw,
+                        **QUIET)
+        self.assertFalse((run.ROOT / "real-docs-test").exists())
+        self.assertFalse((self.tmp / "outside" / "or").exists())
+
+    def test_a_private_run_is_never_copied_nor_merged(self):
+        d = run.run(None, "pc-rtx2060", ["a"], use_cases={"docs"}, simulate=True, cases_dir=self.external(),
+                    out=self.tmp / "outside" / "p", **QUIET)
+        with self.assertRaises(run.RunError):
+            run.copy_run(d, "99-test")
+        meta = {"publishable": True, "machine": "pc-rtx2060", "cases_dir": "external"}
+        self.assertTrue(run.excluded(meta, "2026-12-10-1200-pc-rtx2060-a"))
+        self.assertTrue(run.excluded(meta, "2026-12-10-1200-pc-rtx2060-a", calibration=True))
 
     def test_external_cases_are_hashed_from_their_folder(self):
         ext = self.external()

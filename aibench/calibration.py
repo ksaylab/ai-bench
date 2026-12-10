@@ -134,7 +134,7 @@ def consolidate(root=None, log=None, battery_cases=None):
     run.write_csv(root / "anchors.csv", ANCHOR_COLUMNS, scores)
     # the real batteries: count only each use case's current version (a test passes its own cases and versions)
     current = {uc: cases.battery_hash(uc) for uc in cases.USE_CASES} if battery_cases is None else None
-    write_pruning(rows, cases.load() if battery_cases is None else battery_cases, root, current)
+    write_pruning(rows, cases.load(cases.USE_CASES) if battery_cases is None else battery_cases, root, current)
     return root / "anchors.csv", len(rows), reference(scores)
 
 

@@ -13,8 +13,9 @@ changes. "draft" marks a version that ran once on the anchors and was fixed the 
 - Battery `docs` **v1** (`c193701ffe94`), run on the anchors (`calibration/runs/2026-12-10-2000-openrouter-docs-v1`,
   3 repeats, `--max-tokens 16384` for all three because the Qwen3-VL endpoint caps the output there, US$0.046):
   `z-ai/glm-5.3-flash` 63/63, `qwen/qwen3-vl-235b-a22b-instruct` 57/63 (one of them an HTTP 429 from the provider,
-  kept as recorded: 92.1% without it; the GLM sets the ceiling), floor `mistralai/ministral-3b-2512` 46/63.
-- Its screening (US$0.045) found 12 of the 21 cases `too_easy`, six of the seven hard ones among them, and one
+  kept as recorded: 91.9% without it; the GLM sets the ceiling), floor `mistralai/ministral-3b-2512` 46/63.
+- Its screening (US$0.045) found 12 of the 21 cases `too_easy` (14 on the v1 run itself, `calibration/pruning.md`),
+  six of the seven hard ones among them, and one
   `ceilings_disagree` (`bc2_latest_values`, kept: Qwen3-VL takes the 14/03 column for the newest visit). The floor
   failed on the number format, not on the reading. The battery was kept whole by the maintainer's decision, an
   exception to METHODOLOGY.md 8.3 written there: reading clean fictitious documents is solved, and what separates
@@ -67,7 +68,7 @@ changes. "draft" marks a version that ran once on the anchors and was fixed the 
   cases on the column order of `body-composition-2` (`bc2_bmr_latest`, `bc2_fat_mass_old`) were left out: with them a
   model that misreads that one table would lose 5 cases of 22; one case per tier keeps that trap
   (`bc2_latest_weight`, `bc2_changes`, `bc2_fat_mass_drop`).
-- Battery `docs` v1 (`c49ecf43a6c2`): 20 cases, 3 easy, 9 medium and 8 hard. Fewer easy cases than a third: an easy
+- Battery `docs` v1 draft 5 (`c49ecf43a6c2`): 20 cases, 3 easy, 9 medium and 8 hard. Fewer easy cases than a third: an easy
   case the floor passes on every repeat is `too_easy`, so the easy ones that stay are those with a small reading
   trap (cash and change on a faded receipt, an item discount, the newest of two dated columns).
 

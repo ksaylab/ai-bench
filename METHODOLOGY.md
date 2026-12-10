@@ -261,7 +261,7 @@ and how far the battery is from the 15 to 20 target). Every case is looked at on
 | One ceiling passes every repeat and another fails every repeat (`ceilings_disagree`) | Reviewed: check the prompt is unambiguous. |
 
 - **Exception: `docs` v1** (2026-12-10, decision of the maintainer). Screened as extraction only, 12 of its 21
-  cases were `too_easy`, among them six of the seven hard ones (handwriting, faded thermal paper, low resolution, a
+  cases were `too_easy` (14 on the v1 run itself, `calibration/pruning.md`), among them six of the seven hard ones (handwriting, faded thermal paper, low resolution, a
   folded receipt in perspective, a cursive prescription in poor light): the anchors and the 3B floor read fictitious
   documents almost perfectly, and the floor's few failures were in the number format (7.840 read as 7.84, "15h30"
   for "15:30"), not in the reading. Degrading the images further would have measured an unreadable page nobody

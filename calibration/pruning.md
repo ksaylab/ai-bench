@@ -8,6 +8,7 @@ Discrimination check of METHODOLOGY.md 8.3, from the anchor runs only (never the
 | `chat_pt` | 22 | 3 / 7 / 12 | 22 | 2 | 0 | 0 | 20 | within the target |
 | `coding` | 20 | 2 / 12 / 6 | 20 | 2 | 0 | 0 | 18 | within the target |
 | `coding_public` | 10 | 5 / 4 / 1 | 10 | 7 | 0 | 0 | 3 | reference battery (public sets): fixed, not pruned |
+| `docs` | 21 | 7 / 7 / 7 | 21 | 14 | 0 | 1 | 7 | add 8 to 13 cases, mainly medium and hard |
 | `rag` | 19 | 2 / 7 / 10 | 19 | 3 | 0 | 0 | 16 | within the target |
 
 ## Cases to act on
